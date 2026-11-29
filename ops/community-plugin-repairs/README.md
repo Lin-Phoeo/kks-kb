@@ -42,3 +42,5 @@ DragDoll、Vanity Studio、Touch Camera 等候选按其实际KKS资产、依赖�
 [Kokyu Studio 数值读回](kokyu-studio-readback/README.md)仅修正 Speed、Magnitude 两个读取委托，保留 Rotation、全部写入和效果算法。[MMDD 零时间步保护](mmdd-zero-delta-frame-rate/README.md)在 scaled delta 非正时将帧率记零，保留暂停等待语义并让后续监听器继续。两项都有准确输入门、原件失败与候选通过的对照，以及独立的实际引擎验证范围。
 
 [Orientation 反证记录](kokyu-studio-readback/ORIENTATION-NOTE.md)说明为什么没有安装初始化补丁：原件在真实 Studio 已完整挂接并通过自有文件夹操作检查，托管调用图未显示 Unity 的旧 Main 消息入口。
+
+[Performancer失效root保护](performancer-root-lifecycle/README.md)在保留有效骨骼优化的前提下，恢复失效root时的原生保护；含真实CIL红绿回归、准确输入与元数据审计，以及[真实帧耗时/CPU对照与兼容边界](performancer-root-lifecycle/RUNTIME.zh-CN.md)。

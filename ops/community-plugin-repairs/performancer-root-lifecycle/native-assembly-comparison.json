@@ -1,0 +1,28 @@
+{
+  "studioSha256": "ef0896bfc9ec4475825d3003281b699be3c21f54f3cfea77a0f2b622a3c29b89",
+  "mainGameSha256": "d6a1fc24375fdc05165dfd268f524df373a844ef43847dd5818e13b0c7dd9924",
+  "studioMvid": "8b09ac0b-a803-494a-afbe-d35d2609270f",
+  "mainGameMvid": "30a11360-597c-49df-9ecb-5d1517a95164",
+  "threeGuardSlicesEqual": true,
+  "methods": [
+    {
+      "variant": "DynamicBone",
+      "fullNativeUpdateBodyEqual": true,
+      "instructions": 93,
+      "attributes": "Private, HideBySig"
+    },
+    {
+      "variant": "DynamicBone_Ver01",
+      "fullNativeUpdateBodyEqual": true,
+      "instructions": 93,
+      "attributes": "Private, HideBySig"
+    },
+    {
+      "variant": "DynamicBone_Ver02",
+      "fullNativeUpdateBodyEqual": true,
+      "instructions": 94,
+      "attributes": "Private, HideBySig"
+    }
+  ],
+  "scope": "Two shipped application assemblies, not publicized references. Exact guard and entire UpdateDynamicBones CIL comparison."
+}
