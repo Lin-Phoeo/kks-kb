@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KKS_Pushup</AssemblyName>
+    <AssemblyVersion>1.5.2.0</AssemblyVersion>
+  </PropertyGroup>
+</Project>
