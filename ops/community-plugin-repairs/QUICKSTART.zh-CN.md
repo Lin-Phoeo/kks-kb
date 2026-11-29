@@ -35,6 +35,8 @@ Get-FileHash -LiteralPath '实际文件路径' -Algorithm SHA256
 | Bust原生侧栏标题和滑杆中文 | [原生控件适配](bust-native-localization/README.md) | 创建控件时改13处可见文字，保留原节点和保存身份 |
 | PerceptiveHeightX截图隐藏失效 | [截图兼容修复](perceptive-height-compatibility/README.md) | 精确候选正确定位截图插件并成对管理事件 |
 | PerceptiveHeightX设置与HUD中文 | [身高HUD中文](perceptive-height-compatibility/localization/README.md) | 19条F1与限定owner的HUD规则，人物名与数字保持 |
+| Kokyu Studio滑条刷新显示错误字段 | [数值读回修复](kokyu-studio-readback/README.md) | 只修正两读取委托，保留写入、Rotation和效果算法 |
+| MMDD零时间步导致更新除零 | [帧率保护](mmdd-zero-delta-frame-rate/README.md) | 非正scaled时间步记零，继续事件分派并保留暂停等待语义 |
 
 每项修复工具都先验证准确原件，不是任意版本的自动更新器。运行 `verify.ps1` 生成候选后，按照该项README核对候选哈希和修改范围，再执行独立的游戏安装步骤。源码编译成功不表示已经替换游戏文件。
 

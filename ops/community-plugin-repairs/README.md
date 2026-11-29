@@ -38,3 +38,7 @@ DragDoll、Vanity Studio、Touch Camera 等候选按其实际KKS资产、依赖�
 [附件逻辑 0.1.3 升级记录](anal-013-upgrade/README.md)说明为何只升级作者主 DLL、保留 ANBL 共用的公开化逻辑库，并记录精确配置注释迁移、旧版饰品判断对照和验收夹具的参数顺序错误。原包与本机配置仍由使用者分别保管。
 
 [Pose Browser 备份失败保护](posebrowser-backup-guard/README.md)阻止备份失败后继续删除或改写姿势文件。只修改准确 KKS 2.6.2 原件的一处异常处理，提供九方法实际 CIL 对照、临时文件验证和精确输入/输出拒绝保护；不附原插件或用户姿势。
+
+[Kokyu Studio 数值读回](kokyu-studio-readback/README.md)仅修正 Speed、Magnitude 两个读取委托，保留 Rotation、全部写入和效果算法。[MMDD 零时间步保护](mmdd-zero-delta-frame-rate/README.md)在 scaled delta 非正时将帧率记零，保留暂停等待语义并让后续监听器继续。两项都有准确输入门、原件失败与候选通过的对照，以及独立的实际引擎验证范围。
+
+[Orientation 反证记录](kokyu-studio-readback/ORIENTATION-NOTE.md)说明为什么没有安装初始化补丁：原件在真实 Studio 已完整挂接并通过自有文件夹操作检查，托管调用图未显示 Unity 的旧 Main 消息入口。
