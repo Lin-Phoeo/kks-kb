@@ -23,7 +23,7 @@
 
 独立机制计数阶段：关闭时每帧109次有效root的UpdateDynamicBones，开启后102.73次，少约5.75%；每帧约6.27次进入跳过原生模拟的优化决策。无效root仍交回原生提前返回。这证明正常优化仍工作，但场景大部分骨骼持续更新，故不能期待成倍提升。机制计时只包UpdateDynamicBones且带插桩，未覆盖优化prefix里的Apply成本，不能当“骨骼总CPU”。正式性能段已移除计数/计时钩子。
 
-全测量阶段Error/Exception回调0；另外扫描完整日志，DynamicBone、Ver01、Ver02的Apply异常均为0。完整启动/加载日志仍有79条既存Error（1条压缩包损坏、78条AssetBundle重复冲突，后者伴随重试记录），不属于测量阶段，未归因于本补丁，也不宣称已修复。这里没有只依赖旧探针单一字符串判定：原探针targetErrors字符串仅匹配基础变体，最终以全错误计数、各窗口allErrors和三变体完整日志补充验收。准确聚合与窗口值见[runtime-performance.json](runtime-performance.json)。
+全测量阶段Error/Exception回调0；另外扫描完整日志，DynamicBone、Ver01、Ver02的Apply异常均为0。完整启动/加载日志仍有79条既存Error（1条压缩包格式不符（后续只读检查确认为RAR被误命名为ZIP）、78条AssetBundle重复冲突，后者伴随重试记录），不属于测量阶段，未归因于本补丁，也不宣称已修复。这里没有只依赖旧探针单一字符串判定：原探针targetErrors字符串仅匹配基础变体，最终以全错误计数、各窗口allErrors和三变体完整日志补充验收。准确聚合与窗口值见[runtime-performance.json](runtime-performance.json)。
 
 ## 与其他插件的关系
 
@@ -45,3 +45,9 @@ F1搜索Performancer：保留“优化引导对象LateUpdate”和“优化动�
 回退须先退出Studio，确认当前DLL仍为候选SHA，再恢复原件；使用旧1.2.6.10时应恢复该例的临时配置Dynamic Bones=false以免已证错误复现。不能用DLL回退撤销用户后来保存的场景或配置。
 
 公开记录不含用户场景、人物卡、图片、插件DLL、反编译全文和原始日志；原始测量样本与安装回执在本机留存。
+
+## 后续压缩包格式核查
+
+上述独立Sideloader错误的原始描述为“Cannot find central directory”。后续先只读文件头，识别RAR5签名，再用libarchive列出18个条目成功：这证明此例不能仅凭ZIP解析错误就称内容损坏。已备份并纠正本地扩展名为RAR，前后文件SHA相同，没有解包安装、转换或覆盖游戏资产。它此前无法由ZIP加载器读入，改名也不意味着MOD已经安装可用。没有为此单独重启游戏，因此仅确认文件格式、读取清单、字节保护与扫描扩展名纠正，不宣称新的完整运行验收。
+
+类似问题先核格式魔数和读取器，再判断是否损坏；不要通过隐藏日志或盲目重装全部MOD处理。用户资产名称、原包和回执留在本机。
