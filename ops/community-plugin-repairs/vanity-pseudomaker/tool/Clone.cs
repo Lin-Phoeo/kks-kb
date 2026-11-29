@@ -24,6 +24,8 @@ internal static class Clone
             return target.GetType(type.FullName)??target.ImportReference(type);
         }
         var result=new TypeDefinition(source.Namespace,source.Name,source.Attributes,MapType(source.BaseType));target.Types.Add(result);
+        var fields=source.Fields.ToDictionary(f=>f,f=>new FieldDefinition(f.Name,f.Attributes,MapType(f.FieldType)));
+        foreach(var field in fields.Values)result.Fields.Add(field);
         var methods=source.Methods.ToDictionary(m=>m,m=>new MethodDefinition(m.Name,m.Attributes,MapType(m.ReturnType)));
         foreach(var pair in methods){foreach(var p in pair.Key.Parameters)pair.Value.Parameters.Add(new ParameterDefinition(p.Name,p.Attributes,MapType(p.ParameterType)));result.Methods.Add(pair.Value);}
         MethodReference MapMethod(MethodReference method)
@@ -48,7 +50,7 @@ internal static class Clone
             foreach(var i in src.Body.Instructions)
             {
                 var d=instr[i];d.OpCode=i.OpCode;
-                d.Operand=i.Operand switch{Instruction jump=>instr[jump],Instruction[] jumps=>jumps.Select(j=>instr[j]).ToArray(),VariableDefinition local=>locals[local],ParameterDefinition p=>dest.Parameters[src.Parameters.IndexOf(p)],MethodDefinition own when methods.ContainsKey(own)=>methods[own],MethodReference m=>MapMethod(m),FieldReference f=>target.ImportReference(f),TypeReference t=>MapType(t),_=>i.Operand};dest.Body.Instructions.Add(d);
+                d.Operand=i.Operand switch{Instruction jump=>instr[jump],Instruction[] jumps=>jumps.Select(j=>instr[j]).ToArray(),VariableDefinition local=>locals[local],ParameterDefinition p=>dest.Parameters[src.Parameters.IndexOf(p)],MethodDefinition own when methods.ContainsKey(own)=>methods[own],MethodReference m=>MapMethod(m),FieldReference f when f.DeclaringType.FullName==source.FullName=>fields[source.Fields.Single(x=>x.Name==f.Name)],FieldReference f=>target.ImportReference(f),TypeReference t=>MapType(t),_=>i.Operand};dest.Body.Instructions.Add(d);
             }
             foreach(var eh in src.Body.ExceptionHandlers) dest.Body.ExceptionHandlers.Add(new ExceptionHandler(eh.HandlerType) { CatchType = eh.CatchType == null ? null : MapType(eh.CatchType), TryStart = instr[eh.TryStart], TryEnd = eh.TryEnd == null ? null : instr[eh.TryEnd], HandlerStart = instr[eh.HandlerStart], HandlerEnd = eh.HandlerEnd == null ? null : instr[eh.HandlerEnd] });
         }

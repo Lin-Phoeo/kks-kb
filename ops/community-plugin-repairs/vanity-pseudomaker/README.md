@@ -1,4 +1,6 @@
-# Vanity Studio: enable existing guards for one reviewed PseudoMaker build
+# Vanity Studio: reviewed PseudoMaker guards and Pushup bridge
+
+This directory contains two explicit, offline candidate generators. The original `verify.ps1` enables existing PseudoMaker safeguards. The separate `verify-pushup.ps1` extends the Pushup bridge on the exact Free 1.7 local pair produced by that first patch. Neither wrapper installs its output.
 
 The reviewed Vanity Studio Free 1.6 and 1.7 packages have compatibility prefixes for PseudoMaker, but their registration gate only accepts version 1.5.1.1. The reviewed 1.5.2.0 retains the same relevant UI refresh and accessory trimming behavior, so those safeguards are silently skipped even though the required fields and method signatures exist.
 
@@ -18,7 +20,36 @@ The existing prefixes prevent a passive numeric-field refresh from clamping and 
 
 Package versions, component versions and local patch versions are distinct identities. Neither local patch is an author release. Free 1.7 contains the same Make-Up bytes as Free 1.6, so both produce the same patched Make-Up. Each component changes only one existing method; 1,761 Dress-Up and 1,159 Make-Up methods remain unchanged. Runtime references are unchanged; the identity helper is embedded, not installed separately. The Free 1.7 author's color-path and color-reset changes remain intact.
 
-## Explicit local verification
+## Pushup 1.5.2 bridge candidate
+
+Both reviewed installed components originally accept only the Pushup 1.4.0 version branch. With Pushup 1.5.2, `TryWriteBodyShape` returns false and Make-Up falls back to the native body setter, leaving Pushup's `BaseData` unchanged. A later Pushup recalculation can replace that native value.
+
+The new patch changes only the final false fallback in `KoiPushupCompatibility.Supported`. All 42 preceding instructions, including original discovery checks, the legacy three-segment comparison, return and branch targets, remain unchanged. Thus `1.4.0`, `1.4.0.0` and `1.4.0.1` retain their original accepted behavior; the patch imposes no new identity or revision restrictions on the existing legacy path. The new fallback requires plugin metadata version exactly `1.5.2`, assembly `KKS_Pushup` version `1.5.2.0`, SHA-256 `5ef927a965f5088f357c4003153fee94f4f3c1b103e11270a6a235332a0b3bb5`, and the reviewed reflection contract. That contract covers all 12 body properties, eight clothing properties, inheritance, constructors, `BaseData`, both current clothing properties and backing dictionaries, coordinate index, indexed getters and `void RecalculateBody(bool,bool)`. Identity/contract results are cached per loaded assembly; unreadable or incompatible inputs in this new path fail closed.
+
+Only `Supported` changes among existing methods: 1,764 Dress-Up and 1,162 Make-Up methods, including the existing PseudoMaker safeguards and all serialization/editing methods, remain unchanged. The embedded helper adds no runtime assembly reference. Local BepInEx versions become `1.11.9.2` and `1.0.3.2`; these are not upstream releases.
+
+| Candidate | SHA-256 |
+|---|---|
+| Dress-Up 1.11.9.2 | `8dd22f7e7abab63ef52ad60bad3e11120ffb4bae385af25adfa7ca9d3efd625d` |
+| Make-Up 1.0.3.2 | `11eb04c6446f3290267bb8bd2cd99d9300c5efe578465a2bc3fc409272f7188d` |
+
+```powershell
+./verify-pushup.ps1 `
+  -DressUpPath '<reviewed local pair>/KKS_F604DressUp.dll' `
+  -MakeUpPath '<reviewed local pair>/KKS_F604MakeUp.dll' `
+  -PushupPath '<installation>/BepInEx/plugins/KKS_Plugins/KKS_Pushup.dll' `
+  -GameRoot '<installation>' `
+  -CecilPath '<installation>/BepInEx/core/Mono.Cecil.dll' `
+  -ArtifactsPath '<new external directory>'
+```
+
+The wrapper checks exact input identities and metadata, produces two deterministic candidates, and exercises extracted original/candidate bridge CIL in a synthetic host. Cases cover current/legacy acceptance, unknown hash, hash I/O failure, GUID/version/assembly mismatch, missing or incompatible members, absent plugin/metadata/controller, and invalid indexes. Accepted writes at indexes 4–13 update only `BaseData`, read back through the bridge, and invoke `RecalculateBody(true,false)` once after the write. Clothing advanced values are not synchronized. The real hash function is independently exercised on fixture bytes; the gate's hash boundary is substituted so no target plugin is loaded or executed. Four generator refusal cases and input byte preservation are also checked.
+
+The 1.4.0 test proves preservation of the original branch against synthetic members, not a full original 1.4.0 DLL integration. The synthetic suite does not verify Unity startup, clothing appearance, live scene/card or serializer roundtrip. Because the gate also enables pre-existing capture/apply paths, unchanged serialization code alone does not prove those paths work with real saved content. The empty-Studio observations below concern earlier candidates only.
+
+The final offline run passed 84 component/mode/scenario combinations with 4,156 assertions and four generator refusal cases. All three legacy version strings are accepted in both original and candidate modes, and both candidate binaries reproduce deterministically. A separate raw-IL comparison confirmed that each `Supported` method's first 105 bytes, before the original false fallback, are byte-identical. The separate original PseudoMaker guard wrapper reproduced its original candidate hashes and passed 218 assertions. These are synthetic CIL checks, not game acceptance.
+
+## Original PseudoMaker guard verification
 
 Windows, PowerShell 7, .NET SDK 10, the existing .NET Framework 4 compiler and operator-provided Mono.Cecil 0.10.4.0 are required. No game files or dependencies are downloaded.
 
@@ -51,3 +82,7 @@ Rollback while Studio is stopped requires the installed hashes to match the rece
 The exact Free 1.6 patched components were installed in one reference KKS environment with the host native language set to Chinese. Both loaded in an empty Studio scene and the process exited after normal window close. No character/card was loaded, no editing or saving was invoked, and PseudoMaker bytes were unchanged. This historical startup evidence does not establish Free 1.7 startup or full wardrobe/makeup or card-format acceptance.
 
 A subsequent separate empty-Studio observation of the exact Free 1.7 local pair passed 89 bounded checks: native prefix registration, Make-Up bridge attachment, empty-target shell lifecycle and state/configuration restoration. Drawing was suppressed to prevent reference-card access, so actual panel appearance, character editing and saved-data roundtrips remain unverified. See [the native observation boundary](VALIDATION.md#separate-bounded-native-observation).
+
+## Bounded native bridge verification
+
+The reviewed Pushup-1.5.2 pair was separately installed with exact-byte backups in a reference KKS Studio. Both real loaded bridge implementations accepted the installed Pushup and completed 20 writes across indexes 4–13, with independent BaseData/readback checks and exact recorded character-state restoration after every write. Invalid indexes were rejected. A separately saved scene reloaded with the accepted effective clothing parameters. This does not establish every Vanity copy/apply/serialization feature or attribute clothing appearance to the bridge patch. Private character data, scenes, logs and images remain outside this repository.
