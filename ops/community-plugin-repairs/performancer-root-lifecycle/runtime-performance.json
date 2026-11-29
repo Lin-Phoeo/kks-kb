@@ -265,5 +265,14 @@
     "Frame intervals include GPU/scheduling; process CPU includes all threads",
     "Motion is 1.5cm sinusoidal root translation, not authored animation",
     "Instrumented mechanism timer excludes fast-path Apply and is not total bone CPU"
-  ]
+  ],
+  "subsequentColdStart": {
+    "passed": true,
+    "optimization": true,
+    "frames": 433,
+    "allErrors": 0,
+    "noSceneSaved": true,
+    "hash": "2a7f1e66eccd0b9e886b9df86cc221fa5bf46e85649d25817893d22dba30eceb"
+  },
+  "temporaryObserverRemoved": true
 }
