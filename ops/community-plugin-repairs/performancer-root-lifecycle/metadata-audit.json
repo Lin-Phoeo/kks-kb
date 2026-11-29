@@ -1,0 +1,47 @@
+{
+  "totalMethods": 94,
+  "changedMethods": [
+    "System.Boolean Performancer.HookPatch/Hooks::DynamicBonesBeforeLateUpdate(UnityEngine.MonoBehaviour)",
+    "System.Void Performancer.HookPatch/Hooks::DynamicBonesAfterUpdate(UnityEngine.MonoBehaviour)"
+  ],
+  "unchangedMethods": 92,
+  "suffix": [
+    {
+      "method": "System.Boolean Performancer.HookPatch/Hooks::DynamicBonesBeforeLateUpdate(UnityEngine.MonoBehaviour)",
+      "preservedInstructions": 534,
+      "addedInstructions": 39,
+      "originalBodyPreserved": true
+    },
+    {
+      "method": "System.Void Performancer.HookPatch/Hooks::DynamicBonesAfterUpdate(UnityEngine.MonoBehaviour)",
+      "preservedInstructions": 52,
+      "addedInstructions": 36,
+      "originalBodyPreserved": true
+    }
+  ],
+  "metadataChanges": [
+    "Performancer.Performancer BepInEx.BepInPlugin constructor argument 2: 1.2.6.10 -\u003E 1.2.6.12"
+  ],
+  "allOtherDefinitionMetadataPreserved": true,
+  "assemblyVersion": "1.0.0.0",
+  "fileVersion": "1.2.6.10",
+  "versionConstant": "1.2.6.10",
+  "newTypes": 0,
+  "newMethods": 0,
+  "newFields": 0,
+  "newAssemblyReferences": 0,
+  "addedMemberRefs": [
+    "UnityEngine.Transform DynamicBone_Ver01::m_Root",
+    "UnityEngine.Transform DynamicBone_Ver02::Root",
+    "UnityEngine.Transform DynamicBone::m_Root"
+  ],
+  "removedUnusedMemberRefs": [
+    "System.Void System.Security.Permissions.SecurityPermissionAttribute::.ctor(System.Security.Permissions.SecurityAction)"
+  ],
+  "removedUnusedTypeRefs": [
+    "System.Security.Permissions.SecurityAction",
+    "System.Security.Permissions.SecurityPermissionAttribute"
+  ],
+  "securityDeclarationBlobsPreserved": true,
+  "definitionContractSha256": "6d9c8c96102b8db24322336de7b854ce84d5e216aeb073ef505d51874ad500c9"
+}
