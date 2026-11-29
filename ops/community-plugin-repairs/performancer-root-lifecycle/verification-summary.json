@@ -1,0 +1,68 @@
+{
+  "completeExtractedPluginMethods": 5,
+  "originalChecks": 100,
+  "installed": false,
+  "candidateChecks": 100,
+  "localBepInExVersion": "1.2.6.12",
+  "auditMutationChecks": 12,
+  "deterministicRegeneration": true,
+  "candidateSha256": "2a7f1e66eccd0b9e886b9df86cc221fa5bf46e85649d25817893d22dba30eceb",
+  "originalSha256": "bace0307c112620e864d549b5898243e95ffa479b377f3cc1d2767bc3a189c66",
+  "nativeGuardSlices": 3,
+  "scope": "Extracted complete prefix/postfix and three collider predicates; actual native root guard slices with synthetic Unity/dependency boundaries. No game or performance claim.",
+  "refusalChecks": [
+    {
+      "name": "unknown-input",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "patched-input",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "wrong-game",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "same-input-output",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "existing-output",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "runtime-output",
+      "outputUnchanged": true,
+      "rejected": true
+    },
+    {
+      "name": "repository-output",
+      "outputUnchanged": true,
+      "rejected": true
+    }
+  ],
+  "matrix": [
+    {
+      "mode": "original",
+      "checks": 100,
+      "failures": 36,
+      "expected": true
+    },
+    {
+      "mode": "candidate",
+      "checks": 100,
+      "failures": 0,
+      "expected": true
+    }
+  ],
+  "originalExpectedFailures": 36,
+  "alternateNativeAssemblyVerified": true,
+  "passed": true,
+  "gameAssemblySha256": "ef0896bfc9ec4475825d3003281b699be3c21f54f3cfea77a0f2b622a3c29b89"
+}
