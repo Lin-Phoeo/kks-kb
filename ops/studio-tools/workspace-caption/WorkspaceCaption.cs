@@ -63,6 +63,11 @@ public sealed class WorkspaceCaption : BaseUnityPlugin
     private void Update()
     {
         if (step == Step.Off || !Input.GetKeyUp(KeyCode.F2)) return;
+        OnF2Released();
+    }
+
+    private void OnF2Released()
+    {
         if (!Singleton<Studio.Studio>.IsInstance() || folder.treeNodeObject == null ||
             !Singleton<Studio.Studio>.Instance.dicObjectCtrl.TryGetValue(folder.objectInfo.dicKey, out var current) ||
             !ReferenceEquals(current, folder))
