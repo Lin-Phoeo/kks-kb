@@ -41,7 +41,17 @@ out/game-root/
 
 ## 验证记录与适用范围
 
-2026-12-01 在 KKS Studio（Unity 2019.4.9f1、BepInEx 5.4.23.6）用**原始观测器**完成了三个独立进程的验收。下表是从工作区节点文字回读的结果。两次热测的每一步都记录了相同的场景对象键、Unity 节点实例 ID 和计数器实例标识（在各自进程内比较）。
+2026-12-01，用本目录的 `build.py` 从源码构建示例，在隔离的 KKS Studio（Unity 2019.4.9f1、BepInEx 5.4.23.6）中启动三个独立进程。每次都从空场景开始，由公开驱动创建文件夹。私有探针调用 [WorkspaceCaption.cs](WorkspaceCaption.cs) 中 F2 松键时执行的 `OnF2Released()`，随后从 Studio 场景字典取回文件夹，读取工作区节点文字。三轮均使用 `-batchmode -nographics`，没有发送键盘或鼠标输入。
+
+| 公开驱动的实测场景 | 同一工作区行的回读 |
+| --- | --- |
+| 正常热更新，第三次调用时使用独立无符号构建 | `Studio A / 41` → `Studio B / 42` → `Studio C / 43`。驱动记录 `Mono.Cecil.Cil.SymbolsNotFoundException`，原计数器随后读到 `Studio C / 44`。 |
+| B 缺少 PDB，C 错配了 B 的 PDB | 缺文件时保持 `Studio A / 41`，补回 B 的 PDB 后到 `Studio B / 42`。错配时保持 `Studio B / 42`，换回 C 的 PDB 后到 `Studio C / 43`。两次都能在原步骤重试。 |
+| 移出 `UnityHotReload.dll` 后冷启动 | 新进程读到 `Studio A / 41`，调用一次松键处理方法后读到 `Studio A / 42`。 |
+
+探针在每次读数时核对了同一进程内的文件夹、树节点和计数器对象引用，以及场景对象键、节点实例 ID 和 `Count`。这些读数验证了工作区数据和驱动动作。公开版的窗口画面与物理 F2 输入未在这三轮中复验。
+
+同日，**原始观测器**在另外三个进程中留下了以下读数，其中一轮向前台 Studio 发送了实际 F2 按键事件。
 
 | 原始观测器的运行方式 | 同一工作区行的回读 | 失败或恢复 |
 | --- | --- | --- |
@@ -49,6 +59,4 @@ out/game-root/
 | 向前台 Studio 发送两次 F2，由 Unity 接收松键 | `Studio A / 41` → `Studio B / 42` → `Studio C / 43` | 两次松键之后观测器自动运行同一无符号对照，也读到 `Studio C / 44`。 |
 | 移出热更新工具后，使用 A 启动新进程 | `Studio A / 41` → `Studio A / 42` | 新进程从原方法和初始计数开始。 |
 
-[Caption.cs](Caption.cs) 是实测时使用的源文件。A、B、C 的程序集都叫 `KKS.CaptionDemo`，版本均为 `1.0.0.0`，类型 `KksCaptionDemo.Caption` 的唯一字段始终是 `int Count`，初始值为 40。这个结果只覆盖已有无参数实例方法的方法体变更。
-
-[WorkspaceCaption.cs](WorkspaceCaption.cs) 从原观测器抽取了创建文件夹、处理松键、更新方法和回读行文字的部分。公开版新增构建哈希校验，直接引用官方 API，把无符号对照和冷启动第二次读数改为手动 F2。公开版已用实际 Studio 引用编译并离线核对产物，尚待在 Studio 窗口逐步复验。仓库保留自有源码和以上读数摘要；原始日志、场景、游戏文件及编译产物均留在本机。
+[Caption.cs](Caption.cs) 是两组实测使用的源文件。A、B、C 的程序集都叫 `KKS.CaptionDemo`，版本均为 `1.0.0.0`，类型 `KksCaptionDemo.Caption` 的唯一字段始终是 `int Count`，初始值为 40。这些结果只覆盖已有无参数实例方法的方法体变更。
