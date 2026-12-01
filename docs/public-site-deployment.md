@@ -96,9 +96,9 @@ python -c "import mimetypes,runpy; mimetypes.init(); mimetypes.add_type('text/ja
 
 线上验收要在获准的 deploy 完成后重复上述页面路径，核对 HTTP 200、CSS/JS/JSON MIME、详情页刷新、实际 258 条数据和移动端操作。记录 commit SHA、Actions run、部署 URL 与验收结果。未运行 Actions/部署/线上访问时只能标为“本地已验证，线上未验证”，不能用合成测试结果代替。
 
-现有 Source safety 工作流服务于源码公开边界；其文件白名单和历史扫描与静态产物检查不同，已有历史误报需单独举证处理。新的 Pages 工作流不复制全历史/全分支扫描，不调用旧 `check_public_tree.py`，也不修改、禁用或放宽 `security.yml`。Pages 检查通过不等于旧 CI 通过；如果分支规则要求旧检查，发布前应独立解决并记录状态，不能声称已修复。
+Source safety 与静态产物检查分别验证源码和页面。当前源码允许清单仅增加明确的 site 目录及三份公开 JSON；秘密扫描检查发布 HEAD 的完整祖先，避免不相关远程分支混入。Pages 工作流在检查静态产物后才上传部署；PR 的 Verify、Browser 与 Source safety 也须分别查看实际结果。
 
-2026-12-01 的本地交付检查使用 Python 3.12：当前生成器与真实公开目录在独立临时目录完成 build/check，274 个文件、264 个 HTML 页面、258/258 条、约 2.54 MiB、0 违规；最大 HTML 为目录页 256,935 字节。当前生成器配合 258 条合成记录也通过，另有 33 项针对性反例覆盖注入、断链、编码路径、目录投影不一致、非 GET 表单和体积限制。将真实产物挂在本地 `/kks-kb/` 后，264 条 HTML 直达路径和 6 项资源/数据请求通过；测试进程显式修正了上述 MIME 映射。工作流 YAML 结构与 SHA 格式已检查，官方 SHA 已只读核对；未运行远程 Actions，也未启用或部署 Pages。站点仍在并行开发，这些数字属于本次构建，发布前应重新运行 gate。
+2026-12-01 最终发布以 `91a70ab5c10b1eeb77a6609a4189362c5b1658b8` 完成（Pages run `46641527755`）。最终产物为274文件、264 HTML页面、258条目录、约2.74 MiB，公开检查0违规。目录保留175项具体步骤，83项仅有用途/来源参考并明确说明步骤缺口；20项尚无可核公开来源。已有本地33项反例检查和3项生成器测试。正式网站首页、目录、详情页、进度页、CSS/JS/JSON均返回正确状态与MIME；真实Chrome CDP完成搜索、筛选后退、主题持久化、移动导航及深链接刷新。深层不存在URL返回自定义404且资源走项目根路径。Verify、Browser、Source safety、Pages build与deploy全部成功。详见 [发布验收记录](public-site-acceptance.json)。
 
 ## 回滚
 
@@ -108,7 +108,7 @@ python -c "import mimetypes,runpy; mimetypes.init(); mimetypes.add_type('text/ja
 
 如果只是部署瞬时故障且该次内容正确，可在 Actions 重跑失败任务；仅重跑 deploy 依赖 7 天内仍存在的 artifact。旧产物过期时，应从已确认的源重新构建，不能依赖上传目录仍被保存。临时重跑旧成功 run 可能让线上内容与 `pages` 当前 HEAD 不一致；恢复后应同步分支并记录，不把历史 deployment 记录当作必然可一键回退的产物。
 
-紧急下线、关闭工作流、修改环境规则或重新发布都属于远程状态改变，需由维护者明确执行。本次只提供上述操作说明。
+首次公开发布已获用户授权并完成；后续变更按实际维护范围审阅，回滚采用正常提交和同一检查流程。
 
 ## 官方依据
 
