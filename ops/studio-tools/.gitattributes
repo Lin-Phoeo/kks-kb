@@ -1,0 +1,3 @@
+# Preserve the installed scripts byte for byte, including their original line endings.
+game-root/** -text !eol
+game-root/*.bat whitespace=trailing-space,space-before-tab,cr-at-eol
