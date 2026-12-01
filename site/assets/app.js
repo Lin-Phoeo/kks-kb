@@ -152,6 +152,7 @@
       if(opener?.isConnected && typeof opener.focus==='function')opener.focus();
       if(queued){const next=queued;queued=null;install(next.a,next.revision);indicator();}
     }
+    function dismiss() {acknowledge(openedVersion);announcement.close();}
     function install(a,nextRevision) {
       current=a.id;revision=nextRevision;announcement.dataset.version=a.id;announcement.dataset.revision=String(revision);announcement.dataset.published=a.published;
       $('#announcement-date').textContent=a.published+' · 最新进展';$('#announcement-title').textContent=a.title;$('#announcement-summary').textContent=a.summary;
@@ -187,8 +188,9 @@
       }catch{}finally{clearTimeout(timeout);busy=false;indicator();if(!announcement.open)open();}
     }
     $$('[data-announcement-open]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>open(true));});
-    $('#announcement-close').addEventListener('click',()=>announcement.close());$('#announcement-dismiss').addEventListener('click',()=>announcement.close());
-    $('#announcement-details').addEventListener('click',()=>announcement.close());announcement.addEventListener('close',closed);
+    $('#announcement-close').addEventListener('click',dismiss);$('#announcement-dismiss').addEventListener('click',dismiss);
+    $('#announcement-details').addEventListener('click',dismiss);announcement.addEventListener('close',closed);
+    announcement.addEventListener('cancel',()=>acknowledge(openedVersion));
     announcement.addEventListener('keydown',e=>{
       if(e.key!=='Tab')return;
       const controls=$$('button:not([disabled]),a[href]',announcement).filter(el=>el.getClientRects().length);
@@ -196,7 +198,7 @@
       if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
       else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
     });
-    announcement.addEventListener('click',e=>{const box=announcement.getBoundingClientRect();if(e.target===announcement && (e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))announcement.close();});
+    announcement.addEventListener('click',e=>{const box=announcement.getBoundingClientRect();if(e.target===announcement && (e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))dismiss();});
     window.addEventListener('storage',e=>{if(e.key===key){indicator();if(announcement.open && seen())announcement.close();}});
     let interval=setInterval(()=>refresh(),60000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('focus',()=>refresh());
