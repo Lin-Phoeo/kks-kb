@@ -52,6 +52,8 @@ Homepage: name and purpose, search, useful starting routes, recently verified to
 
 Native links for navigation; each plugin has a real HTML deep link. URL parameters preserve filters/search, including browser back. Search is immediate and tolerant of case and punctuation; clear filters and empty results give a route back. Cards and rows never require JavaScript to navigate. Optional local bookmarks have error-safe storage. Keyboard focus is visible; menu and filters expose expanded state. Reduced motion uses no transitions. A quiet theme toggle serves late-night reading.
 
+Progress uses chronological rows, date precision, expandable work/verification details and links to public results. Phase and status filters never replace the complete static record. The user-requested announcement uses native dialog, visible close and continue controls, a trapped keyboard focus and one-version dismissal memory. New results are announced once, with a navigation bell to reopen them. On mobile the actions stack and the dialog scrolls within the viewport.
+
 ## References
 
 StyleKit's editorial/document patterns and component consistency; MotionSites' category-first discovery; UI Design Daily's searchable tag inventory. These references informed hierarchy, not copied layouts or assets. All user-facing facts come from the reviewed catalogue.

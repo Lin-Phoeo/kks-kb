@@ -14,12 +14,14 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 import zlib
 
+from public_updates import validate_updates
+
 
 ORIGIN = "https://lin-phoeo.github.io"
 BASE_PATH = "/kks-kb/"
 REQUIRED = {
     "index.html", "catalog/index.html", "progress/index.html", "guide/index.html",
-    "assets/site.css", "assets/app.js", "data/catalog.json",
+    "assets/site.css", "assets/app.js", "data/catalog.json", "data/updates.json",
     "about/index.html", "404.html", "sitemap.xml", "robots.txt",
     "assets/favicon.svg", "assets/projector-on.png",
     "assets/projector-off.png", "assets/PROVENANCE.md",
@@ -56,7 +58,7 @@ h1 h2 h3 h4 h5 h6 p a ul ol li dl dt dd table caption colgroup col thead tbody t
 tr th td blockquote pre code kbd samp var em strong b i u s small sub sup mark time
 abbr cite q dfn br hr wbr img picture source figure figcaption details summary
 button input label select option optgroup datalist output progress meter fieldset
-legend form script noscript
+legend form script noscript dialog
 """.split())
 JS_SINKS = re.compile(
     r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|srcdoc)\b|"
@@ -130,6 +132,13 @@ class Page(HTMLParser):
                     self.fail("only the reviewed assets/app.js script is allowed")
                 if tag == "a" and target and DETAIL_PAGE.fullmatch(target):
                     self.site.navigation.setdefault(self.name, set()).add(target)
+            if key in {"data-updates-url", "data-progress-url"} and value is not None:
+                target = self.site.add_url(self.name, value)
+                expected = "data/updates.json" if key == "data-updates-url" else "progress/index.html"
+                if target != expected:
+                    self.fail("notice endpoint must refer to the local reviewed resource")
+            if key == "data-version" and tag == "dialog":
+                self.site.notice_versions.setdefault(self.name, []).append(value)
             if key == "action" and tag != "form":
                 self.fail("action is only allowed on GET search forms")
             if key == "srcset" and value:
@@ -209,6 +218,8 @@ class SiteCheck:
         self.catalog = []
         self.total_bytes = 0
         self.catalog_count = 0
+        self.updates = None
+        self.notice_versions = {}
 
     def fail(self, name, reason):
         # Never echo matched content: a rejected artifact can contain private data.
@@ -450,6 +461,20 @@ class SiteCheck:
             if actual_rows != expected_rows or len(actual_rows) != len(projection):
                 self.fail("catalog/index.html", "catalog-data fields/order differ from the public JSON")
 
+    def check_updates_projection(self):
+        if self.updates is None:
+            self.fail("data/updates.json", "No valid public updates")
+            return
+        progress = self.pages.get('progress/index.html')
+        expected = {'round-' + r['id'] for r in self.updates['rounds']}
+        if progress is None or {x for x in progress.ids if x.startswith('round-') and x not in {'round-list','round-count','round-search','round-phase','round-status','round-order','round-reset','round-empty','round-hash-note'}} != expected:
+            self.fail("progress/index.html", "Timeline must render every round exactly once")
+        a = self.updates['announcement']
+        versions = [a['id']] if a is not None else []
+        for name in self.pages:
+            if self.notice_versions.get(name, []) != versions:
+                self.fail(name, "Notice version differs from public update data")
+
     def run(self):
         try:
             self.collect_files()
@@ -474,6 +499,15 @@ class SiteCheck:
                         self.fail(name, "incomplete HTML document")
                 elif name == "data/catalog.json":
                     self.check_catalog(text)
+                elif name == "data/updates.json":
+                    data = self.parse_json(name, text)
+                    try:
+                        self.updates = validate_updates(data)
+                        for r in self.updates['rounds']:
+                            for link in r['links']:
+                                self.add_url('index.html', link['url'], external=True)
+                    except (ValueError, TypeError, KeyError):
+                        self.fail(name, "Public update contract failed; details withheld")
                 elif name.endswith((".svg", ".xml")):
                     self.check_xml(name, text)
                 elif name == "robots.txt":
@@ -496,6 +530,7 @@ class SiteCheck:
                 if fragment and target in self.pages and fragment not in self.pages[target].ids:
                     self.fail(source, "local HTML fragment target missing")
             self.check_catalog_projection()
+            self.check_updates_projection()
         except OSError:
             self.fail("site", "output could not be read completely")
         return self

@@ -11,10 +11,14 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+from public_updates import load_updates
+from render_public_updates import notice, render_timeline
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'site'
 ORIGIN = 'https://lin-phoeo.github.io/kks-kb/'
 STATUS = {'verified':'指定操作已实测','installed':'已有安装记录','available':'有公开来源','unverified':'待核实','missing':'待取得目标版本','deferred':'暂缓使用'}
+UPDATES = None
 SCOPE = {'studio':'Studio','maker':'Maker','game':'主游戏','tool':'外部工具','reference':'参考资料'}
 ICONS = {
  'search':'M21 21l-5-5 M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15',
@@ -34,6 +38,7 @@ ICONS = {
  'external':'M14 3h7v7m0-7L10 14m0-10H3v17h17v-7',
  'check':'m5 12 4 4L19 6',
  'copy':'M8 8h13v13H8Zm-5 8V3h13',
+ 'bell':'M18 8a6 6 0 0 0-12 0v5l-2 4h16l-2-4Zm-8 12h4',
 }
 
 def esc(x): return html.escape(str(x or ''), quote=True)
@@ -55,16 +60,22 @@ def row(r, depth=0):
 
 def shell(title, body, route='', active='home', description='', data=''):
     depth = len([x for x in route.strip('/').split('/') if x]); rel = '../'*depth
-    navs = [('home','', '首页'),('catalog','catalog/', '全部资料'),('guide','guide/', '开始使用'),('progress','progress/', '更新与实测')]
+    navs = [('home','', '首页'),('catalog','catalog/', '全部资料'),('guide','guide/', '开始使用'),('progress','progress/', '项目历程')]
     nav=''.join(f'<a href="{rel+u}"'+(' aria-current="page"' if k==active else '')+f'>{t}</a>' for k,u,t in navs)
+    announcement=notice(UPDATES,rel)
+    notice_button=('<button class="icon-button notice-button" type="button" data-announcement-open aria-label="查看最新进展公告" aria-haspopup="dialog">'+icon('bell')+'<span class="notice-dot" hidden></span></button>') if announcement else ''
     canonical=ORIGIN+route
     headscript="try{const t=localStorage.getItem('kks-public-guide:theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch{}"
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · KKS Studio 资料库</title><meta name="description" content="{esc(description or 'KKS Studio 插件、制作工具和使用教程。查用途、依赖、版本、实测进度与作者来源。')}"><meta name="theme-color" content="#173047"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{esc(title)} · KKS Studio 资料库"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><link rel="icon" type="image/svg+xml" href="{rel}assets/favicon.svg"><script>{headscript}</script><link rel="stylesheet" href="{rel}assets/site.css"><script src="{rel}assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="{rel or './'}"><span class="brandmark" aria-hidden="true">KS</span><span class="brand-name">KKS Studio<b>资料库</b></span></a><nav class="site-nav" id="site-nav" aria-label="主要导航">{nav}</nav><div class="header-actions"><button class="icon-button" id="theme-button" type="button" aria-label="切换阅读配色">{icon('moon','theme-icon-moon')}{icon('sun','theme-icon-sun')}</button><button class="icon-button menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="展开导航">{icon('menu')}</button></div></div></header><main id="main" class="wrap">{body}</main><footer class="footer"><div class="wrap footer-inner"><div><strong>KKS Studio 资料库</strong><p>工具、教程与有边界的实测记录。</p></div><div class="footer-links"><a href="{rel}about/">关于资料库</a><a href="{rel}progress/">更新记录</a><a href="https://github.com/Lin-Phoeo/kks-kb/tree/pages/site" rel="noopener noreferrer">网站源码</a><a href="https://github.com/Lin-Phoeo/kks-kb/issues" rel="noopener noreferrer">反馈问题</a></div></div></footer><div class="toast" id="toast" role="status" hidden></div>{data}</body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · KKS Studio 资料库</title><meta name="description" content="{esc(description or 'KKS Studio 插件、制作工具和使用教程。查用途、依赖、版本、实测进度与作者来源。')}"><meta name="theme-color" content="#173047"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{esc(title)} · KKS Studio 资料库"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><link rel="icon" type="image/svg+xml" href="{rel}assets/favicon.svg"><script>{headscript}</script><link rel="stylesheet" href="{rel}assets/site.css"><script src="{rel}assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="{rel or './'}"><span class="brandmark" aria-hidden="true">KS</span><span class="brand-name">KKS Studio<b>资料库</b></span></a><nav class="site-nav" id="site-nav" aria-label="主要导航">{nav}</nav><div class="header-actions">{notice_button}<button class="icon-button" id="theme-button" type="button" aria-label="切换阅读配色">{icon('moon','theme-icon-moon')}{icon('sun','theme-icon-sun')}</button><button class="icon-button menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="展开导航">{icon('menu')}</button></div></div></header><main id="main" class="wrap">{body}</main><footer class="footer"><div class="wrap footer-inner"><div><strong>KKS Studio 资料库</strong><p>工具、教程与有边界的实测记录。</p></div><div class="footer-links"><a href="{rel}about/">关于资料库</a><a href="{rel}progress/">更新记录</a><a href="https://github.com/Lin-Phoeo/kks-kb/tree/pages/site" rel="noopener noreferrer">网站源码</a><a href="https://github.com/Lin-Phoeo/kks-kb/issues" rel="noopener noreferrer">反馈问题</a></div></div></footer><div class="toast" id="toast" role="status" hidden></div>{announcement}{data}</body></html>'''
 
 def search_form(home=False):
     return f'''<form class="search" {'action="catalog/"' if home else 'id="catalog-form" action="./"'} role="search">{icon('search')}<label class="visually-hidden" for="{'home-search' if home else 'catalog-search'}">搜索插件、用途或作者</label><input id="{'home-search' if home else 'catalog-search'}" name="q" type="search" placeholder="搜索插件、用途或作者" autocomplete="off">'''+('' if home else f'<button class="clear-search" type="button" id="clear-search" aria-label="清空搜索" hidden>{icon("close")}</button>')+'''<button type="submit">搜索</button></form>'''
 
 def home(records):
+    latest=UPDATES['announcement'] if UPDATES else None
+    latest_title=latest['title'] if latest else '最近的 Studio 工作'
+    latest_summary=latest['summary'] if latest else '查看具体操作、结果与尚未覆盖的范围。'
+    latest_date=latest['published'] if latest else '2026-12-01'
     top = [r for r in records if r['status']=='verified' and r['scope']=='studio']
     desired=['SceneNotes','RadialMenu','ManageableSkirts','MaterialEditor']
     featured=[]
@@ -75,7 +86,7 @@ def home(records):
     routes=[('pose','摆姿与骨骼','裙骨、FK、IK 与动作','摆姿'),('light','灯光与材质','光影、液面与着色器','材质'),('camera','摄影与视角','镜头、POV 与后期','视角'),('window','界面与效率','窗口、菜单与快捷操作','界面'),('layers','场景与动画','场景组织、播放与 Timeline','Timeline'),('book','制作工具','导出、素材管理与开发','工具')]
     route_params={'摆姿':'category='+quote('姿势与骨骼'),'材质':'category='+quote('摄影与渲染'),'视角':'q='+quote('视角'),'界面':'category='+quote('界面与效率'),'Timeline':'category='+quote('动画与声音'),'工具':'scope=tool'}
     route_html=''.join(f'<a class="route" href="catalog/?{route_params[q]}">{icon(i)}<div><strong>{title}</strong><span>{desc}</span></div>{icon("arrow","arrow")}</a>' for i,title,desc,q in routes)
-    content=f'''<section class="hero"><div><h1>让 Studio 的工具，<br>变得更好上手。</h1><p>找插件、看用法、查兼容。把分散的制作工具与实测记录整理在一起，从你想完成的事开始。</p>{search_form(True)}<div class="quick-search"><span>常用查找</span><a href="catalog/?q=MaterialEditor">MaterialEditor</a><a href="catalog/?q=Timeline">Timeline</a><a href="catalog/?q=姿势">姿势</a><a href="catalog/?q=灯光">灯光</a></div></div><aside class="hero-side"><p class="update-date">2026 年 12 月 1 日更新</p><h2>这一轮，验了 15 项 Studio 功能</h2><p>窗口、场景笔记、骨骼、视角和材质逐项运行；同时修复了径向菜单的光源入口。</p><a class="text-link" href="progress/">看具体结果与范围 {icon('arrow')}</a></aside></section>
+    content=f'''<section class="hero"><div><h1>让 Studio 的工具，<br>变得更好上手。</h1><p>找插件、看用法、查兼容。把分散的制作工具与实测记录整理在一起，从你想完成的事开始。</p>{search_form(True)}<div class="quick-search"><span>常用查找</span><a href="catalog/?q=MaterialEditor">MaterialEditor</a><a href="catalog/?q=Timeline">Timeline</a><a href="catalog/?q=姿势">姿势</a><a href="catalog/?q=灯光">灯光</a></div></div><aside class="hero-side"><p class="update-date">{latest_date} 更新</p><h2>{esc(latest_title)}</h2><p>{esc(latest_summary)}</p><a class="text-link" href="progress/">看具体结果与范围 {icon('arrow')}</a></aside></section>
     <section class="section"><div class="section-title"><h2>你想完成什么？</h2><a href="catalog/">浏览全部 {len(records)} 项</a></div><div class="routes">{route_html}</div></section>
     <section class="section split"><div><div class="section-title"><h2>最近完成实测</h2><a href="catalog/?status=verified&scope=studio">查看实测条目</a></div><ul class="tool-list" style="list-style:none;padding:0;margin:0">{''.join(row(r) for r in featured)}</ul></div><aside class="feature-panel"><h3>第一次接触这些插件？</h3><p>先确认适用软件和依赖，再读使用步骤。版本号、已安装和已实测，是三件不同的事。</p><ul class="mini-toc"><li><a href="guide/#before">安装前看什么 {icon('arrow')}</a></li><li><a href="guide/#test">如何用副本试一遍 {icon('arrow')}</a></li><li><a href="guide/#restore">出问题怎么退回 {icon('arrow')}</a></li><li><a href="about/#status">怎样理解实测状态 {icon('arrow')}</a></li></ul></aside></section>'''
     if (SOURCE/'assets/projector-on.png').exists():
@@ -124,17 +135,10 @@ def plugin(r,records):
     return shell(r['name'],top+'<div class="reader"><article class="prose">'+''.join(parts)+'</article>'+aside+'</div>','plugins/'+r['slug']+'/','catalog',r['summary'])
 
 def progress(records,selected):
-    # The selected 41 and latest 15 are distinct, bounded sets, not whole-catalogue coverage.
-    matched=[r for r in records if r.get('selected_index') in (3,5,6,8,9,12,14,15,17,19,24,27,29,38,40)]
-    if len(matched)!=15:
-        names=['StudioFixes','Drag-Resize','SceneNotes','RadialMenu','ManageableSkirts','StudioVoice','TimelinePOVSwitchX','KKS_PovX','Extra Move Axis','Mune Restoration','DynamicBoneDistribution','LiquidShader','Unity Projectors','DragDoll PLUS','AntiGravity']
-        matched=[]
-        for n in names:
-            r=next((r for r in records if n.lower() in r['name'].lower()),None)
-            if r and r not in matched:matched.append(r)
-    rows=[('指定操作已有实测',19),('保留现有版本或成员',9),('已有暂缓决定',6),('缺目标完整版本',4),('Maker 工作流后置',2),('缺兼容播放样本',1)]
-    body=f'''<header class="page-head"><nav class="breadcrumb"><a href="../">首页</a><span>/</span><span>更新与实测</span></nav><h1>做到哪里，清楚记下来</h1><p>记录具体功能的结果，也保留尚未覆盖的部分。目录收录和游戏内验证分别计数。</p></header><div class="progress-summary"><div><h2>原选 41 项的当前状态</h2><table class="status-table"><thead><tr><th scope="col">状态</th><th scope="col">项目数</th></tr></thead><tbody>{''.join(f'<tr><td>{t}</td><td>{n}</td></tr>' for t,n in rows)}</tbody></table></div><div><h2>实测是怎样做的</h2><p>在独立的 KKS Studio 中，使用原厂衣装和自建场景，执行真实插件与原生操作，再检查保存、重新加载和渲染结果。</p><p>部分交互用确定性输入驱动，不代表全部物理鼠标操作。某项通过，也不代表所有角色、服装或插件组合都通过。</p><p class="notice">完整目录有 {len(records)} 项。这里的 41 项是既定选单，本轮 15 项是其中的 Studio 功能；请不要将这些分母混在一起。</p></div></div><div class="timeline"><section class="update-entry"><time datetime="2026-12-01">2026 / 12 / 01</time><div><h3>完成 15 项 Studio 指定操作验证</h3><p>398 条对应检查通过，涵盖界面、笔记、摆姿、声音、POV、动态骨、投影与液面。每个条目写明具体通过的操作和适用范围。</p><ul class="verified-grid">{''.join(f'<li><a href="../plugins/{r["slug"]}/">{esc(r["name"])}</a></li>' for r in matched)}</ul></div></section><section class="update-entry"><time datetime="2026-12-01">2026 / 12 / 01</time><div><h3>修复径向菜单的光源入口</h3><p>Char Light 的原生按钮路径与面板可见性判断已修正。正式版 1.0.0 的五种菜单动作通过，原插件和配置保留。</p><p><a href="https://github.com/Lin-Phoeo/kks-kb/pull/29">查看修复源码与验证记录</a></p></div></section><section class="update-entry"><time datetime="2026-11-30">2026 / 11 / 30</time><div><h3>保留已有工具的使用记录</h3><p>物件自然排序、场景播放、LUT、Skybox 迁移及纹理导出等工具已有各自的教程和验证边界。需要升级时先看兼容说明。</p><p><a href="../catalog/?q=Skybox">查 Skybox</a> · <a href="../catalog/?q=FYUV">查 FYUV</a> · <a href="../catalog/?q=ScenePlayer">查 ScenePlayer</a></p></div></section><section class="update-entry"><time>下一步</time><div><h3>把缺口留在明处</h3><p>StripTease2 Lite 仍缺兼容的已制作形变轨道；四个目标完整包尚未取得。Maker 收藏和分眉流程后置，主游戏专用功能不继续扩大验证。</p><p><a href="../catalog/?status=missing">查看待取得版本</a> · <a href="../catalog/?scope=maker">Maker 相关资料</a></p></div></section></div>'''
-    return shell('更新与实测',body,'progress/','progress','查看 KKS Studio 插件整理和实测进度，区分已验证操作、缺件、暂缓和未覆盖范围。')
+    if UPDATES is None:
+        raise ValueError('Progress requires reviewed update data')
+    return shell('项目历程',render_timeline(UPDATES,selected,len(records)),'progress/','progress',
+                 '从最初调研到每轮整理、修复和实机验证，按时间看工作、结果与下一步。原始资料本地留存。')
 
 def guide():
     sections=[('before','安装前，先核对四件事','<ol><li><strong>适用软件：</strong>KKS、KK、HS2 和 Unity 工具不能只凭相似名称互换；Studio、Maker、主游戏入口也不同。</li><li><strong>版本与档次：</strong>Free、Lite、Plus、完整版分别核对。来源更新不等于本机已经升级。</li><li><strong>前置依赖：</strong>确认 BepInEx、KKSAPI、MaterialEditor、Timeline 等所需版本。只补确实需要的部分。</li><li><strong>备份：</strong>保留原插件、配置和场景副本，记录本次改动。</li></ol>'),('find','从你要做的事找工具','<p>在完整目录输入用途，例如“裙骨”“笔记”“视角”“投影”。再用适用范围和验证状态缩小结果。知道插件名字时，可以直接搜索名称或作者。</p><p>条目页把操作、依赖和兼容信息放在一起；“作者与原始来源”提供进一步核对的入口。</p>'),('test','用一个小场景试一遍','<ol><li>新建测试场景，使用普通着装的角色或简单物件。</li><li>一次只验证一个功能：先看开关是否生效，再看关闭、撤销是否恢复。</li><li>需要保存的数据，另存新文件，退出软件后重新打开核对。</li><li>遇到异常，记录插件版本、具体动作与日志，不要只凭“成功加载”判断功能正确。</li></ol>'),('restore','出问题，先恢复到已知可用状态','<p>退出软件后，将本次新增的插件移出加载目录，并恢复对应配置备份。保留失败样本和日志，用副本定位；不要用下载到的旧包覆盖已经验证过的本地修订。</p><p>独立兼容补丁通常可以单独移除；会改变场景数据的工具，应按它的专属教程回退。</p>'),('status','怎样阅读这份资料库','<p>“指定操作已实测”只覆盖条目里明确列出的动作；“已有安装记录”不等于完整功能通过；“有公开来源”只说明能查到作者资料。</p><p>目录包含工具、依赖和参考资料，并不是推荐全部安装。按自己的制作流程选用，保留可以稳定工作的组合。</p>')]
@@ -146,7 +150,9 @@ def about():
     return shell('关于资料库',body,'about/','about','了解资料库的内容、状态含义、来源边界与隐私。')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'_site');parser.add_argument('--data',type=Path,default=SOURCE/'data/catalog.json');args=parser.parse_args()
+    global UPDATES
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'_site');parser.add_argument('--data',type=Path,default=SOURCE/'data/catalog.json');parser.add_argument('--updates',type=Path,default=SOURCE/'data/updates.json');args=parser.parse_args()
+    UPDATES=load_updates(args.updates)
     output=args.output.resolve();input_file=args.data;payload=json.loads(input_file.read_text('utf-8-sig'));records=payload['records']
     seen=set()
     for r in records:
@@ -161,11 +167,12 @@ def main():
     for r in records:write('plugins/'+r['slug']+'/index.html',plugin(r,records))
     not_found=shell('没有找到页面','<section class="page-head"><h1>这个地址暂时没有内容</h1><p>资料可能已经调整位置。回到目录，按插件名称重新查找。</p><p><a class="btn" href="/kks-kb/catalog/">打开资料目录</a></p></section>')
     # Pages serves this shell at any missing depth; its local assets and navigation must use the project root.
-    not_found=re.sub(r'(href|src)="(?!https:|/|#)([^"]*)"',lambda m:m[1]+'="/kks-kb/'+('' if m[2]=='./' else m[2])+'"',not_found)
+    not_found=re.sub(r'(href|src|data-updates-url|data-progress-url)="(?!https:|/|#)([^"]*)"',lambda m:m[1]+'="/kks-kb/'+('' if m[2]=='./' else m[2])+'"',not_found)
     write('404.html',not_found)
     payload['records']=records;write('data/catalog.json',json.dumps(payload,ensure_ascii=False,indent=2)+'\n');write('.nojekyll','')
     urls=['','catalog/','guide/','progress/','about/']+['plugins/'+r['slug']+'/' for r in records]
     write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{ORIGIN+u}</loc><lastmod>{payload.get("updated","2026-12-01")}</lastmod></url>' for u in urls)+'</urlset>')
+    write('data/updates.json',json.dumps(UPDATES,ensure_ascii=False,indent=2)+'\n')
     write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'sitemap.xml\n')
     print(json.dumps({'records':len(records),'pages':len(urls)+1,'output':str(output)},ensure_ascii=False))
 

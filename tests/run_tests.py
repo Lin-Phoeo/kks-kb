@@ -16,6 +16,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BROWSER_TESTS = {
+    'test_public_updates_browser.PublicUpdatesBrowserTests.test_browser_notice_versions_privacy_keyboard_and_timeline',
     'test_home_discovery.HomeDiscoveryTests.test_browser_home_discovery_search_assistant_resume_and_layout',
     'test_catalog_browser.CatalogBrowserTests.test_browser_catalog_filter_clear_count_and_empty_state',
     'test_catalog_browser.CatalogBrowserTests.test_browser_search_submit_readable_results_and_safe_highlights',
@@ -25,7 +26,7 @@ BROWSER_TESTS = {
     'test_reader_browser.ReaderBrowserTests.test_browser_mobile_outline_collapses_after_selection_and_respects_large_text',
     'test_reader_browser.ReaderBrowserTests.test_browser_folded_anchor_opens_only_ancestors_and_survives_history',
 }
-BROWSER_ONLY_MODULES = {'test_reader_browser', 'test_catalog_browser'}
+BROWSER_ONLY_MODULES = {'test_reader_browser', 'test_catalog_browser', 'test_public_updates_browser'}
 
 
 def leaves(suite):
