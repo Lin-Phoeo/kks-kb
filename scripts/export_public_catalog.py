@@ -200,6 +200,7 @@ def validate_public(catalog):
         if not r["sources"]:
             require("无公开地址" in json.dumps(r["sections"], ensure_ascii=False), "Missing source boundary")
         serialized = json.dumps(r, ensure_ascii=False)
+        require(not re.search(r"</?[A-Za-z][^>]*>", serialized), "Raw markup in public record")
         require(not PRIVATE_PATTERN.search(serialized), "Private content detected in public record")
         require(not NARRATIVE_PATTERN.search(serialized), "Private narrative detected in public record")
     for item in catalog["selected"]["items"]:

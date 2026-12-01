@@ -11971,7 +11971,7 @@
       "status": "available",
       "verification": "有此候选资料；具体发行、依赖及实际运行效果仍需按目标版本核验。",
       "dependencies": [
-        "Chrome Manifest V3，权限activeTab/downloads/storage以及host_permissions/content_scripts的<all_urls>。"
+        "Chrome Manifest V3，权限activeTab/downloads/storage以及host_permissions/content_scripts的所有网址权限。"
       ],
       "cautions": [
         "本项以外部工具或开发流程为主，程序不能直接当作 Studio 插件安装。"
