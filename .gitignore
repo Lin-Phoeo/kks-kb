@@ -48,3 +48,8 @@ node_modules/
 Thumbs.db
 desktop.ini
 nul
+
+# Generated public Pages artifact and local design-session records
+/_site/
+/_preview/
+/site/.impeccable/questions/

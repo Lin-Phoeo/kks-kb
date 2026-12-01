@@ -1,0 +1,39 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Static HTML, CSS and browser JavaScript with a Python build script. GitHub Pages; no Huawei Cloud deployment. This follows the user's specified static hosting destination and existing local HTML catalogue.
+
+## Users
+
+The creator's Bilibili followers, primarily KKS Studio users reading on phones or looking up a tool beside Studio on a desktop.
+
+## Product Purpose
+
+Publish the existing complete plugin/tool catalogue, usable instructions and accurately bounded verification progress. Readers should find the right tool, understand its prerequisites and current evidence, and reach the original author's public distribution page.
+
+## Capabilities and Constraints
+
+Search, category/scope filters, shareable plugin pages, readable tutorials, a progress page and updates. Static deployment without accounts, tracking or an AI backend. Site content is a reviewed public projection of local records, never a copy of the local archive. Do not publish AZee community chats, member information, community attachments, local paths, raw private logs, credentials or third-party binaries. Public plugin facts and official source links may remain even where a local discovery came from a community. Existing third-party names remain names; no invented affiliation.
+
+## Evidence on Hand
+
+258 local catalogue records. Original selected set of 41 items has 19 bounded verified, 9 retained, 6 deferred, 4 missing target editions, 2 Maker workflows deferred and 1 missing playback sample. The latest Studio run covered 15 selected items with 398 checks; these are not all 258 items verified. Source data remains outside the public repository.
+
+## Brand Commitments
+
+Chinese-first, content and reading first. Avoid repetitive tiny explanatory text and decorative English labels. The user supplied StyleKit, MotionSites, Awwwards, Dribbble, UI Design Daily and Meiye as inspiration sources, not as templates to copy. Working public name: KKS Studio 资料库 (an editorial implementation choice, not an asserted brand).
+
+## Product Principles
+
+- Lead with purpose and practical steps.
+- Preserve useful uncertainty and distinctions between original, local repair and unverified versions.
+- Keep the complete catalogue accessible while prioritizing Studio.
+- Make reading, search, navigation and deep links work on mobile and keyboard.
+- Publish updates in a format that can be regenerated and reviewed.
