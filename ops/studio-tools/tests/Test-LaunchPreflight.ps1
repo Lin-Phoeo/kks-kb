@@ -51,6 +51,36 @@ try {
     $stubBytes = [IO.File]::ReadAllBytes($stubExe)
     $stubHash = (Get-FileHash -LiteralPath $stubExe).Hash
 
+    # A label-only descriptor may explicitly report NO_ACCESS_CONTROL after a local label is removed.
+    $knownExe = Join-Path $game 'CharaStudio.exe'
+    [IO.File]::WriteAllBytes($knownExe, $stubBytes)
+    if (-not ('LaunchFixtureSecurity' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+public static class LaunchFixtureSecurity {
+    [DllImport("advapi32.dll", EntryPoint="SetFileSecurityW", CharSet=CharSet.Unicode, SetLastError=true)]
+    public static extern bool SetFileSecurity(string path, uint information, byte[] descriptor);
+}
+'@
+    }
+    $sd = [Security.AccessControl.RawSecurityDescriptor]::new('S:')
+    $buffer = New-Object byte[] $sd.BinaryLength
+    $sd.GetBinaryForm($buffer, 0)
+    if (-not [LaunchFixtureSecurity]::SetFileSecurity($knownExe, 16, $buffer)) {
+        throw "Could not create null-label fixture: $([Runtime.InteropServices.Marshal]::GetLastWin32Error())"
+    }
+    $labelBefore = Get-MandatoryLabel $knownExe
+    if ($labelBefore -cnotmatch 'NO_ACCESS_CONTROL$') { throw "Unexpected fixture label: $labelBefore" }
+    $entryPin = [regex]"(?m)^([ \t]*'CharaStudio\.exe'[ \t]*=[ \t]*)'[0-9a-fA-F]{64}'(?=\r?$)"
+    $pinnedSource = [IO.File]::ReadAllText($fixturePreflight)
+    if ($entryPin.Matches($pinnedSource).Count -ne 1) { throw 'Expected one Studio entry pin.' }
+    $knownPreflight = Join-Path $tools 'Known-Preflight.ps1'
+    [IO.File]::WriteAllText($knownPreflight, $entryPin.Replace($pinnedSource, ('${1}' + "'$stubHash'")))
+    $result = & $knownPreflight -Entry 'CharaStudio.exe'
+    if ($result.before -ne 'implicit-medium' -or $result.action -ne 'unchanged' -or (Get-MandatoryLabel $knownExe) -cne $labelBefore) {
+        throw 'Preflight did not preserve the default label on a known executable.'
+    }
+
     # Create new files after setting inheritance. Explicit Low follows a different preflight branch.
     & (Join-Path ([Environment]::SystemDirectory) 'icacls.exe') $game /setintegritylevel '(OI)(CI)L' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Could not set Low inheritance on the synthetic game directory.' }
@@ -79,4 +109,4 @@ try {
             $target.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected fixture location during cleanup.' }
     Remove-Item -LiteralPath $target.FullName -Recurse -Force
 }
-Write-Output 'PASS: unknown DLL and all four EXE identities rejected; inherited Low preserved; no repair or user-data changes.'
+Write-Output 'PASS: default local label accepted on a known executable; unknown DLL and all four EXE identities rejected; synthetic user data preserved.'

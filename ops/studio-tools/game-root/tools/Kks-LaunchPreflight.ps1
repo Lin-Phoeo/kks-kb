@@ -36,6 +36,8 @@ function Get-KksDigest($stream) {
 }
 function Read-KksLabel($stream) {
     $label = [KksFileSecurity]::Descriptor($stream.SafeFileHandle,16)
+    # LABEL_SECURITY_INFORMATION can render an absent mandatory label as a null SACL.
+    if ($label -cin @('S:NO_ACCESS_CONTROL','S:AINO_ACCESS_CONTROL')) { return 'implicit-medium' }
     if ($label -notmatch '\(' -and $label -match '^(S:[A-Z]*)?$') { return 'implicit-medium' }
     if ($label -cmatch '^S:[A-Z]*\(ML;[A-Z]*;NW;;;ME\)$') { return 'medium' }
     if ($label -cmatch '^S:[A-Z]*\(ML;ID;NW;;;LW\)$') { return 'inherited-low' }

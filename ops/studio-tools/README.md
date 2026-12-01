@@ -21,9 +21,9 @@ Run this in PowerShell from the game folder to check Studio without launching it
 
 `repair-needed` 表示已识别的 EXE 继承了 Low 完整性标签，正常启动时会修复为 Medium。`unchanged` 表示无需修复。`UnityPlayer.dll` 或所选 EXE 的 SHA-256 不匹配时会中止启动。修复记录（`.scratch/launch-preflight/`）和日志快照（`.scratch/studio-session-logs/`）请留在本机。要撤回启动脚本，请恢复备份。
 
-Run the regression from this package directory in a fresh PowerShell session. It uses the .NET Framework 4.x C# compiler and an NTFS temporary directory to build an inert EXE. Only the temporary preflight's DLL pin uses fixture data. Every EXE keeps its published identity check.
+Run the regression from this package directory in a fresh PowerShell session. It uses the .NET Framework 4.x C# compiler and an NTFS temporary directory to build an inert EXE. One test pins this EXE in a temporary script and verifies that a default mandatory label reported as `S:NO_ACCESS_CONTROL` passes without a rewrite. The other tests check the original executable pins.
 
-在新的 PowerShell 会话中，从本工具包目录运行以下 Windows 回归。测试使用 .NET Framework 4.x 的 C# 编译器，在 NTFS 临时目录生成无操作的 EXE。只有临时预检脚本的 DLL 指纹取自夹具，所有 EXE 均按发布版指纹检查。
+在新的 PowerShell 会话中，从本工具包目录运行以下 Windows 回归。测试在 NTFS 临时目录生成无操作的 EXE，用临时脚本登记它的哈希，验证预检可以接受 Windows 表示为 `S:NO_ACCESS_CONTROL` 的默认完整性标签。其他测试用原发行版的 EXE 指纹验证拒绝路径。
 
 ```powershell
 .\tests\Test-LaunchPreflight.ps1
