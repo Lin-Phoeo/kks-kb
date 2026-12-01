@@ -1,0 +1,2 @@
+# The C# source bytes are pinned by source-lock.json on Windows and Linux.
+*.cs text eol=lf
