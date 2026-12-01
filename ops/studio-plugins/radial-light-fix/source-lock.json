@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "RadialLightFix.cs",
+      "sha256": "1b3745d6e0eb1321bad81fed160f94bc556cfdbd93146e85bd95a6bf058fe1a8"
+    },
+    {
+      "path": "AssemblyInfo.cs",
+      "sha256": "aaca783e4e97186c88a5807e2abb29587174cfbd82684386e8c8ef08f76948df"
+    }
+  ],
+  "upstream": {
+    "path": "BepInEx/plugins/ziglo_RadialMenu_KKS.dll",
+    "sha256": "07ea408b28a254337a880536b89176704c80bb16b6e9d868c815c8597e31ec6f",
+    "plugin_guid": "com.yourname.radialmenu",
+    "version": "1.2.0"
+  }
+}
