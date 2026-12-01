@@ -1,0 +1,60 @@
+{
+  "id": 8,
+  "version": "1.0.0",
+  "upstreamSHA256": "07ea408b28a254337a880536b89176704c80bb16b6e9d868c815c8597e31ec6f",
+  "patchSHA256": "0210db59bc48743f67a70daacc742784d23752f25f626d590fd8845eeacf65ce",
+  "runtime": "KKS CharaStudio Unity 2019.4.9f1",
+  "automation": "Plugin-local input reads drive original Update, hover, release and native button callbacks; no physical input proof",
+  "checks": [
+    {
+      "key": "radial.primary.1.hover",
+      "ok": true,
+      "detail": "menu=RadialMenu slot=8 label=Add hover highlighted"
+    },
+    {
+      "key": "radial.primary.1.action",
+      "ok": true,
+      "detail": "native Add.onClick delta=1; visible False -> True; root=0"
+    },
+    {
+      "key": "radial.primary.2.hover",
+      "ok": true,
+      "detail": "menu=RadialMenu slot=8 label=Add hover highlighted"
+    },
+    {
+      "key": "radial.primary.2.action",
+      "ok": true,
+      "detail": "native Add.onClick delta=1; visible True -> False; root=-1"
+    },
+    {
+      "key": "radial.secondary.1.hover",
+      "ok": true,
+      "detail": "menu=RadialMenu slot=5 label=Char Light hover highlighted"
+    },
+    {
+      "key": "radial.secondary.1.action",
+      "ok": true,
+      "detail": "native button=StudioScene/Canvas Main Menu/04_System/Viewport/Content/Light; System.onClick delta=1; Light.onClick delta=1; before system/light=False/False; StudioScene/Canvas Main Menu/04_System/03_Light activeSelf=True activeHierarchy=True alpha=1 interactable=True blocksRaycasts=True; SystemButtonCtrl.select=3"
+    },
+    {
+      "key": "radial.secondary.2.hover",
+      "ok": true,
+      "detail": "menu=RadialMenu slot=5 label=Char Light hover highlighted"
+    },
+    {
+      "key": "radial.secondary.2.action",
+      "ok": true,
+      "detail": "native button=StudioScene/Canvas Main Menu/04_System/Viewport/Content/Light; System.onClick delta=0; Light.onClick delta=1; before system/light=True/False; StudioScene/Canvas Main Menu/04_System/03_Light activeSelf=True activeHierarchy=True alpha=1 interactable=True blocksRaycasts=True; SystemButtonCtrl.select=3"
+    },
+    {
+      "key": "radial.secondary.3.hover",
+      "ok": true,
+      "detail": "menu=RadialMenu slot=5 label=Char Light hover highlighted"
+    },
+    {
+      "key": "radial.secondary.3.action",
+      "ok": true,
+      "detail": "native button=StudioScene/Canvas Main Menu/04_System/Viewport/Content/Light; System.onClick delta=1; Light.onClick delta=0; before system/light=True/True; StudioScene/Canvas Main Menu/04_System/03_Light activeSelf=True activeHierarchy=False alpha=1 interactable=True blocksRaycasts=True; SystemButtonCtrl.select=3"
+    }
+  ]
+}
