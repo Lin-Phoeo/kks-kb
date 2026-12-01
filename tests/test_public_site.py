@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
 SPEC = importlib.util.spec_from_file_location('public_builder', ROOT/'scripts/build_public_site.py')
 builder = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(builder)
@@ -36,13 +37,16 @@ class PublicGuideTests(unittest.TestCase):
     def test_build_from_synthetic_data_emits_deep_links_and_rooted_404(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);data=root/'catalog.json';out=root/'site'
+            updates=root/'updates.json'
+            from test_public_updates import fixture
+            updates.write_text(json.dumps(fixture(),ensure_ascii=False),encoding='utf-8')
             record=dict(id='synthetic',slug='synthetic-tool',name='测试工具',author='测试作者',
                         version='1',summary='用于测试静态构建的合成资料。',category='界面与效率',
                         scope='studio',status='unverified',sections=[dict(title='操作',body='打开测试面板。')],
                         dependencies=[],cautions=[],verification='',sources=[])
             data.write_text(json.dumps(dict(updated='2026-12-01',records=[record],selected={}),ensure_ascii=False),encoding='utf-8')
             run=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/build_public_site.py'),
-                                '--data',str(data),'--output',str(out)],capture_output=True,text=True)
+                                '--data',str(data),'--updates',str(updates),'--output',str(out)],capture_output=True,text=True)
             self.assertEqual(run.returncode,0,run.stderr)
             self.assertTrue((out/'plugins/synthetic-tool/index.html').is_file())
             detail=(out/'plugins/synthetic-tool/index.html').read_text('utf-8')

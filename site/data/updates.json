@@ -1,0 +1,3617 @@
+{
+  "schema": "kks-public-updates/v1",
+  "updated": "2026-12-01",
+  "coverage": {
+    "start": "2026-08-16",
+    "end": "2026-12-01",
+    "note": "从目前可核的2026年8月16日记录起，按留存的研究、交付和验收报告归并116轮。跨日任务显示范围，重复备份不重复计数。8月21日至10月27日的部分早期试验、10月30日、11月9—19日尚无足够独立回执，未据此补造完成记录。历史后续事项是当时状态，当前成果另列。"
+  },
+  "rounds": [
+    {
+      "id": "research-initial-visual-study",
+      "date": "2026-08-16",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "开始拆解材质、布光与色调",
+      "summary": "形成第一批可核日期的画面研究：把材质、灯光、镜头与后期分开，补做色调查找表的数值分析。",
+      "work": [
+        "整理场景来源与技术路线",
+        "分析色调查找表的亮度、饱和度和色偏",
+        "建立分层调校顺序"
+      ],
+      "outcomes": [
+        "留下带明确日期的研究报告和执行路线"
+      ],
+      "verification": "依据正文明确写出的2026年8月16日研究与数值实测记录；本次未重跑实验。早期风格归因和预设建议后来有修订，不能作为已复现证明。",
+      "remaining": [
+        "完整画面复现、具体作品的原始参数和现行兼容性尚未证明"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=LUT"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-lut-chain-experiments",
+      "date": "2026-08-16",
+      "end_date": "2026-08-18",
+      "date_precision": "range",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "试验调色链并整理失败经验",
+      "summary": "在早期色调分析后继续验证曝光、色调查找表和后期处理顺序，整理15项试验经验。",
+      "work": [
+        "比较多种色调映射组合",
+        "核对查找表布局与导入标记",
+        "记录饱和度与高光处理中的失败方案"
+      ],
+      "outcomes": [
+        "形成有明确历史出处的调色工程说明",
+        "把被实测推翻的旧判断留作纠错记录"
+      ],
+      "verification": "整理稿引用8月18日实测收敛版，8月16日已有相关数值分析；本条用两日期作为这一轮继续试验的文字界限，不确定每次子试验的具体日。旧参数仅属当时样本。",
+      "remaining": [
+        "旧稿含后来被收紧的绝对化表述",
+        "不同材质、版本和场景不保证同一参数有效"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=LUT"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-lightmap-runtime-binding",
+      "date": "2026-08-20",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "烘焙光照首次形成运行时绑定证据",
+      "summary": "旧场景记录从光照贴图未绑定推进到七组光照贴图、134个渲染对象有绑定，为后续场景移植留下可核基础。",
+      "work": [
+        "追查打包后光照贴图未加载的问题",
+        "用外部光照资源与对象绑定表恢复关联"
+      ],
+      "outcomes": [
+        "历史运行记录显示七组颜色与方向光照贴图",
+        "134个对象绑定记录得到后续交叉核对"
+      ],
+      "verification": "后续只读核对报告逐行引用2026年8月20日08:54:44运行记录。它支持当次绑定存在；不证明逐像素采样、动态人物间接光或实时全局光照成功。",
+      "remaining": [
+        "当前构建、资源和插件的同一性需另核",
+        "人物受光、反射与保存重载尚未闭环"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=lightmap"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-october-shader-revisit",
+      "date": "2026-10-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "重新拆分着色器与整体画面路线",
+      "summary": "把材质层从整体画面方案中单独整理，开始核对着色器能力与实际作品说明之间的差别。",
+      "work": [
+        "整理材质、光照、镜头和后期的职责",
+        "核对着色器说明与旧画面路线"
+      ],
+      "outcomes": [
+        "留下正文标注10月28日的材质研究入口"
+      ],
+      "verification": "材质研究标题明确日期；另一路线中的10月27日只出现在媒体文件引用中，本次不据此认定当天开展研究。后来11月研究撤回部分风格归因。",
+      "remaining": [
+        "当时作品归因和比例判断仍需后续逐句核验"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E6%9D%90%E8%B4%A8"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-october-research-route",
+      "date": "2026-10-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "把资料搜索整理为可复核流程",
+      "summary": "建立站内检索、多来源发现、正文核对的顺序，并用实测记录区分“找到线索”和“读到依据”。",
+      "work": [
+        "核对搜索工具可用性",
+        "合并重复链接",
+        "制定事实、观察和未验证假设的分层口径"
+      ],
+      "outcomes": [
+        "留下六组查询得到33条去重结果的记录",
+        "把正文核对列为研究完成条件"
+      ],
+      "verification": "流程文档正文记录当日10:55与11:20的工具实测；仅代表当时链路，不证明今天仍可用，也不代表所有结果均经技术验证。",
+      "remaining": [
+        "历史搜索结果仍需逐项技术核验"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E8%B0%83%E7%A0%94"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-library-foundation",
+      "date": "2026-10-31",
+      "end_date": "2026-11-01",
+      "date_precision": "range",
+      "phase": "library",
+      "status": "partial",
+      "title": "资料库成型并重建手册目录",
+      "summary": "将分散技术材料组织成可检索的资料库，随后多次调整章节结构，形成手册式阅读入口。",
+      "work": [
+        "建立检索与阅读应用",
+        "整理图文和来源资料",
+        "迭代手册分章与信息结构"
+      ],
+      "outcomes": [
+        "交接记录明确网站初次提交与次日目录重建",
+        "开始区分原始材料、派生阅读内容和检索索引"
+      ],
+      "verification": "历史交接正文给出10月31日首次提交和11月1日上午重建阶段；本次未查远端提交或运行旧服务。日期是该阶段的文字界限。",
+      "remaining": [
+        "全库语义审查、图片对应与检索质量仍需后续修正"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E6%89%8B%E5%86%8C"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-bounded-collection-tool",
+      "date": "2026-11-02",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "completed",
+      "title": "验证有限范围的资料采集工具",
+      "summary": "选用现成工具完成单个技术讨论的有限采集，核对去重、编辑时间和数据库完整性，为资料归档建立验收边界。",
+      "work": [
+        "比较现成工具能力",
+        "对单个样本执行采集与暂停",
+        "检查记录身份和数据库完整性"
+      ],
+      "outcomes": [
+        "单样本验收形成12项检查回执",
+        "明确采集数量与已读内容不能互相替代"
+      ],
+      "verification": "当日研究说明记载单样本与12项检查；不是全站历史覆盖或完整编辑历史恢复。",
+      "remaining": [
+        "更大范围的覆盖、资源正文与历史编辑仍未证明"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%BD%92%E6%A1%A3"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-creator-method-evidence",
+      "date": "2026-11-02",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "把作品制作说明与画面猜测分开",
+      "summary": "按公开制作说明拆分材质、角色资源、动作、相机和输出职责，撤掉由画面观感推定唯一插件和参数的说法。",
+      "work": [
+        "核对公开制作署名与技术说明",
+        "区分工具能力和实际使用证据",
+        "标出旧稿中过度归因的句子"
+      ],
+      "outcomes": [
+        "形成可追溯的制作方法矩阵",
+        "明确分辨率标签不能证明显示器、捕获尺寸或编码参数"
+      ],
+      "verification": "当日报告只核公开技术文本；未观看作品媒体、未做视觉相似度测量或游戏复现。",
+      "remaining": [
+        "精确灯位、材质数值、镜头曲线和输出编码仍未取得"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%88%9B%E4%BD%9C"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-lighting-primary-research",
+      "date": "2026-11-02",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "核对全局光照、烘焙与移植路线",
+      "summary": "整理56个来源入口，建立引擎版本与渲染管线边界，并把静态地图烘焙、人物间接光和实时全局光照分开。",
+      "work": [
+        "核对官方手册和公开项目",
+        "检查光照贴图、探针、材质变体的迁移条件",
+        "将旧场景实验按同一案例去重"
+      ],
+      "outcomes": [
+        "49个来源取得原文或相关片段",
+        "形成10条短知识整理和待接收建议"
+      ],
+      "verification": "当日研究研究说明明确数量、失败来源和阅读范围；没有游戏运行实验，短说明文件也不能证明插件可直接使用。",
+      "remaining": [
+        "中文视频完整步骤、当前插件组合与运行时闭环仍缺"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=GI"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-07",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "读完一批旧资料并修正光照记录",
+      "summary": "补读该批剩余技术材料，使这一批的正文阅读完成；同时核对光照修订和原件哈希口径。",
+      "work": [
+        "完成该批剩余正文阅读",
+        "区分文件原始字节哈希与换行规范化哈希",
+        "审核两处光照限定表述"
+      ],
+      "outcomes": [
+        "形成10项可审接收建议",
+        "两处光照拟文受限接受，另一处按运行快照改稿待验"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "其他批次正文、图像与运行验证仍未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-08",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "深读法线、遮罩与形态键处理",
+      "summary": "围绕七个技术主题审读既有材料，补核遮罩合成代码和不同版本的法线处理规则。",
+      "work": [
+        "拆分法线、遮罩、纹理采样和形态键问题",
+        "阅读固定代码片段与版本化手册",
+        "继续审核四处旧稿归因"
+      ],
+      "outcomes": [
+        "形成八项合并或引用候选",
+        "旧稿累计八处有接收文本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "示意图未逐图阅读",
+        "脚本未执行，当前游戏行为未验证"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-09",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "整理导出、去色带与色彩标签知识卡",
+      "summary": "把输出阶段、去色带、色彩标签和贴图采样整理成四份可查条目，避免混淆发布标签与真实捕获参数。",
+      "work": [
+        "实读三个固定技术主题",
+        "核对官方色彩和滤镜说明",
+        "审核四处旧稿的过度推断"
+      ],
+      "outcomes": [
+        "四份知识卡进入暂存审稿",
+        "旧稿累计12处有接收文本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "未分析实际视频文件",
+        "知识卡未应用到生产资料"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-10",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "补核辉光、调色与相机分支",
+      "summary": "整理辉光和调色的分层排查方法，继续撤销无依据的作者参数和输出设备归因。",
+      "work": [
+        "审读五个技术主题",
+        "保存并按范围阅读五份公开代码",
+        "接受四处限定表述"
+      ],
+      "outcomes": [
+        "形成三张合并知识卡及一项新候选",
+        "旧稿累计16处有接收文本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "剩余13处旧稿及光照草稿继续待审"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-precompact-evidence-increment",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "paused",
+      "title": "补核历史线索后保留断点",
+      "summary": "补核一批精确历史技术线索，补充多镜头、法线、遮罩与色调变换的有限结论后暂停。",
+      "work": [
+        "核对新增范围与旧资料是否重叠",
+        "阅读选定上下文",
+        "限定色调变换的不可逆性说法"
+      ],
+      "outcomes": [
+        "形成四项可审知识候选",
+        "保留未读部分和精确缺口，支持后续接续"
+      ],
+      "verification": "本批明确区分保存量与实际阅读量；仅整理已读技术结论。暂停来自当时压缩请求，并非全部目标完成。",
+      "remaining": [
+        "其余内容未完成语义审读",
+        "候选尚未接收、应用或运行验证"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E8%89%B2%E5%BD%A9"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-research-first-five-close",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "首批五轮研究收口并开始修订旧稿",
+      "summary": "汇总连续五轮制作方法、工具版本和资料首读成果，开始逐句审核旧文，避免把搜索量和文件量当成新增知识量。",
+      "work": [
+        "合并分批方法证据",
+        "补核公开发行版本",
+        "审核29处旧表述中的首批四处"
+      ],
+      "outcomes": [
+        "三处拟文获得编辑接受，一处改稿继续待审",
+        "形成分批可审接收清单"
+      ],
+      "verification": "收口报告与接收索引共同说明第2至5轮增量；本条合并同一收口任务，不把其多个报告重复计数。编辑接受不等于已应用或入库。",
+      "remaining": [
+        "剩余旧稿修订、语义去重与受控入库尚未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-resume-batch-one",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "恢复研究并核对版本门槛",
+      "summary": "继续整理制作方法，区分材质编辑器不同功能的最低版本，补核贴图偏移、平滑处理与旧修复建议的适用范围。",
+      "work": [
+        "核对新批次与既有资料的重复情况",
+        "阅读选定的重点技术上下文",
+        "将旧建议与公开代码修复相互核对"
+      ],
+      "outcomes": [
+        "形成10项可审条目",
+        "将保存范围与已读技术内容分别记账"
+      ],
+      "verification": "当日恢复批次报告明确已读与仅保存的范围；公开代码仅阅读相关范围，未安装运行。",
+      "remaining": [
+        "未读内容、精确缺口和旧稿接收继续保留"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=MaterialEditor"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-resume-batch-two",
+      "date": "2026-11-03",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "验收中断检查点并补核模型编辑流程",
+      "summary": "从中断检查点验收已保存的技术材料，整理形态键、动态骨骼编辑和材质异常的版本边界。",
+      "work": [
+        "核对检查点哈希与数据库完整性",
+        "审读检查点中的既有技术材料",
+        "区分旧教程、当前代码和待复现故障"
+      ],
+      "outcomes": [
+        "形成八项可审知识",
+        "接受一处去掉无依据数值上限的修订"
+      ],
+      "verification": "本轮验收上次保存的检查点，未把旧资料重算为新增；代码只读相关函数，没有编译或游戏复现。",
+      "remaining": [
+        "模型往返与保存行为仍需实际场景验证",
+        "知识候选尚未入库"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=Blendshape"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-archive-and-tutorial-curation",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "partial",
+      "title": "保全已有资料并建立分层导读",
+      "summary": "经过多批资料身份核对，建立原件、变体、缺失项和教程阅读状态的分层目录，让后续整理能按缺口继续。",
+      "work": [
+        "逐批核对文件大小与哈希，区分原件和变体",
+        "保全已引用的公开发行版本",
+        "编目94个公开页面并阅读重点制作方法"
+      ],
+      "outcomes": [
+        "形成可追溯的本地资料保全清单",
+        "94页中84页仍标为仅编目，未伪装成全部读完",
+        "公开发行文件与教程页面分别统计"
+      ],
+      "verification": "依据当天小型验收时间和后续汇总入口；多波结果合并为保全阶段，不把下载、解码、研读和兼容验证混算。本次仅核对已存报告。",
+      "remaining": [
+        "部分原件身份与缺失内容仍待核",
+        "教程图像语义阅读、游戏复现和异地备份未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%BD%92%E6%A1%A3"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-11",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "核对材质滚转与位移通道冲突",
+      "summary": "区分材质球贴图滚转、平面反射和位移贴图通道，保留同版本文档中尚未解决的通道矛盾。",
+      "work": [
+        "实读该批材质技术材料",
+        "核对公开版本文档",
+        "审核四处旧稿"
+      ],
+      "outcomes": [
+        "形成四项合并、引用或待定条目",
+        "旧稿累计20处有接收文本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "绿色与透明通道的文档冲突仍待验证",
+        "未运行相关材质"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-12",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "拆分骨骼、虹膜与物理仿真边界",
+      "summary": "整理虹膜滑块派生值、蒙皮骨骼对齐和动态骨骼工具说明，明确编辑器占位类型不等于游戏物理仿真。",
+      "work": [
+        "阅读该批骨骼与眼部技术材料",
+        "核对固定工具源码",
+        "复核四处旧稿拟文"
+      ],
+      "outcomes": [
+        "形成四项可审条目",
+        "旧稿累计24处有接收文本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "游戏序列化、骨骼修复与动作适配未实测"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-13",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "完成29处旧稿的限定修订预演",
+      "summary": "为29处过度归因准备接受文本，在六份隔离副本中预演替换，并补充环境遮蔽与工具计划的证据边界。",
+      "work": [
+        "补核公开制作方法和官方手册",
+        "完成三个技术主题的阅读",
+        "生成仅含已接受修改的对照稿"
+      ],
+      "outcomes": [
+        "29个位置全部有接收文本，其中一处使用独立改稿",
+        "形成六份可审副本"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "副本其余断言未全审",
+        "修订尚未写回旧文或进入生产检索"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-14",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "复核旧流程并收紧深度与色彩说法",
+      "summary": "识别旧教程已撤回的参数，分开绘制顺序、深度比较与深度写入，并整理四组残留表述。",
+      "work": [
+        "核对两篇历史方法说明",
+        "阅读版本化引擎手册",
+        "用有限数值反例检验绝对化表述"
+      ],
+      "outcomes": [
+        "形成三项知识候选",
+        "四组七处残留问题进入待审"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "数值反例不是游戏或GPU实验",
+        "在线材料存在访问门槛，未据此判定内容不存在"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-15",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "以固定代码修正单光源断言",
+      "summary": "在固定着色器代码中找到条件性的四灯路径，修正仅凭缺少附加光照阶段就断言只支持单灯的说法。",
+      "work": [
+        "阅读主光照与片元相关代码",
+        "限定相机资源页面能证明的范围",
+        "接收上一轮四组限定措辞"
+      ],
+      "outcomes": [
+        "四组七处限定文本获得编辑接受",
+        "多灯结论保留版本、关键词和调用路径前提"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "当前游戏版本和实际材质仍未验证",
+        "编辑接受尚未应用到旧库"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-round-16",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "按独立快照收口光照修订",
+      "summary": "把不同光照快照中的环境参数分开，接受一处受限改稿，避免把多个实验阶段拼成同一次成功。",
+      "work": [
+        "重核运行快照摘要与对象分布",
+        "区分环境光模式和反射模式",
+        "冻结本轮研究与修订状态"
+      ],
+      "outcomes": [
+        "十项光照修订中三项获得受限接受",
+        "保留旧撤回判断和未决构建对应关系"
+      ],
+      "verification": "依据本批正文结果、审读量与接收边界；本次仅复核历史报告。编辑接受、资料保存、语义阅读和游戏实测分别计数。",
+      "remaining": [
+        "其余七项光照修订仍未接受",
+        "全部研究目标、入库与真实运行闭环尚未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%A0%94%E7%A9%B6"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-porting-data-audit",
+      "date": "2026-11-04",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "completed",
+      "title": "定位场景移植中的光照数据断点",
+      "summary": "逐项核对地图对象、光照贴图、反射与探针数据，明确“资源进包”与“运行时真正使用”之间还缺哪些环节。",
+      "work": [
+        "将135个地图对象样本与134条绑定逐一对照",
+        "检查七组颜色和方向光照贴图及反射资源",
+        "审查材质、第二套纹理坐标和探针空数据"
+      ],
+      "outcomes": [
+        "查明119处零缩放显示与打印精度兼容，不能直接当坏数据",
+        "形成静态地图、动态人物、反射和后期的分层核验路线"
+      ],
+      "verification": "本批只读资源和历史运行记录，验收时间明确为11月4日；未启动游戏。元数据一致不证明像素身份、着色器采样或完整场景保真。",
+      "remaining": [
+        "构建到插件的对应、人物间接光、反射恢复和保存重载仍需实测"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=lightmap"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-runtime-config-compatibility-correction",
+      "date": "2026-11-05",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "completed",
+      "title": "撤回幽灵配置和跨游戏工具适配判断",
+      "summary": "核对实际插件与配置后，撤回“两套后期同时生效”的判断，并把其他游戏或编辑器工具与可直接使用的KKS插件分开。",
+      "work": [
+        "第27批检查配置对应的真实程序集",
+        "第29批核对替代烘焙工具的目标游戏和引擎管线",
+        "记录反射与多灯能力的尚待验证条件"
+      ],
+      "outcomes": [
+        "未找到实现的旧配置不再被当成运行中的效果",
+        "不再把编辑器切换工具或其他管线项目列为即装即用方案"
+      ],
+      "verification": "同日收口表与两份核查报告相互对应；无附加光照阶段曾被过度解释为多灯限制，随后由实际灯光作用层检查纠正，不能沿用旧归因。",
+      "remaining": [
+        "真正兼容的烘焙与实时光照插件仍需开发及场景验证"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=PPE"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-shader-semantics-and-bundle",
+      "date": "2026-11-05",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "连续三批核对材质文档、代码与包内容",
+      "summary": "把着色器文档语义、固定代码和本地包内数据相互对照，整理法线、反射、边缘光与烘焙支持的版本条件。",
+      "work": [
+        "第25批检查官方文档中的版本和草案边界",
+        "第26批核对反射、环境光和边缘光的代码路径",
+        "第28批检查着色阶段与法线贴图编码"
+      ],
+      "outcomes": [
+        "找出仅凭配置或属性名称容易误判的环节",
+        "明确材质名称、包内阶段和实际角色分配是不同证据"
+      ],
+      "verification": "11月5日收口表明确三批编号，另读三份原报告。静态包检查不证明GPU运行；部分当时过强的烘焙、法线和多灯说法在后续记录中收紧。",
+      "remaining": [
+        "具体角色是否使用目标材质、动态光照和真实法线采样需单独验证"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=Shader"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-material-migration-rollback",
+      "date": "2026-11-06",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "completed",
+      "title": "材质自动迁移出现白模并完成回退",
+      "summary": "通过普通材质与目标材质角色的对照，确认只替换着色器名称不能自动补齐专有贴图和属性，停止全局替换并回退。",
+      "work": [
+        "检查角色实际材质分配",
+        "对比原生目标材质角色与全局替换结果",
+        "恢复原自动替换路线"
+      ],
+      "outcomes": [
+        "保留白模失败与回退记录",
+        "后续改为按材质核对贴图、颜色和专有属性"
+      ],
+      "verification": "11月6日实测记录明确失败现象、对照和已回滚状态；这是当时样本的迁移结论，不是所有转换工具都不可行。",
+      "remaining": [
+        "完整迁移工具、不同角色的兼容与保存重载仍未验收"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=ShaderSwapper"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-studio-control-light-mask",
+      "date": "2026-11-06",
+      "end_date": "2026-11-07",
+      "date_precision": "range",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "跑通控制接口并纠正灯光作用层",
+      "summary": "控制接口完成十项有限检查；对“加灯不照角色”的调查最终转到灯光作用层，撤回先前着色器归因。",
+      "work": [
+        "验证场景、相机、截图、角色和灯光操作",
+        "对照开关灯与角色亮度",
+        "检查角色和地图的灯光作用层"
+      ],
+      "outcomes": [
+        "工具层十项检查留有通过记录",
+        "灯光作用层成为已证原因，早期单光源推论作废"
+      ],
+      "verification": "11月6日驱动和布光记录、11月7日交接共同限定时间范围；接口通过不等于画面质量通过，后续交接仍记录崩溃与视觉验收未完成。",
+      "remaining": [
+        "稳定性、真实角色构图和人眼画面验收尚未闭环"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%81%AF%E5%85%89"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-capture-exposure-and-material-recheck",
+      "date": "2026-11-07",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "回退过曝方案并重建截图验收口径",
+      "summary": "关闭导致过曝的后期预设，发现不同截图路径包含的后处理不同；同日材质转换试验又将“贴图丢失”修正为目标所需渐变贴图缺失。",
+      "work": [
+        "禁用异常预设并检查画面恢复",
+        "对比接口截图与实际窗口画面",
+        "逐项迁移材质纹理并检查目标必需资源"
+      ],
+      "outcomes": [
+        "旧截图口径下的画面结论转为待重验",
+        "保留过曝回退和渐变贴图缺口"
+      ],
+      "verification": "三份当日记录分别标16:50、17:16、17:45；它们支撑连续试验和纠错，不证明全部后期与材质已达标。",
+      "remaining": [
+        "旧优化结论需要按真实画面重验",
+        "目标材质的专有资源与最终观感仍待补齐"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E6%88%AA%E5%9B%BE"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-scene-writer-rollback",
+      "date": "2026-11-07",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "completed",
+      "title": "发现写卡损坏并恢复原场景",
+      "summary": "试验性写卡虽然改到了参数，却丢失地图子对象；重新加载未修改原卡后恢复，并撤回把问题归给材质参数的旧判断。",
+      "work": [
+        "对比写卡前后的场景结构",
+        "重新加载原卡核对对象恢复",
+        "追溯同类旧故障归因"
+      ],
+      "outcomes": [
+        "样本中七个地图子对象恢复",
+        "写卡工具不再被当成可靠的场景编辑路径"
+      ],
+      "verification": "报告正文记11月7日16:50，并记录原卡恢复结果；结论仅限当时工具、版本与场景样本。",
+      "remaining": [
+        "安全写卡、完整结构保留和更多版本仍待独立验证"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%9C%BA%E6%99%AF"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-aces-metrics-limited-acceptance",
+      "date": "2026-11-08",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "改正测量区域后完成有限影调验收",
+      "summary": "排除窗口标题栏对亮度统计的干扰后，完成一组色调映射与曝光对照，历史样本的六项指标进入设定范围。",
+      "work": [
+        "修正截图统计区域",
+        "比较中性、曝光调整与ACES组合",
+        "收口该阶段材质路线和可复现步骤"
+      ],
+      "outcomes": [
+        "历史样本中高光过曝显著下降",
+        "形成带测量口径的配置与阶段总结"
+      ],
+      "verification": "11月8日07:30记录的是有限白色素体样本和六项数值指标；不能替代真实贴图角色、人眼观感、目标风格复现或全场景稳定性验收。",
+      "remaining": [
+        "真实角色、材质差异与最终视觉质量未验收"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=ACES"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-broader-creation-tutorials",
+      "date": "2026-11-08",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "把研究扩展到完整创作流程",
+      "summary": "从单一画面风格转向材质、场景管理、相机动画和视频输出，整理版本化教程与升级回退检查点。",
+      "work": [
+        "整理新目标第2批的视频导出手册",
+        "第13批核对动画工具与桥接依赖",
+        "第15批纠正材质遮罩与法线语义",
+        "后续批次覆盖材质管理、场景保存、关键帧与资源依赖",
+        "第27至28批补充高级后期、帧调度和升级核对"
+      ],
+      "outcomes": [
+        "形成覆盖制作全链的主题索引",
+        "明确61页高级效果手册已提取并索引，纠正旧目录仍写待补的状态"
+      ],
+      "verification": "同日总索引与六份报告正文日期一致；索引覆盖多个连续研究子批，重点报告实际读取，未据索引声称逐页读完所有教程或运行全部插件。",
+      "remaining": [
+        "更多图像和教程全文深读仍需补",
+        "首帧、物理时序、真实角色短片和插件升级后表现仍待实测"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=VideoExport"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-native-reader-first-and-second-stage",
+      "date": "2026-11-20",
+      "end_date": "2026-11-21",
+      "date_precision": "range",
+      "phase": "library",
+      "status": "partial",
+      "title": "恢复图文阅读并验证原生文档样板",
+      "summary": "先恢复已有教程的图片与阅读入口，再为两篇文字处理文档建立保留正文顺序、插图与旧书签的语义阅读候选。",
+      "work": [
+        "首批恢复103篇文档中的图片关联并纳入36篇研究入口",
+        "比较原生文档转换工具和阅读边界",
+        "核对两篇样板的原件哈希、图序、旧书签与缺失回退",
+        "检查窄屏、大字号、原件下载与灯箱"
+      ],
+      "outcomes": [
+        "两篇样板保留103和31次插图出现",
+        "二期44项专项和两组各51项路由检查记录通过",
+        "首期有发布后回执，二期仍为本地候选"
+      ],
+      "verification": "11月20日交接、原生阅读研究与11月21日晚验收相互对应；首轮脚本阻断后重跑通过。桌面窄屏与字号检查不能证明手机实机手势。",
+      "remaining": [
+        "复杂文档结构、更多格式和手机实机手势未全验",
+        "二期发布与全库精确来源匹配仍未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E9%98%85%E8%AF%BB"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-word-pdf-forum-fidelity",
+      "date": "2026-11-22",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "completed",
+      "title": "修复文档表格、PDF与论坛阅读保真",
+      "summary": "两批阅读修复分别处理合并单元格坐标、纯文字PDF页、空白页和论坛正文结构，并保留无法恢复图片的标记。",
+      "work": [
+        "核对表格合并与行首偏移，拒绝不可靠转换",
+        "修复漏掉的纯文字页和长空白",
+        "排除混入正文的头像并恢复折叠标题与换行",
+        "核对原件下载、逐页图像和键盘导航"
+      ],
+      "outcomes": [
+        "前批371项常规与8项浏览器测试记录通过",
+        "后批379项常规与8项浏览器测试记录通过",
+        "六份PDF共76页及八篇样板的双宽阅读留下核对记录"
+      ],
+      "verification": "依据11月22日开发记录中的两批结果，未重新执行旧测试；原件保持不变，仍有一处缺图。历史代码检查通过不等于已合并部署。",
+      "remaining": [
+        "扩大到更多原件和生产发布仍需单独验收"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=PDF"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-corpus-batch-and-ledger",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "partial",
+      "title": "生成批量阅读候选并补齐全库核查台账",
+      "summary": "对114篇可定位原件的带图资料生成阅读候选，并把来源、文本、图片和布局检查汇入逐篇台账。",
+      "work": [
+        "按原件身份生成114篇候选",
+        "将头像与界面图标从正文配图中剔除",
+        "补齐4485篇资料的核查台账",
+        "单列1277篇新增网页归档，不与旧库检查覆盖混算"
+      ],
+      "outcomes": [
+        "114篇候选分为86篇机器就绪和28篇待复核",
+        "16篇论坛资料形成连续阅读版",
+        "台账保留2607篇待处理或核定，1878篇仅为自动检查未发现异常"
+      ],
+      "verification": "批量报告与当日审计记录支撑结果；86篇就绪不是人工全验。旧4485篇的检查不能证明新增网页归档全部通过；历史380项测试另有两项跳过。",
+      "remaining": [
+        "来源未定位、精确图片缺口与新增归档逐篇审读仍有剩余"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E8%B5%84%E6%96%99%E5%BA%93"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-enrichment-one-to-three",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "连续补证材料机制与插件版本",
+      "summary": "对699项研究问题建立补证层，前三批从145张证据卡推进到191张，保留247项未决问题。",
+      "work": [
+        "核对公开代码、版本文档和已有资料身份",
+        "第三批重新分诊263项未决问题",
+        "补充遮罩、法线、多灯、数据导入和编码机制",
+        "逐条检查引文位置与来源哈希并做接口回读"
+      ],
+      "outcomes": [
+        "第三批16项问题取得进一步答案",
+        "补证层增至191张卡和216份来源记录",
+        "未决故障与有用机制卡保持独立"
+      ],
+      "verification": "当日研究说明与23:58本地时间的接口验收对应；来源记录含重新引用和合成实验，不等于216份新增下载，也不证明真实游戏故障已解决。",
+      "remaining": [
+        "247项问题仍需准确版本、原始输入或最小场景",
+        "生成模型回答质量未验"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E8%A1%A5%E8%AF%81"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-image-gap-and-reader-stability",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "partial",
+      "title": "修正缺图统计与阅读页稳定性",
+      "summary": "把装饰小图与正文大图分开，使用已归档图片补回可确定的引用，并修复加载失败回退、重试和图片尺寸预留。",
+      "work": [
+        "用30篇文档校准装饰图规则并保留误判样本",
+        "修复归档图片引用和占位说明",
+        "改善失败回退、重试及加载时布局",
+        "按格式抽样检查就绪候选并整理待复核队列"
+      ],
+      "outcomes": [
+        "规则范围内缺图统计由19篇114处调整为18篇101处",
+        "一篇技术样板补回49处，保留六处真实缺口",
+        "14篇就绪样本的28次双宽检查通过；待复核样本完成计划56次中的40次检查"
+      ],
+      "verification": "当日结果、后续界面验收和抽样报告共同核对。旧“77处补回”含删除占位图，后续已纠正；不把它全算真实恢复。未执行的16次抽样保留未完成。",
+      "remaining": [
+        "规则仍有已知误判样本",
+        "全库逐图语义检查及手机实机手势未完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%9B%BE%E7%89%87"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-knowledge-organization-and-evidence-api",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "completed",
+      "title": "完成既有资料分块整理与证据检索接入",
+      "summary": "将既有技术资料按主题分块整理成1792张知识卡，保留出处、条件和争议，并接入可回读依据的本地检索。",
+      "work": [
+        "审核426个分块，合并重复内容",
+        "复核并收紧过度概括",
+        "生成分类知识卡和699项后续研究问题",
+        "核对知识查询、出处回读与无命中行为"
+      ],
+      "outcomes": [
+        "426个分块有历史验收记录",
+        "12组知识查询和三组出处查询通过当时接口验证",
+        "未决问题保留独立清单"
+      ],
+      "verification": "完成记录、同日接续与接口小报告互相支撑；这里完成的是已存资料整理及检索接入，不证明知识卡中的所有技术结论都经游戏实测。",
+      "remaining": [
+        "699项技术与版本问题继续补证",
+        "未齐材料、生成回答质量和生产应用另验"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%9F%A5%E8%AF%86"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-runtime-bake-and-mcp-research",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "提出运行时烘焙与工作室控制目标",
+      "summary": "明确静态物体光照贴图、人物光照探针、反射刷新和场景重载的目标，同时调查可复用控制接口与已有插件工程。",
+      "work": [
+        "编写运行时烘焙和MCP控制的任务边界",
+        "启动公开资料发现",
+        "盘点已有色彩修复、场景工程与控制脚本的构建入口",
+        "区分编辑器工具与打包后游戏运行时能力"
+      ],
+      "outcomes": [
+        "留下明确需求与初步搜索结果",
+        "识别已有色彩修复产物对应关系，但可重现构建尚待验"
+      ],
+      "verification": "11月23日任务说明、检索报告和插件范围核对实际存在；该目录未见计划所列五份分组完成报告或烘焙闭环验收，不能写成插件已经开发完成。",
+      "remaining": [
+        "运行时烘焙实现、控制协议、完整构建及场景保存重载仍待完成"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E7%83%98%E7%84%99"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-studio-startup-recovery",
+      "date": "2026-11-23",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "completed",
+      "title": "修复启动权限并回到空工作室",
+      "summary": "加载跟踪将启动失败定位到访问权限，备份安全描述后修正启动程序的完整性标签，并通过日常启动入口进入工作室。",
+      "work": [
+        "核对引擎文件存在与签名版本",
+        "复现启动时访问拒绝",
+        "修复必要的完整性标签并核对原内容不变",
+        "从日常启动器验证工作室主界面"
+      ],
+      "outcomes": [
+        "空工作室界面成功打开",
+        "未替换程序二进制，原有所有者与访问控制保持一致"
+      ],
+      "verification": "最终验收验收记录明确2026-11-23 17:18:59及实际启动路径；范围仅到空工作室界面，未逐项测试渲染插件。",
+      "remaining": [
+        "具体插件功能、真实场景与长时间稳定性需另验"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E5%90%AF%E5%8A%A8"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-enrichment-four-and-five",
+      "date": "2026-11-24",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "research",
+      "status": "partial",
+      "title": "补核采样器与公开发行版本",
+      "summary": "第四、第五批进一步核对采样器、材质映射、模糊和反射机制，并将发行页能证明的内容与功能结论分开。",
+      "work": [
+        "检查采样器代码与文字冲突",
+        "核对材质默认值和跨版本映射",
+        "补核四份公开发行页及版本修复范围"
+      ],
+      "outcomes": [
+        "累计229张卡、266份来源记录",
+        "未决问题保留为243项，空发行页不被当成没有相关功能"
+      ],
+      "verification": "11月24日验收验收记录支持本轮时间；研究说明同页保留第四批与第五批不同快照，262/226与266/229不能混当一个时点。未做新游戏实验。",
+      "remaining": [
+        "准确包版本、故障图像、完整日志和最小复现仍缺"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E9%87%87%E6%A0%B7%E5%99%A8"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-evidence-to-isolated-plugin-fixes",
+      "date": "2026-11-25",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "rendering",
+      "status": "partial",
+      "title": "把第六、七批补证推进到插件修复候选",
+      "summary": "从未决问题中筛出可复现的代码缺陷，形成材质清理、布料碰撞体和视频导出的隔离补丁，并验证编码进程阻塞与录制状态恢复。",
+      "work": [
+        "第六批复核243项未决问题并拒收伪装成资源的错误响应",
+        "第七批补齐可用材料与中英混合检索回归",
+        "区分历史材质编辑器补丁与当前版本所需修改",
+        "对比原视频编码方法与修复候选的真实子进程行为"
+      ],
+      "outcomes": [
+        "材质和碰撞体逻辑59项、视频导出42项隔离检查通过",
+        "原方法的标准错误管道阻塞得到对照复现",
+        "补丁保留取消、异常和原物理参数恢复边界"
+      ],
+      "verification": "11月25日两组实现验收及第六、七批小报告支持结果；101项为托管隔离检查，部分Unity对象由桩提供。Windows子进程真实运行，但完整插件与Unity录制未验收。",
+      "remaining": [
+        "完整匹配源码的构建、原生碰撞体行为与真实场景仍需验证",
+        "长期输出内存占用、子进程树取消和原始故障输入仍缺"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=VideoExport"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "research-nov25-incremental-evidence-readback",
+      "date": "2026-11-25",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "library",
+      "status": "partial",
+      "title": "验证资料增量与出处回读",
+      "summary": "为资料更新增加检查点、变化识别与出处回读，区分新增、编辑变化和未观察部分，避免旧快照被误当最新状态。",
+      "work": [
+        "验证失败时保留旧成功结果的检查点逻辑",
+        "核对变化项、转引出处与既有记录复用",
+        "执行本地全量读回和变化项的接口检查"
+      ],
+      "outcomes": [
+        "检查点四项合成测试通过",
+        "当晚变化项与55张卡片有接口读回记录",
+        "未观察内容继续保留未知状态"
+      ],
+      "verification": "采用11月25日20:08检查点回执和22:53接口回执；更新入口后续追加的图像、视频审阅和26日后成果不纳入本条。合成检查点测试明确未调用浏览器。",
+      "remaining": [
+        "不可访问内容和完整编辑历史不在证明范围",
+        "后续追加图像与外部来源成果需按各自时间另审"
+      ],
+      "links": [
+        {
+          "label": "查找相关资料",
+          "url": "catalog/?q=%E6%9B%B4%E6%96%B0"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "maintenance-20261126",
+      "date": "2026-11-26",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "基础维护与五项插件安装",
+      "summary": "完成五项插件安装和启动问题处理，启动可用性与完整功能验收分开记录。",
+      "work": [
+        "核对现有插件和配置并建立回退记录。",
+        "安装配饰菜单、局部加载、时间轴条、动画浏览和姿势浏览五项工具。",
+        "补齐启动辅助程序配置，恢复能够正常启动的控制台设置。"
+      ],
+      "outcomes": [
+        "五项插件已加载；动画与姿势浏览窗口获用户确认可打开。",
+        "用户两次确认原启动弹窗消失，重复日志现象未再重现。"
+      ],
+      "verification": "既有安装报告记录真实启动与用户反馈；未将空场景加载扩大为卡片、姿势或保存流程通过。",
+      "remaining": [
+        "卡片分组、局部加载撤销、姿势应用和保存仍需专项验收。",
+        "退出期 I/O 和通信管道警告仍有记录；计划中的字体及管理器工作不能仅凭计划判完成。"
+      ],
+      "links": [
+        {
+          "label": "PR #10",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/10"
+        },
+        {
+          "label": "PoseBrowser 目录",
+          "url": "catalog/?q=PoseBrowser"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "community-repairs-20261126-28",
+      "date": "2026-11-26",
+      "end_date": "2026-11-28",
+      "date_precision": "range",
+      "phase": "repair",
+      "status": "partial",
+      "title": "社区插件兼容修复与中文适配",
+      "summary": "回读十四组安装及二十六个文件，修复导出、依赖和界面问题，同时保留真实场景与退出异常的边界。",
+      "work": [
+        "修订表达式、裙骨、拖拽、外观编辑和截图生命周期兼容问题。",
+        "补充局部依赖与插件中文显示，保留官方原件和回退。"
+      ],
+      "outcomes": [
+        "普通测试物体的 FBX 与图片导出通过；AssetImport 类型加载 394/394。",
+        "部分空窗口、截图和组件读回通过，长路径导出失败仍保留。"
+      ],
+      "verification": "既有摘要记录空 Studio、实际截图与普通测试物体检查；隐藏控件字段读回不等于可见排版验收。",
+      "remaining": [
+        "复杂模型、角色编辑、物理及场景往返未全面验证。",
+        "退出阶段仍有 Invalid handle 等旧异常；曾引入退出回归的控制台补丁未继续安装。"
+      ],
+      "links": [
+        {
+          "label": "PR #14",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/14"
+        },
+        {
+          "label": "AssetImport 目录",
+          "url": "catalog/?q=AssetImport"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "catalog-baseline-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "首版选型目录与作者原件核对",
+      "summary": "形成一百七十项选型目录，区分升级、付费候选和已装身份；原件归档不视为安装。",
+      "work": [
+        "整理用途、来源、升级候选和免费替代边界。",
+        "核对作者提供的原件，按哈希去重。"
+      ],
+      "outcomes": [
+        "目录含 170 项、35 项优先建议、8 项升级候选和9项付费候选。",
+        "该交付回执记载新增安装为零；两批原件的重复存放不重复计数。"
+      ],
+      "verification": "既有目录交付回执与作者原件摘要相互核对；未读取或公开原件内容。",
+      "remaining": [
+        "同 GUID 替代、跨游戏构建及付费缺包仍需逐项准入。"
+      ],
+      "links": [
+        {
+          "label": "PR #15",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/15"
+        },
+        {
+          "label": "Studio 目录",
+          "url": "catalog/?q=Studio"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-expansion-r2-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "第二轮作者及来源扩展",
+      "summary": "沿已知作者扩展工具来源，核对相关仓库、发行及跨游戏适用范围。",
+      "work": [
+        "分类33位作者的595个公开仓库及256条相关候选。",
+        "对21份明确 KKS 原件和关联作者的工具分别审阅。",
+        "纠正把版务日志当作插件更新来源的误判。"
+      ],
+      "outcomes": [
+        "十项插件原件与现装字节相同，未因此重复安装。",
+        "HS2 工具、依赖不满足的组合及低于现装的版本分别保留限制。"
+      ],
+      "verification": "既有摘要区分仓库分页分类、作品正文、原件与运行；列表数量不等于完整作者研究。",
+      "remaining": [
+        "235条仓库线索未进入发行包深审。",
+        "更广泛来源历史和运行兼容未全覆盖。"
+      ],
+      "links": [
+        {
+          "label": "BlendShapeEditor 目录",
+          "url": "catalog/?q=BlendShapeEditor"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "resource-guide-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "publishing",
+      "status": "completed",
+      "title": "分类资源指南与三十一篇操作教程",
+      "summary": "交付本地资源阅读与筛选页面，制作分步教程并明确教程尚未逐条实机执行。",
+      "work": [
+        "整理302条资源及3条完整工作流。",
+        "编写31篇操作教程，补核27项工具与制作资源。"
+      ],
+      "outcomes": [
+        "页面筛选、详情及合成导出读回已有检查记录。",
+        "原件累计按152条记录、148种哈希统计，不当作插件新增数。"
+      ],
+      "verification": "回执记录7项 Python、6项 Node 和11项浏览器合成检查；没有新增游戏安装。",
+      "remaining": [
+        "10条记录当时缺已核主要公开来源。",
+        "31条操作流程未逐一游戏验证；208条候选仓库待深审。"
+      ],
+      "links": [
+        {
+          "label": "PR #16",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/16"
+        },
+        {
+          "label": "Blender 目录",
+          "url": "catalog/?q=Blender"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "selected-install-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "四十一项选单安装、保留与暂缓",
+      "summary": "按选单完成十六项安装或升级，其余逐项保留、暂缓或等待完整材料。",
+      "work": [
+        "逐项核对选择、版本、依赖和本地修订。",
+        "额外升级 RenameStuff，并整理使用与回退步骤。"
+      ],
+      "outcomes": [
+        "41项分为16项安装或升级、13项保留、8项暂缓、4项待完整包。",
+        "UI 71/71、视频与后期20/20、相机及声音挂接57/57、自有文件夹改名26/26。"
+      ],
+      "verification": "已有真实入口与自动检查记录；人物裙骨、拖拽、语音、Maker 和场景保存未一概通过。",
+      "remaining": [
+        "四个完整付费组件仍缺材料。",
+        "保留 FKIK、不装 KineMod；部分原件来源未独立认证。"
+      ],
+      "links": [
+        {
+          "label": "PR #17",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/17"
+        },
+        {
+          "label": "SceneNotes 目录",
+          "url": "catalog/?q=SceneNotes"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "camerafx-j694-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "partial",
+      "title": "相机效果槽与绑定恢复适配",
+      "summary": "完成 CameraFXSlots 与 J694 的本地适配，实机验证动态槽、材料和挂接，人物操作仍待验。",
+      "work": [
+        "修订 KKS 与相机后期动态槽兼容。",
+        "补充绑定恢复的事件与辅助骨逻辑。"
+      ],
+      "outcomes": [
+        "相机动态槽58/58、实际材料40/40通过。",
+        "绑定恢复启动、挂接及辅助逻辑29/29通过；临时观察器正常撤出。"
+      ],
+      "verification": "既有空 Studio 与自造对象检查支持安装和挂接结论，不覆盖人物换衣、物理或磁盘场景保存。",
+      "remaining": [
+        "人物功能逐项反馈尚未完成。"
+      ],
+      "links": [
+        {
+          "label": "PR #18",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/18"
+        },
+        {
+          "label": "CameraFXSlots 目录",
+          "url": "catalog/?q=CameraFXSlots"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-discovery-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者发现与二十三项候选展示",
+      "summary": "新增一轮作者发现选择页，保留旧选择，新的展示项不自动转为安装。",
+      "work": [
+        "把新增适用候选、现装用途和仅其他游戏参考分层展示。",
+        "按稳定身份迁移原有选择。"
+      ],
+      "outcomes": [
+        "展示23项，总目录至191项。",
+        "五项优先审阅未自动勾选，安装仍按后续明确选择。"
+      ],
+      "verification": "既有发现页摘要支持候选展示和选择隔离；后续两项安装单列验收轮。",
+      "remaining": [
+        "未选候选的实际兼容与工作流仍未验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "aligned-filter-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "validation",
+      "status": "partial",
+      "title": "批量摆放与人物筛选安装验收",
+      "summary": "安装两项选定插件并完成限定实机检查，同时修复混合选择撤销和验收器重复执行问题。",
+      "work": [
+        "修复摆放插件对缺少旧值缓存对象的撤销处理。",
+        "保持官方人物筛选插件，纠正验收器的执行与等待逻辑。"
+      ],
+      "outcomes": [
+        "摆放142项断言通过，原生 Folder 线性与圆形排列及撤销重做可回读。",
+        "人物筛选28项真实入口检查通过，列表71→0→71。",
+        "清理时暴露的 PPE 空选择问题另行修复，原生事件26项检查通过。"
+      ],
+      "verification": "前轮筛选数量失败保留，复测只修验收器；自动原生调用不等于全部真人操作。",
+      "remaining": [
+        "复杂人物层级、全部筛选组合、移卡和场景保存未全面验收。",
+        "圆排完整撤销需两次，随机速度不支持撤销；旧退出异常仍在。"
+      ],
+      "links": [
+        {
+          "label": "PR #20",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/20"
+        },
+        {
+          "label": "Aligned Placement 目录",
+          "url": "catalog/?q=Aligned%20Placement"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-review-r3-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "第三轮来源纠错与已知发现范围收口",
+      "summary": "补证既有主体并纠正来源和版本判断，完成已知发现队列的有界复核。",
+      "work": [
+        "按既有主体去重来源，不把所有标签卡片都算作插件。",
+        "补21项主体证据和9项工具资料。"
+      ],
+      "outcomes": [
+        "本轮59项展示，总目录218项；旧现装信息与41项选择保持。",
+        "此前受阻的一个仓库正文已恢复核对，发行资产仍单独待证。"
+      ],
+      "verification": "阶段闭合只指已知发现缺口有结论或明确受阻；完整回复、许可、原件与游戏功能不在该通过范围。",
+      "remaining": [
+        "更广泛来源历史、准确发行资产及实机验证仍有缺口。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave01",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "首轮开发作者名册与身份核查",
+      "summary": "建立作者身份及待查名册，完成首五位作者的限定来源检查。",
+      "work": [
+        "按账户、组织、待明项目身份分别登记，避免把路由线索当作者。",
+        "建立作品、来源及后续核查票据。"
+      ],
+      "outcomes": [
+        "初始名册94条，5位已核、89待核；分类35个公开仓库。",
+        "218项目录不变，作者页24项浏览器检查通过。"
+      ],
+      "verification": "交付回执记录15项数据检查通过；全平台穷尽完成数为零。",
+      "remaining": [
+        "后续作者与各自未读来源仍待接续。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "physics-clothing-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "partial",
+      "title": "衣装与物理插件安装失败后修复",
+      "summary": "首次安装暴露相机回调递归与早期刷新问题，隔离故障原件后以兼容修订复验。",
+      "work": [
+        "归档并核对用户提供的衣装和物理插件。",
+        "关闭自动清旧版行为，精确处理相机回调及注册时序。"
+      ],
+      "outcomes": [
+        "衣装与配套资源69项检查通过，物理组合空 Studio 64项通过。",
+        "保留首轮递归错误及验收器调用错误；两次后续正常退出有记录。"
+      ],
+      "verification": "检查覆盖空场景配置、挂接、资源与回调恢复，不等于人物视觉效果和长期性能。",
+      "remaining": [
+        "衣装贴合、权重、人物效果及真实热键未全验。",
+        "面板悬停不再拦截相机输入是已记录取舍，旧退出异常仍保留。"
+      ],
+      "links": [
+        {
+          "label": "PR #22",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/22"
+        },
+        {
+          "label": "LiquidFluid 目录",
+          "url": "catalog/?q=LiquidFluid"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave02",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二轮：核心工具与身份纠错",
+      "summary": "扩展核心作者研究并纠正基础移动轴的安装标签，未新增游戏安装。",
+      "work": [
+        "续核 Hamakaze、ManlyMarco、ShalltyB 和 Clo15 等作者作品。",
+        "分开基础移动轴与 PLUS 的同 GUID 替代关系。"
+      ],
+      "outcomes": [
+        "名册至96条，11位有界已核；280个仓库分类并不等于逐仓深审。",
+        "本轮11项展示，新增一个外部图像工具；总目录222项。",
+        "基础轴误标已装更正为被 PLUS 替代，未卸载插件。"
+      ],
+      "verification": "作者交付14项数据与27项浏览器检查通过；原七份作者对象和41项选择保持。",
+      "remaining": [
+        "外部工具未下载或运行；形变工具升级组合与跨游戏构建仍需准入。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave03",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第三轮：四作者版本与升级路径",
+      "summary": "核对 Ziglo、Starstorm、Freelancer604 和 Cetol 的工具范围，把源码、正式版与现装修订分开。",
+      "work": [
+        "复核48项展示及升级收益。",
+        "补录已装鼠标指示组件，区分普通版与扩展版。"
+      ],
+      "outcomes": [
+        "总目录223项，新增游戏安装为零。",
+        "AntiGravity 和 Vanity 的升级停留在评估，现有拖拽、裙骨和退出修订保持。"
+      ],
+      "verification": "作者说明与现装身份交叉核对；已有空场景检查不能代替人物撤销、物理和保存。",
+      "remaining": [
+        "精确新包、整套工具依赖与人物工作流待后续验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave05",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第五轮：物理工具与现装漏项",
+      "summary": "核对 MeinaBox 和 rnetiks，新增三个待选入口并补录五个已装组件。",
+      "work": [
+        "分清 FYUV、MeinaForge Full/Lite 与现有衣装辅助、物理插件。",
+        "补全框选、声音、合成、变换和姿势库的入口与版本。"
+      ],
+      "outcomes": [
+        "11项展示、总目录231项，5条已装补录不计新安装。",
+        "没有新二进制下载，Aemeath 当时仅作依赖线索。"
+      ],
+      "verification": "本轮为来源、现装身份和页面核对；已有升级检查按原范围复用。",
+      "remaining": [
+        "FYUV 准确发行兼容、Full/Lite 实包和性能尚未证实。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave06",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第六轮：框架与现装修订复核",
+      "summary": "核对 RikkiBalboa、krypto5863、BepInEx 和 bbepis，保护已验证的编辑器与翻译组合。",
+      "work": [
+        "复核19个既有产品与框架版本。",
+        "校准 DBDE 早先已安装的衣装生命周期修订。"
+      ],
+      "outcomes": [
+        "20项维护记录，总目录231项不变。",
+        "无需要直接升级的新正式包；未新安装或下载。"
+      ],
+      "verification": "源码版本、发行标签与组件版本分开；DBDE 哈希纠正是台账同步，不是再次修复。",
+      "remaining": [
+        "所有人物衣装、后期效果和性能不由版本核对证明。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave07",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第七轮：动画与材质工具续核",
+      "summary": "续核 Countd360、GoriGinsan、lotsofbears 和 GameProgram7777，并把 VNGE 的实际升级结果接回资料页。",
+      "work": [
+        "区分叙事套件、材质资源、外部工具和主游戏组件。",
+        "核对 VNGE 发行标题与实际包版本差异，迁移现有运行层。"
+      ],
+      "outcomes": [
+        "VNGE 从45.1升级至45.2。",
+        "真实 Studio/IronPython 宿主114项和 Python 合成回归38项通过。"
+      ],
+      "verification": "升级与作者核对归同一轮；检查覆盖模块、编译、延迟状态和反射等，未覆盖人物及旧场景往返。",
+      "remaining": [
+        "人物、真实界面、旧场景迁移及长期性能待验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave08",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "作者第八轮：逻辑插件升级与日志归类",
+      "summary": "复核四个身份与七个既有产品，安装准确 KKS 0.1.3 版本并保留观察器失败经过。",
+      "work": [
+        "区分原作者、维护者与委托关系，避免重复产品。",
+        "只升级 ANAL 主组件，保留共享库和既有配置。"
+      ],
+      "outcomes": [
+        "20项代码检查与60项空 Studio 检查通过。",
+        "两次观察器失败完成归因后第三轮通过；自然日志中的143条错误仅分类。"
+      ],
+      "verification": "研究和限定升级有完成记录；日志分类不等于所有错误已修。",
+      "remaining": [
+        "人物功能、全部自然日志来源和长期运行未完成验收。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave09",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "partial",
+      "title": "作者第九轮：姿势备份失败保护",
+      "summary": "续核四个作者身份和外部制作工具，为 PoseBrowser 修复备份失败仍继续操作的问题。",
+      "work": [
+        "增加精确输入的最小备份失败保护。",
+        "复核动画、翻译辅助及五项付费材质工具候选。"
+      ],
+      "outcomes": [
+        "总目录238项；付费外部候选未购未装。",
+        "37项代码与临时I/O、45项原生临时I/O、10项拒绝用例通过。"
+      ],
+      "verification": "真实原生检查使用临时数据；没有读写用户姿势，也没有证明所有 GUI 与人物流程。",
+      "remaining": [
+        "真实人物姿势、截图、界面修复入口与性能仍需专项验收。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave10",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十轮：离线资源分析工具",
+      "summary": "核对 AssetRipper、AX-MMD、emkyfreak 与 enimaroah-cubic，新增两项外部工具候选。",
+      "work": [
+        "复核四个既有条目，归档准确原件并补充宿主限制。",
+        "保护既有安装及升级修复。"
+      ],
+      "outcomes": [
+        "总目录240项，本轮6项展示、10份原件。",
+        "没有运行未知工具、启动游戏或处理用户资产。"
+      ],
+      "verification": "既有独立审阅与本地浏览器检查通过；无代码变化时复用对应提交的检查。",
+      "remaining": [
+        "外部工具实际运行与资源往返未验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave11",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十一轮：翻译配套与自动化接口",
+      "summary": "核对 GeBo1、GeekyGami、great-majority 与 Inabaeiji，补充三项外部工具候选。",
+      "work": [
+        "对照翻译配套与 Socket 的正式原件和现装。",
+        "分开共享库、主游戏工具及开发接口。"
+      ],
+      "outcomes": [
+        "总目录243项，四旧项复核、三外部候选、九份原件。",
+        "GeBo 与现装字节相同，未清缓存或重复覆盖；MCP 与扩展未注册运行。"
+      ],
+      "verification": "来源、目录、浏览器与安装保护检查已有通过记录；不构成自动化功能实测。",
+      "remaining": [
+        "候选宿主适配、接口实际行为和数据写入仍待验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave12",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十二轮：饰品与编辑器依赖",
+      "summary": "核对 jalil49、Jotorola-scv、JusMahBASSCannon 与 Juwan-Hwang，纠正依赖及原包归属。",
+      "work": [
+        "复核四个既有项目并展示六个待选候选。",
+        "修正字符长度单位、原包归属与滞后目录计数。"
+      ],
+      "outcomes": [
+        "总目录249项，本轮11份原件，原41项选择保持。",
+        "MoreAccessories 已是准确版本；Ragdoll 暂缓，KK2Blender 的 KKS 正式包仍未证。"
+      ],
+      "verification": "四作者交叉复核、目录浏览器和现装哈希保护通过；无新增安装或游戏运行。",
+      "remaining": [
+        "六候选需选装准入；旧风险和跨游戏适配继续待证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave13",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十三轮：维护关系与游戏适用范围",
+      "summary": "核对 JXBlight、KeiPlugins、KeyframeKiss 和 kima789，纠正来源与目标游戏判断。",
+      "work": [
+        "区分 VNGE 原作与维护身份。",
+        "保留 StudioVoice 本地 KKS 修订，核清其他工具宿主。"
+      ],
+      "outcomes": [
+        "四个既有项目复核，总目录249项不变。",
+        "Keyframe 官方明确排除 Sunshine，改为不适用；AIChat 保留主游戏范围。"
+      ],
+      "verification": "作者、原件、浏览器及安装保护检查通过；没有运行游戏、模型或服务。",
+      "remaining": [
+        "VR、声音、AI 与叙事的全部实际流程未由本轮证明。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave14",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十四轮：导出工具与坐标组件",
+      "summary": "核对 kkbp-dev、kkykkykky、Lumicend 和 LumineTheMeme，补录现装组件并记录初始化疑点。",
+      "work": [
+        "分开人物导出与地图导出器的 KKS 适用范围。",
+        "补录既有 Orientation，核对排序与逻辑组件身份。"
+      ],
+      "outcomes": [
+        "六条展示，总目录251项；一条现装补录和一条外部参考均不计新增部署。",
+        "地图工具正式版不适 KKS；Orientation 疑点留待受控验证。"
+      ],
+      "verification": "来源、指南和原件检查通过；本轮不启停在用 Studio，未部署猜测补丁。",
+      "remaining": [
+        "Orientation 初始化疑点在后续修复轮验证；导出往返仍未全验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave15",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十五轮：实用工具与滑条误差",
+      "summary": "核对 Lusiocc、Mantas-2155X、mosirnik 和 obedientGolem，发现 Kokyu 回读字段错误并建立修复依据。",
+      "work": [
+        "保留稳定后期版本与已有数据防护修订。",
+        "补录三项本已安装的实用工具，校准 VR 套件归属。"
+      ],
+      "outcomes": [
+        "八项展示，总目录254项，新增部署为零。",
+        "Kokyu 两个 getter 读取错误字段已定位；当轮只留票未改插件。"
+      ],
+      "verification": "目录与浏览器、原件与安装保护检查通过；VR 套件字节核对不代表头显验收。",
+      "remaining": [
+        "滑条错误与 Orientation 疑点由下一独立修复轮处理。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "upgrade-wave04",
+      "date": "2026-11-28",
+      "end_date": "2026-11-29",
+      "date_precision": "range",
+      "phase": "repair",
+      "status": "partial",
+      "title": "第四轮升级：外观、音频、形变与设置面板",
+      "summary": "安装四组升级组合，修正 Hermes 淡入淡出恢复并完成限定运行检查。",
+      "work": [
+        "升级 Vanity 衣装组件并保留另一组件的兼容修订。",
+        "升级设置面板及配套中文组件，安装 BSC2 与 BSE0.6 兼容组合。",
+        "对 Hermes 首轮恢复失败作最小修复，保留误报及复验过程。"
+      ],
+      "outcomes": [
+        "Vanity 89项、Hermes 最终62项、设置面板原生绘制与形变组合各45项通过。",
+        "AntiGravity 新包未取得，保留原版修订；翻译核心已是受检版本，无需覆盖。"
+      ],
+      "verification": "Hermes 首轮53/1为真实恢复失败，第二轮61/1为浮点断言误报，第三轮62/0；完整场景保存与人物流程未因此通过。",
+      "remaining": [
+        "旧场景迁移、复杂模型、音频格式及长期性能待验证。"
+      ],
+      "links": [
+        {
+          "label": "PR #23",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/23"
+        },
+        {
+          "label": "Hermes 目录",
+          "url": "catalog/?q=Hermes"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "repair-wave16",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": "第十六轮修复与一次实机反证",
+      "summary": "修复 Kokyu 滑条回读及 MMDD 零时间步错误；Orientation 原件实机正常，撤回初始化补丁设想。",
+      "work": [
+        "修正两个滑条读取字段，保留其他读写行为。",
+        "为非正时间步增加帧率保护，让后续监听器继续运行。",
+        "用真实宿主反证仅凭托管调用图推断初始化缺失的假设。"
+      ],
+      "outcomes": [
+        "用户确认两项修复正常；退出日志中 MMDD 除零为零。",
+        "Orientation 原件初始化75项、自建对象110项通过，无补丁安装。"
+      ],
+      "verification": "实际代码、真实控件及 IronPython 对照已有检查，PR23 对应提交三项 CI 通过；只代表这些目标问题。",
+      "remaining": [
+        "完整播放、全部人物场景和其他旧日志错误不在本轮完成范围。"
+      ],
+      "links": [
+        {
+          "label": "PR #23",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/23"
+        },
+        {
+          "label": "Kokyu 目录",
+          "url": "catalog/?q=Kokyu"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "distribution-paused-20261128",
+      "date": "2026-11-28",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "publishing",
+      "status": "paused",
+      "title": "整体分发工作按任务顺序暂缓",
+      "summary": "仅完成只读规模盘点，随后暂停整体分发准备，把插件研究与验收放在前面。",
+      "work": [
+        "只读盘点文件元数据与可用空间。",
+        "保留依赖未知项，未开始分类打包。"
+      ],
+      "outcomes": [
+        "未创建分发副本、复制或压缩内容。",
+        "盘点不构成可运行性或再分发授权结论。"
+      ],
+      "verification": "计划文件明确标记暂缓和未执行操作；没有把计划当作交付。",
+      "remaining": [
+        "分类、依赖核对、授权范围和可运行验证尚未开始。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave17",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十七轮：操作教程与退回条件",
+      "summary": "核对 okatodev、OQ-J、peraperavrc 和 RedDeadDepresso，明确不适用及会破坏备份的候选。",
+      "work": [
+        "复核四个旧项目并加入一个外部贴图工具候选。",
+        "逐项补全入口、参数、保存恢复与常见问题。"
+      ],
+      "outcomes": [
+        "总目录255项，五产品共35段操作说明。",
+        "FastTimeline 仅 KK 且同 GUID 不并装；KKAFIO 已证备份及永久卸载缺陷，保持暂缓。"
+      ],
+      "verification": "PackageExtractor 仅13项小包合成检查；文件与浏览器验收通过不等于 KKS 或真实资产可用。",
+      "remaining": [
+        "PovX 的静态疑点未修；贴图工具 KKS 适配与更广格式待验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave18",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "作者第十八轮：保存责任与增强版对照",
+      "summary": "四作者研究与教程已交付，增强版对照完成文件收尾，最终交互验收仍未闭合。",
+      "work": [
+        "复核保存与恢复边界，区分现装工具和外部开发候选。",
+        "归并增强主题与身份对照的重叠，修复三处归档链接。"
+      ],
+      "outcomes": [
+        "四个既有项目、28段教程、五份原件，无新安装。",
+        "增强页实际19条，13项对照与8个主题不能相加为21个产品。"
+      ],
+      "verification": "作者研究与既有页面已核；收尾计划明确本次未启动浏览器，新增强页的搜索、详情、选择导出待验。",
+      "remaining": [
+        "增强页交互验收仍待主线完成。",
+        "付费包、锁定正文及 KKS 导入等缺口保留，不用历史绿灯替代。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave19",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第十九轮：新工具与资料集成纠错",
+      "summary": "继续核对开发工具与创作辅助来源，补入三个主目录候选并修复四项集成缺陷。",
+      "work": [
+        "区分热更新、开发扩展与仅其他游戏参考。",
+        "恢复未读来源缺口，纠正作者主页和详情渲染。"
+      ],
+      "outcomes": [
+        "十条记录、57段教程；总目录258项，名册71条有界已核。",
+        "四项独立审阅问题全部纠正；没有新增安装或游戏运行。"
+      ],
+      "verification": "交付回执记录桌面和窄屏搜索、详情通过，作者详情分别呈现完整记录；仍明确未穷尽作者全部内容。",
+      "remaining": [
+        "新候选运行、未读来源和完整作者历史仍未完成。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave20",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十轮：工具续核与归档格式纠错",
+      "summary": "复核 Zhumekia、Pandarinka、BitMagnet 与 Jahi，完善工具教程和准确归档类型。",
+      "work": [
+        "复核八个旧条目，增加两个仅作其他宿主参考的项目。",
+        "纠正分类、票据状态与历史页脚计数，修正误标的压缩格式。"
+      ],
+      "outcomes": [
+        "十条记录、61段教程，无新增主目录候选或安装。",
+        "归档实际为 RAR5，改正后字节未变，未解包安装。"
+      ],
+      "verification": "155项文件检查、12项浏览器及43项独立审阅通过；归档修正不代表工具功能验证。",
+      "remaining": [
+        "相关工具的实际工作流、未取得原件和跨平台身份缺口仍单列。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave21",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十一轮：既有工具教程与状态保护",
+      "summary": "复核四个作者的五个既有项目，修正安装、运行与适用范围的字段传递风险。",
+      "work": [
+        "补充30段具体操作教程。",
+        "核对独立作者详情和历史安装状态的传递。"
+      ],
+      "outcomes": [
+        "总目录258项和原41项选择保持。",
+        "168项数据及14项浏览器检查通过，96条作者详情可渲染。"
+      ],
+      "verification": "独审发现的两类状态传播风险已纠正；教程与元数据校准没有产生新的游戏运行证据。",
+      "remaining": [
+        "未读作者来源及各项目完整功能仍按原记录保留。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave22",
+      "date": "2026-11-29",
+      "end_date": "2026-11-30",
+      "date_precision": "range",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十二轮：导出、衣装与触屏边界",
+      "summary": "核对 GETDOWNCRAZY、Grey、KoikDaisy 和 Nemesisnine，纠正旧缺包与发行入口判断。",
+      "work": [
+        "复核四项既有项目并补16段指引。",
+        "核清 Touch Camera 的版本与已归档状态，区分预告和正式发行。"
+      ],
+      "outcomes": [
+        "名册83条有界已核，总目录和选择保持。",
+        "163项文件检查与页面验收通过，来源摘要和原件哈希已有独立复核。"
+      ],
+      "verification": "使用既有原件与历史回执；不把字段和原包核对当实体触屏或人物蒙皮导出实测。",
+      "remaining": [
+        "实体多点触屏、复杂导出往返及未证发行仍待验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave23",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十三轮：找回正式包与来源归属",
+      "summary": "找回 NightDarkener 的 KKS 正式原件，核清灯光配件与视频导出的历史版本。",
+      "work": [
+        "把同一作者的项目归回统一身份。",
+        "区分正式原件、组件版本和现装读回，撤销已过时缺包判断。"
+      ],
+      "outcomes": [
+        "四项记录、16段指引；名册87条已核、对应84个身份。",
+        "NightDarkener 正式包和现装 VideoExport 对照已核；当轮未新运行游戏。"
+      ],
+      "verification": "178项数据检查与浏览器验收记录通过；NightDarkener 此轮仅原件归档，后续运行另计。",
+      "remaining": [
+        "灯光新版原件及主游戏功能需后续专门验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave24",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十四轮：绑定、表情与身份缺口",
+      "summary": "继续核对四个待明主体，澄清分眉资源、绑定恢复和表情工具的入口与保存责任。",
+      "work": [
+        "区分贴图与形态用途、读档绑定基准及快捷键冲突。",
+        "复核来源身份和已有本地修订的状态。"
+      ],
+      "outcomes": [
+        "四条记录、16段教程；名册91条已核、对应87个身份。",
+        "124项数据与14项页面检查通过，原41选择保持。"
+      ],
+      "verification": "独审更正后三项重点重新核对；没有新安装或游戏启动，运行证据沿用明确历史范围。",
+      "remaining": [
+        "其余五个身份继续接续；角色预设、换装与完整保存未由本轮验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave25",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "作者第二十五轮：名册有界核查完成",
+      "summary": "完成名册剩余五条来源核查，保留同名身份、原件和宿主兼容的未证边界。",
+      "work": [
+        "核对 MMManager 候选、AdvIK 现装与外部渲染制作工具。",
+        "纠正工具单卡操作涉及下载的说明及不同版本范围。"
+      ],
+      "outcomes": [
+        "96条名册按列定来源全部处理，对应92个不同身份。",
+        "六条记录、24段指引，120项文件检查通过；MMManager 当轮只有发行线索。"
+      ],
+      "verification": "作者名册没有待排队条目，不等于全部平台、作品或运行功能被穷尽验证。",
+      "remaining": [
+        "MMManager 原件与实际使用留后轮；不同宿主工具各自待验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave26",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "第二十六轮：扩展版本与完整包复查",
+      "summary": "复查十一项扩展版本，记录取得的材料、重复原件和仍缺的完整包。",
+      "work": [
+        "核对外观编辑器、模组工具与外部导入工具的包身份。",
+        "比较组件冲突、清理行为与现有修订，不按展示版本号直接覆盖。"
+      ],
+      "outcomes": [
+        "三份材料留存，其中两份通过完整压缩校验；一份加密内容仅能核外层。",
+        "原41选择与现装修订保持，没有新安装或运行。"
+      ],
+      "verification": "交付回执明确归档、压缩校验与字节比对范围；第三方提供材料不被表述成作者二进制认证。",
+      "remaining": [
+        "加密内容未验证；四个已选完整组件及部分升级版本仍缺准确原件。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "author-audit-wave27",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "第二十七轮：作者入口与包内冲突再核",
+      "summary": "在同一扩展版本页面续核作者商店与包内冲突，修正“找到入口”与“取得程序”的区别。",
+      "work": [
+        "核对作者商品支持游戏、实际组件关系与清理范围。",
+        "回读十一条既有记录和原41项选择。"
+      ],
+      "outcomes": [
+        "正式入口和版本证据更准确，但新增归档、执行程序和安装均为零。",
+        "继续保留现装编辑器及性能修订。"
+      ],
+      "verification": "现有交付回执通过数据、链接和窄屏检查，明确 runtime_verified 为 false。",
+      "remaining": [
+        "准确完整包、加密内容与实际软件行为尚未验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "repair-wave19-clothing",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "partial",
+      "title": "衣装参数同步与表面问题验收",
+      "summary": "按同一衣装副本区分参数层覆盖和表面现象，修复外观编辑桥接，保留失败试验与恢复。",
+      "work": [
+        "比较基础层、衣装层和有效输出，停止无效的整组归零与负向调整。",
+        "安装准确版本的桥接修订，并对写入、读回和恢复作检查。"
+      ],
+      "outcomes": [
+        "桥接在真实 Studio 中20次读写恢复通过。",
+        "后续摘要记录衣料外观获用户确认，并完成另存与重载。"
+      ],
+      "verification": "教程前部与后部更新记载后续验收，但中间仍有早期“未保存”快照；本轮只引用明确更新段，整体标部分完成。",
+      "remaining": [
+        "没有证据把临时停用组件认定为唯一根因。",
+        "不能推广到全部衣装；矛盾的历史保存段落仍需原维护方整理。"
+      ],
+      "links": [
+        {
+          "label": "PR #23",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/23"
+        },
+        {
+          "label": "Vanity 目录",
+          "url": "catalog/?q=Vanity"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "repair-wave20-performancer",
+      "date": "2026-11-29",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": "动态骨骼优化恢复与性能对照",
+      "summary": "修复失效根对象仍进入缓存更新的问题，恢复优化开启并做限定同场景对照。",
+      "work": [
+        "在两个优化钩子增加常数成本的根对象检查。",
+        "比较开关优化与根恢复边界，保留正常优化路径。"
+      ],
+      "outcomes": [
+        "目标动态骨骼异常消失，优化开启冷启动再观察433帧无错误。",
+        "静止平均帧率23.40→24.09，轻微平移23.14→24.63；正常模拟调用仍有减少。"
+      ],
+      "verification": "仅为本机同场景短时交替对照；静止中位数和p95未改善，重复区间有重叠，不能称统计显著或普遍提速。",
+      "remaining": [
+        "全部互动、录制速度及旧资源错误不在该验收范围。"
+      ],
+      "links": [
+        {
+          "label": "PR #23",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/23"
+        },
+        {
+          "label": "Performancer 目录",
+          "url": "catalog/?q=Performancer"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-author-recheck-20261130",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源和作者核对：技术资料基线",
+      "summary": "整理已知技术来源与作者发布依据，核对本地阅读索引的可追溯性。",
+      "work": [
+        "对账既有来源窗口与技术链接。",
+        "区分精确原件、已有变体和缺失材料，记录实际已读范围。"
+      ],
+      "outcomes": [
+        "六份发布原文或发行回执得到核对。",
+        "本地阅读索引已有哈希和窄屏布局验收。"
+      ],
+      "verification": "仅依据交付摘要核对完成范围；原始讨论、成员数据和附件内容不作为公开时间线材料。",
+      "remaining": [
+        "未呈现的来源时段与缺失材料仍待补证，不声称全部历史已读。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-01",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第一轮：播放器、灯光与反射",
+      "summary": "核对 ScenePlayer 原件、灯光配件数量和已装平面反射版本，安装与运行留到后续。",
+      "work": [
+        "对照 ScenePlayer 2.2 与 VNGE 45.2 的静态接口。",
+        "核实灯光配件实际数量及反射预制物件。"
+      ],
+      "outcomes": [
+        "播放器原件已取得，未部署。",
+        "灯光包实际五项，纠正作者首帖六项的数量差异；反射1.1.3现装保持。"
+      ],
+      "verification": "交付回执明确零新增安装、零游戏运行；物件清单和接口匹配不等于画面验收。",
+      "remaining": [
+        "灯光新版原件、播放器联动与反射画面待实测。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-02",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第二轮：开发与翻译工具",
+      "summary": "对账十一条已保存技术链接，补齐六项工具资料与三份官方原件。",
+      "work": [
+        "核对依赖检查器、日文提取和译文合并工具的发行身份。",
+        "区分 Mono、IL2CPP、Unity 工程与普通创作插件。"
+      ],
+      "outcomes": [
+        "三份官方发行通过大小、哈希和压缩校验。",
+        "原目录258项及41选择保持，开发扩展未启用。"
+      ],
+      "verification": "六项资料完成来源和本地浏览器核对，没有新安装或运行。",
+      "remaining": [
+        "外部工具实际启动与目标宿主兼容尚未证明。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-03",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第三轮：骨骼工具与热更新原件",
+      "summary": "补齐两份作者工具包及三篇制作说明，并发现骨骼工具删除操作缺少约束归属判断。",
+      "work": [
+        "在219条已知链接中定向更新10条进展。",
+        "核对 Copy Bone Transforms 与 UnityHotReload 准确版本。"
+      ],
+      "outcomes": [
+        "两份官方包和三篇工具说明已归档。",
+        "骨骼工具原版移除操作存在误删风险，正式工程暂缓使用该操作。"
+      ],
+      "verification": "此轮为静态源码和文件核对；页面后续添加的运行结果归联合验收轮，不倒填为当轮通过。",
+      "remaining": [
+        "骨骼工具修复、热更新宿主及真实保存重开待后续验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-04",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第四轮：天空资源版本差异",
+      "summary": "取得 Skybox 2 的2.0版本，核对新增物件与旧场景分类变化。",
+      "work": [
+        "比较1.0与2.0的身份、物件编号、预制件与分类。",
+        "核对现有全景材质依赖。"
+      ],
+      "outcomes": [
+        "完整包校验通过，新版20项、旧版10项。",
+        "前十项编号与预制件保留，但分类变化；日常仍保旧版。"
+      ],
+      "verification": "当轮只确认静态解析路径，尚不能据此断言旧场景直接兼容。",
+      "remaining": [
+        "旧场景实际重载、色调和保存读回待验，后续确实出现迁移问题。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-05",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第五轮：纹理编辑器与滤镜",
+      "summary": "取得 FYUV 的 KKS 原件，核对十五项现装滤镜并排查视角切换工具的发行缺口。",
+      "work": [
+        "核对 FYUV 的目标进程、版本、依赖和内嵌资源。",
+        "检查现装与正式套件中是否存在目标视角组件。"
+      ],
+      "outcomes": [
+        "FYUV 版本2.0.0原件归档，未安装。",
+        "滤镜两包共15项沿用；检查范围内未找到视角组件，按键重叠作为待试用条件。"
+      ],
+      "verification": "原件和程序集静态核对通过，不能当成纹理保存或视角功能通过。",
+      "remaining": [
+        "FYUV 配套库、纹理流程与独立视角发行件仍待核。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-06",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "partial",
+      "title": "来源补证第六轮：纹理库接口兼容候选",
+      "summary": "取得 Aemeath 并发现旧纹理接口不适当前 Unity，生成独立兼容候选。",
+      "work": [
+        "核对 FYUV 对依赖库的23项直接引用。",
+        "检查213项 Unity 引用并迁移五处旧接口调用。"
+      ],
+      "outcomes": [
+        "四项旧接口无法解析的问题在候选中消除。",
+        "逐指令比较1075个方法，候选与原件分开保留。"
+      ],
+      "verification": "完成静态接口解析和差异核查，没有安装或运行；真实颜色与EXR问题尚未在此轮验证。",
+      "remaining": [
+        "Mono 绑定、纹理往返、材质写回与场景重载需真实宿主检查。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-07",
+      "date": "2026-11-30",
+      "end_date": "2026-12-01",
+      "date_precision": "range",
+      "phase": "validation",
+      "status": "partial",
+      "title": "联合验收总账：十项分流与七项结果",
+      "summary": "建立十项联合验收清单并跟进七项真实宿主结果，三项缺件继续保留；后续专项收尾按独立记录追溯。",
+      "work": [
+        "按三项 Studio、两项现装对照、两项开发工具和三项缺件分流。",
+        "把原件、步骤、预期、保存读回及恢复条件接入同一清单。",
+        "记录首轮播放器、平面反射与骨骼约束验证，并接回后续专项验收结果。"
+      ],
+      "outcomes": [
+        "ScenePlayer 的播放、相机切换、导入及跨进程设置恢复有实际结果。",
+        "平面反射预制件可用，普通物体直接换反射材质失败；骨骼工具修复后只移除自有约束并通过重开。",
+        "截至12月1日，七项有运行记录、三项仍缺件；纹理、天空、滤镜和热更新的细节见各自收尾记录。"
+      ],
+      "verification": "本条是跨日清单及首轮衔接的汇总；后续专项记录沿用同一证据链，七项总数与各专项检查不得相加为新增插件或独立测试次数。",
+      "remaining": [
+        "Accessory Lights 新版、KoiLM 原件和视角工具独立发行仍未取得或确认。",
+        "新天空无法保证旧版观感，隔离候选未全部进入日常安装。"
+      ],
+      "links": [
+        {
+          "label": "PR #25",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/25"
+        },
+        {
+          "label": "PR #27",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/27"
+        },
+        {
+          "label": "PR #28",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/28"
+        },
+        {
+          "label": "FYUV 目录",
+          "url": "catalog/?q=FYUV"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-08",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第八轮：开发扩展与着色资料",
+      "summary": "新增四份资料，分开官方发行、固定源码和用户提供包的证据等级。",
+      "work": [
+        "补齐图像工具和开发扩展正式发行。",
+        "核对固定着色文档与既有材质包版本。"
+      ],
+      "outcomes": [
+        "两份发行、一份固定源码和一份用户包归档。",
+        "158个源文件核验，材质同版本但字节不同明确保留。"
+      ],
+      "verification": "完成收录与文件检查，新增安装和运行均为零。",
+      "remaining": [
+        "四项原件缺口及跨宿主使用待后续处理。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-09",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第九轮：制作 Wiki 与诊断工具",
+      "summary": "补齐离线制作说明和诊断发行包，保留实验源码的目标游戏边界。",
+      "work": [
+        "保存20页制作 Wiki 与143份配图，建立文件映射。",
+        "补三份诊断发行，复用四份已核原件。"
+      ],
+      "outcomes": [
+        "七份诊断包的哈希与压缩检查匹配官方记录。",
+        "实验软体源码作为 KK 参考，未宣称 KKS 可用。"
+      ],
+      "verification": "210条本地链接和离线图片引用检查；没有新安装或游戏运行。",
+      "remaining": [
+        "四项精确原件仍缺，实验源码需独立适配验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-10",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十轮：资源查看与工程工具",
+      "summary": "补齐资源查看器、工程修补和衰减定制的公开材料，避免把不同构建计成不同插件。",
+      "work": [
+        "归档 AssetStudio 同版的三种运行时构建。",
+        "补齐工程修补工具与固定源码，复用已核工程示例。"
+      ],
+      "outcomes": [
+        "四份正式文件与一份源码快照留存。",
+        "55个源码对象核验；三个查看器构建属于同一工具。"
+      ],
+      "verification": "只完成文件与来源检查，没有运行外部工具、Unity 工程或 KKS。",
+      "remaining": [
+        "实际启动、工程导入与输出往返仍待验。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-11",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十一轮：工程、教程和版本对账",
+      "summary": "核对三套公开工程资料与十七项现装资源的版本归属。",
+      "work": [
+        "补全卡通着色工程、制作教程和固定源码。",
+        "按身份、版本与哈希对照现装资源和归档。"
+      ],
+      "outcomes": [
+        "1620个源码对象、13页教程和66张仓库图片得到核对。",
+        "17项现装资源中4项找到逐字节相同归档，其他保留准确现装证据。"
+      ],
+      "verification": "工程和本地阅读验证不等于导入 Unity 或游戏效果通过。",
+      "remaining": [
+        "精确原件缺口和工程运行仍未验证。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-12",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十二轮：碰撞物件与曲线库配套",
+      "summary": "补齐布娃娃工具配套物件和旧宿主曲线库，保留当前正确构建。",
+      "work": [
+        "核对同一发行中的碰撞物件配套。",
+        "比较曲线库新旧宿主构建并复查六份既有原件。"
+      ],
+      "outcomes": [
+        "两份官方原件新增归档。",
+        "现装曲线库已与 New 构建相同，Old 仅作兼容归档，不回退当前安装。"
+      ],
+      "verification": "原件核验和说明完成，没有新的游戏运行或部署。",
+      "remaining": [
+        "Beta 工具功能、外部导入包与付费材料仍按各自缺口跟进。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-13",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十三轮：历史发行与操作说明",
+      "summary": "逐版核对 StarPlugins 历史发行，补充固定源码和工具操作文档。",
+      "work": [
+        "核对十个公开发行的66个 KKS 组件条目。",
+        "保存 StudioItemIK 固定源码及布娃娃工具操作说明。"
+      ],
+      "outcomes": [
+        "新增九份历史发行文件，重复套件不计新插件。",
+        "检查范围内没有视角切换独立组件，继续保留发行待证。"
+      ],
+      "verification": "历史原件与源码用于出处和版本比对；没有新增安装或实机测试。",
+      "remaining": [
+        "独立发行件及全部游戏功能未证实。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-14",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十四轮：渲染资源原件核对",
+      "summary": "归档 WindShader 发行及对应源码，复核投影线框、边缘光与粒子工具原件。",
+      "work": [
+        "核对20个源码对象及发行标签。",
+        "对照三份既有工具与作者发行字节。"
+      ],
+      "outcomes": [
+        "新增两份材料，三份既有原件匹配。",
+        "WindShader 作者声明为 KK Studio，KKS 保持待验。"
+      ],
+      "verification": "文件一致性与用途来源已核，不代替目标游戏渲染测试。",
+      "remaining": [
+        "投影配套身份和 KKS 渲染效果待进一步确认。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-15",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十五轮：覆盖总账与缺件校准",
+      "summary": "统一已知外链、发布条目和论坛标题的覆盖口径，补全效果资源与技术来源。",
+      "work": [
+        "对账219条已知链接、153张发布条目和391个标题，保留范围重叠。",
+        "核对 YuppiEffects 原件及五条既有目录入口。"
+      ],
+      "outcomes": [
+        "两份效果资源匹配现装，补入三份公开技术来源。",
+        "明确九项待查缺口，目录保持258项。"
+      ],
+      "verification": "收录台账与归档入口检查不代表全部正文、回复和新发布已经读取；当轮零安装、零运行。",
+      "remaining": [
+        "九项缺口逐项续核，标题记录不能代替原文或程序。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-16",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十六轮：导入工具正式包与投影配套",
+      "summary": "复查九项取件，取得 SKLX LITE 作者原件并核清投影与线框的静态匹配。",
+      "work": [
+        "核对作者发布版本与包内扩展版本的区别。",
+        "检查投影着色名称、插件匹配逻辑与现装线框资源。"
+      ],
+      "outcomes": [
+        "SKLX LITE 包内版本0.8.0，100个文件压缩校验通过，最低 Blender 4.5。",
+        "九项中七项仍无可验证文件，投影配套已有静态依据。"
+      ],
+      "verification": "取得的是外部导入扩展，不代表游戏端导出器和完整导入链已齐全。",
+      "remaining": [
+        "导入保存往返、配套依赖和七项缺件继续待核。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-17",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十七轮：Maker 协作原件",
+      "summary": "取得 Maker 协作工具的准确 KKS 作者包，明确其宿主和后续验证范围。",
+      "work": [
+        "核对发布入口、插件版本、目标进程与压缩完整性。",
+        "整理协作加入、保存与断开恢复的验收步骤。"
+      ],
+      "outcomes": [
+        "KKSMCM 1.1.0 原件归档，确认用于 Maker 协作。",
+        "剩余六项精确原件继续列队，没有假称已取得。"
+      ],
+      "verification": "文件和元数据核对完成，Maker 启动、协作同步和冷重载尚未执行。",
+      "remaining": [
+        "受控测试卡与局域网协作验收后置；六项缺件仍待处理。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-18",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "completed",
+      "title": "来源补证第十八轮：导入链依赖与归档复查",
+      "summary": "按实际源码核清 SKLX LITE 的 KKS 导入入口及 Better FBX 依赖，并复查现有归档。",
+      "work": [
+        "区分模型与动画导入的真实调用及材质处理。",
+        "复查332份外层归档和183份可检查内层归档。"
+      ],
+      "outcomes": [
+        "330份外层归档能列目录，未在已读范围找到六项缺件。",
+        "游戏端导出器与 Better FBX 需另备，未借用预览版宣称免依赖。"
+      ],
+      "verification": "仅核文件目录和源码；两份外层目录未读到、另有加密内层，不宣称完整穷尽。",
+      "remaining": [
+        "完整导入、保存重开和六项精确原件尚未完成。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-19",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "来源补证第十九轮：本地资料范围对账",
+      "summary": "对指定本地快照建立分类和可追溯索引，记录已匹配材料与真实缺口。",
+      "work": [
+        "按既有快照去重资料身份并核对来源回指。",
+        "对照本地材料与索引，保留未匹配条目。"
+      ],
+      "outcomes": [
+        "完成本地索引及材料对账，新增四项本地素材归档。",
+        "尚未匹配的材料明确列出，未执行插件安装或功能验收。"
+      ],
+      "verification": "只保留整体工作量与未覆盖范围；原始资料、材料内容和本地阅读记录不进入公开候选，也不证明游戏可用。",
+      "remaining": [
+        "快照外的来源时段与待匹配材料仍未覆盖。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "source-supplement-20",
+      "date": "2026-11-30",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "plugins",
+      "status": "partial",
+      "title": "来源补证第二十轮：增量合并与缺口复核",
+      "summary": "合并已有资料回执并复核上一轮缺口，新增分类和本地阅读入口。",
+      "work": [
+        "按身份与哈希合并重复材料，避免把多处存放计为新增。",
+        "复核待匹配项目，区分同名候选与确切文件。"
+      ],
+      "outcomes": [
+        "旧缺口中263项找到可匹配材料，142项仍需继续确认。",
+        "形成分类与技术检索入口；同名候选没有冒充已匹配。"
+      ],
+      "verification": "只保留整体工作量与未覆盖范围；原始资料、材料内容和本地阅读记录不进入公开候选，也不证明游戏可用。",
+      "remaining": [
+        "142项中26项只有同名候选、116项缺可核文件；新增来源仍需证据。"
+      ],
+      "links": [
+        {
+          "label": "进度记录",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "launch-preflight-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": "启动入口预检与加载失败修复",
+      "summary": "把已确认的文件完整性继承问题纳入启动前检查，恢复原启动入口与隔离测试副本的可用性。",
+      "work": [
+        "按准确构建指纹核对启动组件，只处理已识别的异常继承标签。",
+        "让日常启动、日志启动及隔离副本使用同一预检，并保留权限回退依据。"
+      ],
+      "outcomes": [
+        "原桌面入口已观察到响应正常的原生窗口。",
+        "新复制的测试副本经预检进入 Unity 并接受实际插件热键，再次启动不重复修改。",
+        "陌生构建被拒绝修改，日志工具按完整程序身份区分运行实例。"
+      ],
+      "verification": "既有摘要记录真实入口和测试副本启动；PR26 只提供自有工具与合成回归，不构成所有启动原因已修。",
+      "remaining": [
+        "主游戏、头显和不同图形后端未在该轮实际运行。"
+      ],
+      "links": [
+        {
+          "label": "PR #26",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/26"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "framework-zone-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": ".NET 本地加载区域误判修复",
+      "summary": "确认本地程序被继承完整性规则误判为网络区域，修复规则后完成独立进程对照。",
+      "work": [
+        "用相同字节对照确认完整性继承与加载拒绝的关系。",
+        "恢复普通本地完整性，复核所有者和普通访问权限，保留真实下载来源标记。"
+      ],
+      "outcomes": [
+        "同一程序从加载错误恢复为正常执行；新生成子目录内程序也能加载。",
+        "六个独立进程完成加载与区域对照，带真实下载标记的对照仍受检查。",
+        "ZipStudio 两条合成清单转换、保存与新进程回读通过。"
+      ],
+      "verification": "最终两次范围复扫结束后受检异常剩余零项、读取错误零项；PR26 对应提交 Verify、Browser、Source safety 通过。",
+      "remaining": [
+        "最初由谁设置继承规则无法从现有证据确定。",
+        "回退只在独立样本验证，未把正常日常安装恢复成已知故障状态。"
+      ],
+      "links": [
+        {
+          "label": "PR #26",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/26"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "fyuv-cold-validation-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": "FYUV 颜色与 EXR 修订完成冷启动验证",
+      "summary": "在真实 Studio 中复现半透明像素变暗和 EXR 导出问题，分别修订后完成材质写回与冷启动读回。",
+      "work": [
+        "将透明图导入、确认图层、翻转和导出逐步对照。",
+        "分别验证颜色修订与 EXR 修订，检查图层及材质保存。"
+      ],
+      "outcomes": [
+        "完整组合通过23项检查；10张48×32图与原图或预期镜像逐像素一致。",
+        "6144个半精度 RGBA 样本全部匹配；新进程中两层图层、编辑记录与实际材质一致。",
+        "测试组合撤出隔离安装，没有部署到日常游戏。"
+      ],
+      "verification": "原组合1430个半透明像素变暗的失败保留；只加颜色修订不能覆盖 EXR，需完整受检组合。",
+      "remaining": [
+        "复杂工程、其他纹理尺寸和长期使用不在本轮样例范围。"
+      ],
+      "links": [
+        {
+          "label": "PR #25",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/25"
+        },
+        {
+          "label": "FYUV 目录",
+          "url": "catalog/?q=FYUV"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "skybox-migration-cold-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "repair",
+      "status": "completed",
+      "title": "天空旧场景迁移与混合场景冷重载",
+      "summary": "确认新版天空不能直接保持旧场景引用，生成独立迁移副本并验证新进程读回。",
+      "work": [
+        "比较新版新建场景、旧版直接载入与迁移副本。",
+        "只迁移命中准确身份和旧分类的物件，保留未知扩展数据。"
+      ],
+      "outcomes": [
+        "新版新建天空保存与冷启动画面逐像素一致。",
+        "旧场景直接打开两次失败；迁移副本正确载入且与手动恢复的新版画面一致。",
+        "含四个物件的混合场景另存冷重载后，物件键、层级、相机及未知插件数据保持。"
+      ],
+      "verification": "迁移修复引用，不保证恢复旧版亮度和观感；日常安装继续保留旧版。",
+      "remaining": [
+        "无法识别的格式不自动迁移；全部私人场景及资源组合未逐一验证。"
+      ],
+      "links": [
+        {
+          "label": "PR #25",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/25"
+        },
+        {
+          "label": "Skybox 目录",
+          "url": "catalog/?q=Skybox"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "lut15-cold-validation-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "validation",
+      "status": "completed",
+      "title": "十五款滤镜逐项实拍与冷启动读回",
+      "summary": "对两包十五款滤镜作固定色卡实拍和倒序冷加载，区分选项数量与实际画面数量。",
+      "work": [
+        "绑定真实主相机，按统一曝光及混合设置逐项拍摄。",
+        "保存十五份测试场景，换进程倒序加载并比较画面。"
+      ],
+      "outcomes": [
+        "15/15款完成指定检查，呈现14种独立画面。",
+        "两款不同选项的纹理与实拍相同，如实保留重复效果。",
+        "冷启动混合零画面全部与保存前逐像素一致，两轮共99张对照图。"
+      ],
+      "verification": "真实渲染和跨进程读回支持这套固定色卡结果；不是所有场景色彩、色调映射或性能保证。",
+      "remaining": [
+        "其他曝光、后期组合及用户场景仍需按具体用途验证。"
+      ],
+      "links": [
+        {
+          "label": "PR #27",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/27"
+        },
+        {
+          "label": "PR #28",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/28"
+        },
+        {
+          "label": "LUT 目录",
+          "url": "catalog/?q=LUT"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "hotreload-validation-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "validation",
+      "status": "completed",
+      "title": "Unity 热更新连续应用与回退验证",
+      "summary": "在真实 Studio 宿主中连续更新两个方法版本，检查对象保留、缺符号失败和移出后的恢复。",
+      "work": [
+        "用同一测试对象依次应用三个已知行为版本。",
+        "故意缺失调试符号，观察失败后既有版本是否仍可运行。",
+        "移出工具并重启，确认回到原始版本。"
+      ],
+      "outcomes": [
+        "两次热更新成功，测试对象及计数器实例保持。",
+        "缺符号时产生明确异常，已生效版本仍能运行；冷重启恢复原始行为。"
+      ],
+      "verification": "作者原版1.0.1在受检 Unity 2019 与 BepInEx 5 组合通过；示例热键来自测试插件，不能当通用默认入口。",
+      "remaining": [
+        "任意插件改动、旧副作用清理与长时间开发会话未全面覆盖。"
+      ],
+      "links": [
+        {
+          "label": "PR #27",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/27"
+        },
+        {
+          "label": "PR #28",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/28"
+        },
+        {
+          "label": "作者发行",
+          "url": "https://github.com/xiaoxiao921/UnityHotReload/releases/tag/v1.0.1"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "selected41-audit-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "validation",
+      "status": "partial",
+      "title": "原选四十一项与缺件清单最终对账",
+      "summary": "按原选择逐项分开实测、保留、暂缓、缺样本和缺完整版本，排除其他素材缺件的重复计数。",
+      "work": [
+        "回读原41项选择及最终指定操作证据。",
+        "核对原选缺包与来源补证六个目标的交集，分开版本升级与新候选。"
+      ],
+      "outcomes": [
+        "41项为19项有指定操作实测、9项保留、6项暂缓、2项主要操作待测、1项缺样本、4项缺完整包。",
+        "两份缺包清单合计9个已知目标包未取得，另1个独立发行待确认。",
+        "卡片或场景的素材缺件不计插件待办；旧保留和暂缓决定继续有效。"
+      ],
+      "verification": "队列摘要与最终 Studio 回执核对口径；19项有实测不代表19项所有功能均通过。",
+      "remaining": [
+        "Maker 与跨软件两项后置，播放器缺兼容样本，四个完整组件仍缺包。",
+        "现装 AntiGravity 的升级原件与候选依赖另列。"
+      ],
+      "links": [
+        {
+          "label": "Studio 目录",
+          "url": "catalog/?q=Studio"
+        },
+        {
+          "label": "验收进度",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "studio-focus398-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "validation",
+      "status": "partial",
+      "title": "Studio 十五项指定操作与三百九十八项检查",
+      "summary": "使用原厂衣装和自建场景验证十五项指定操作，补齐多项保存、撤销与冷启动证据。",
+      "work": [
+        "实测界面关闭、窗口尺寸、笔记导入保存、裙骨和 FK 操作。",
+        "验证语音与口型停止、视角关键帧恢复、物理参数及施力恢复。",
+        "对照液面摆动和投影画面，修复径向菜单光源入口。"
+      ],
+      "outcomes": [
+        "15项指定操作通过，结构化回执合计398个检查。",
+        "SceneNotes 合并笔记冷启动保持，DragDoll 关闭后撤销重做在两进程中恢复可见姿态。",
+        "径向菜单原版两种光源状态失败；修复后五个指定开关动作通过，原插件与热键保持。"
+      ],
+      "verification": "真实 Unity 更新、插件回调、保存和渲染已执行；部分输入由局部确定性驱动，不能称全部物理鼠标或系统键盘实测。",
+      "remaining": [
+        "一项播放器缺兼容样本、四项缺目标完整包。",
+        "Maker及跨软件流程后置，全部人物、衣装和日常组合仍不在此验收范围。"
+      ],
+      "links": [
+        {
+          "label": "PR #29",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/29"
+        },
+        {
+          "label": "RadialMenu 目录",
+          "url": "catalog/?q=RadialMenu"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "public-guide-pages-20261201",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "publishing",
+      "status": "completed",
+      "title": "公开资料站发布与线上读回",
+      "summary": "发布经审阅的258项公开目录、独立教程和有边界的进度页，并保留未取得公开来源的条目状态。",
+      "work": [
+        "生成264个页面，分开操作教程与仅来源记录。",
+        "部署静态资料站，检查搜索、筛选返回、详情刷新、主题及窄屏导航。",
+        "核对公开路由、静态资源和结构化目录的响应。"
+      ],
+      "outcomes": [
+        "258项中175项有步骤、83项仅来源；554个来源入口，20项仍缺可用公开来源。",
+        "首页、目录、详情、进度及相关资源的历史回执均为HTTP 200。",
+        "部署、构建、Source safety、Browser、Verify五项检查成功；对应PR仍记为草稿。"
+      ],
+      "verification": "交付回执包含公开HTTP读回与390像素浏览器检查；窄屏模拟不等于物理手机手势。",
+      "remaining": [
+        "20项公开来源缺口保留；草稿PR状态不当作已合并。",
+        "未部署到其他服务器，也未发送社交公告。"
+      ],
+      "links": [
+        {
+          "label": "公开资料站",
+          "url": "catalog/"
+        },
+        {
+          "label": "PR #30",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/30"
+        },
+        {
+          "label": "公开进度",
+          "url": "progress/"
+        }
+      ],
+      "local_materials": true
+    },
+    {
+      "id": "public-timeline-announcements",
+      "date": "2026-12-01",
+      "end_date": null,
+      "date_precision": "day",
+      "phase": "publishing",
+      "status": "completed",
+      "title": "补齐公开项目历程与每轮进展公告",
+      "summary": "把最初的研究、资料整理、逐轮插件核查和实测结果接成时间线，让新访客看清一路做了什么。",
+      "work": [
+        "逐轮核对本地阶段报告，公开目标、工作、结果、验证边界与当轮后续事项。",
+        "增加阶段和状态筛选、时间排序与直达轮次链接。",
+        "加入可关闭的版本公告，首次访问、新版本及手动重开各有明确行为。"
+      ],
+      "outcomes": [
+        "汇入115轮可核历史，连同本轮形成116轮项目历程。",
+        "公开摘要与可公开链接，原始资料、来源映射和凭据留在本地。",
+        "后续每轮通过统一入口追加进度，并用新公告版本提醒读者。"
+      ],
+      "verification": "本地数据契约、原文件哈希核对、实际浏览器中的首次/同版/新版、焦点、手机筛选和存储不可用场景已验证。历史结果依据当时报告，不冒充本次重跑所有实验。",
+      "remaining": [
+        "保留尚未取得的完整插件版本和兼容播放样本缺口。",
+        "更早或缺少结果回执的工作不靠推测补写完成日期。"
+      ],
+      "links": [
+        {
+          "label": "查看完整资料目录",
+          "url": "catalog/"
+        },
+        {
+          "label": "网站源码与更新记录",
+          "url": "https://github.com/Lin-Phoeo/kks-kb/pull/30"
+        }
+      ],
+      "local_materials": true
+    }
+  ],
+  "announcement": {
+    "id": "20261201-project-history-v1",
+    "published": "2026-12-01",
+    "title": "从最初调研到现在，进展都能追溯了",
+    "summary": "项目历程已经补齐。你可以按时间或阶段查看每轮做过的工作、得到的结果，以及当时还未解决的问题。",
+    "highlights": [
+      "新增116轮有依据的记录，起点追溯到2026年8月。",
+      "完整资料目录保持258项；原选中的15项Studio功能已完成本轮指定操作验收。",
+      "每轮新增进展会在这里提醒，关闭后同一版不再重复。"
+    ],
+    "round_ids": [
+      "public-timeline-announcements",
+      "studio-focus398-20261201",
+      "public-guide-pages-20261201"
+    ]
+  },
+  "announcement_history": [
+    {
+      "id": "20261201-project-history-v1",
+      "published": "2026-12-01"
+    }
+  ]
+}
