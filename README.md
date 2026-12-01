@@ -1,5 +1,7 @@
 # KKS 知识库
 
+[公开插件资料站](https://lin-phoeo.github.io/kks-kb/)提供完整目录、独立教程页和有边界的实测记录。静态站源码在 `site/`，由独立 `pages` 分支发布；下方 FastAPI 应用继续作为另一种本地运行方式。[构建与发布](docs/public-site-deployment.md)
+
 面向 Koikatsu Sunshine 创作与技术学习的资料库应用源码。使用 FastAPI、Jinja2、SQLite FTS5 和 NumPy，支持文档检索、阅读目录、原图浏览、原件归档映射和可配置的 AI 问答。
 
 本仓库提供程序、测试和自造演示资料。实际教程、Word/PDF、游戏本体、MOD、人物卡、存档、数据库及部署凭据由使用者自行管理，不包含在仓库中。
