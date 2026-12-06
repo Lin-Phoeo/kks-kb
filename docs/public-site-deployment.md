@@ -10,7 +10,7 @@
 
 ```bash
 python scripts/build_public_site.py --output _site
-python scripts/check_public_site.py --site _site --expected-count 258
+python scripts/check_public_site.py --site _site --expected-count 374
 ```
 
 Pages 工作流不安装 FastAPI 的依赖锁。生成器和检查器按 Python 标准库接口运行；如果生成器以后引入依赖，应单独固定、审阅静态构建依赖，再同步工作流。
@@ -37,7 +37,7 @@ _site/
   data/catalog.json
 ```
 
-允许额外的空 `.nojekyll` 标记；其他文件默认拒绝，避免误打包原文、附件、隐藏配置或二进制。目录顶层为带 `records` 数组的对象，也兼容直接数组和单一 `items` / `plugins` 数组。每条记录必须带唯一的 `slug`，由 ASCII 字母、数字、短横线或下划线组成，首字符为字母或数字；记录与详情页须一一对应。默认 258 是完整目录条数，不代表 258 项全部经过游戏实测。目录扩充时要同步调整工作流中的 `--expected-count`，不能为绕过缺项随意降低要求。
+允许额外的空 `.nojekyll` 标记；其他文件默认拒绝，避免误打包原文、附件、隐藏配置或二进制。目录顶层为带 `records` 数组的对象，也兼容直接数组和单一 `items` / `plugins` 数组。每条记录必须带唯一的 `slug`，由 ASCII 字母、数字、短横线或下划线组成，首字符为字母或数字；记录与详情页须一一对应。默认 374 是当前目录条数，不代表 374 项全部经过游戏实测。目录扩充时要同步调整工作流中的 `--expected-count`，不能为绕过缺项随意降低要求。
 
 本地导航和资源使用相对 URL：首页引用 `assets/site.css`，目录页引用 `../assets/site.css`，详情页引用 `../../assets/site.css`。`/assets/...`、`//host/...` 和本机路径不作为站内链接。canonical、sitemap 以及 robots 的 sitemap 字段使用生产绝对 URL，并检查目标文件存在。GET 搜索表单允许相对目录 URL 或 `/kks-kb/catalog/`；404 恢复页允许 `/kks-kb/` 下的根路径链接，以适应任意丢失 URL 的深度。普通页面导航不能借这些例外使用根路径。详情页应能从地址栏直接打开和刷新，不依赖首页 JavaScript 或服务器回退。
 
@@ -50,9 +50,9 @@ _site/
 - 必需文件、文本 UTF-8、非空页面、目录条数、重复 slug、详情页一一对应；拒绝链接文件、junction、硬链接及合同外文件。PNG 验证块边界和校验和，拒绝文本/EXIF 元数据和尾部载荷；必须有 `assets/PROVENANCE.md`，图片来源和画面仍需人工审阅。
 - 所有 HTML `href` / `src` / `srcset` / `poster` 和 CSS `url()` / `@import` 的本地目标存在；大小写按 Linux 精确匹配，目录须有 `index.html`，HTML 锚点也必须存在。解析时模拟 `/kks-kb/`，拒绝越出仓库路径的相对链接。
 - 拒绝 `file:` URL、Windows 盘符路径、UNC 路径、Discord 域名及附件地址、已知社区聊天导出/存档标记；也检查 HTML 实体、百分号编码和 JSON 解码后的文本。合法 `Az/Standard` 等 shader 名属于项目事实，不因斜杠或作者前缀而拒绝。
-- 目录页静态 HTML 必须链接全部 258 项。唯一 `script#catalog-data[type=application/json]` 数据块必须是合法 JSON，条数、记录顺序和公开筛选字段均与 `data/catalog.json` 对应；客户端显示前 40 项不影响完整静态目录检查。目录字符串只能是纯文本。
+- 目录页静态 HTML 必须链接全部 374 项。唯一 `script#catalog-data[type=application/json]` 数据块必须是合法 JSON，条数、记录顺序和公开筛选字段均与 `data/catalog.json` 对应；客户端显示前 40 项不影响完整静态目录检查。目录字符串只能是纯文本。
 - 脚本只允许外置 `assets/app.js`、上述 JSON 块，以及与检查器 `THEME_SCRIPT` 完整匹配的固定主题初始化串（从 localStorage 读取配色）。任何追加代码或不同内联脚本都拒绝；数据不能插入该主题脚本。JavaScript 检查常见 HTML 注入与动态执行接口，要求以 `textContent` / DOM 节点呈现数据。
-- 允许本地目录 GET 搜索表单、submit 按钮、label，以及限定绘图元素/属性的静态 SVG。拒绝事件属性、外部嵌入、iframe、SVG 脚本/外链、POST 表单。内联样式只允许 `list-style:none`、`padding:0`、`margin:0`，其余放在外置 CSS。CSS 去掉注释后检查资源 URL，拒绝转义令牌和主动执行规则；普通 `scroll-behavior` 合法。
+- 允许本地目录 GET 搜索表单、submit 按钮、label，以及限定绘图元素/属性的静态 SVG。拒绝事件属性、外部嵌入、iframe、SVG 脚本/外链、POST 表单。目录页仅允许一个不属于表单的本地 JSON 文件选择器（selection-import），用于导入选择清单；文件在浏览器中解析，不上传。内联样式只允许 `list-style:none`、`padding:0`、`margin:0`，其余放在外置 CSS。CSS 去掉注释后检查资源 URL，拒绝转义令牌和主动执行规则；普通 `scroll-behavior` 合法。
 - 默认未压缩总体积不超过 25 MiB、单文件不超过 5 MiB、单页 HTML 不超过 512 KiB。可用 `--max-site-mib`、`--max-file-mib`、`--max-page-kib` 调整，并在工作流中保持相同预算。这是本项目的轻量阅读预算，比 Pages 1 GB 的站点上限严格。
 
 这是保守的产物检查，不是通用 HTML/JavaScript 消毒器，也不证明来源授权或“完全没有私人内容”。生成器仍须对插入 HTML 的数据执行 `html.escape(..., quote=True)`，在浏览器中用 `textContent` 输出目录字段；不可把未信任的片段直接拼入 HTML、属性、CSS 或 JavaScript。匹配规则无法识别所有编码、改写或动态生成的危险内容，新增模板、脚本和内容仍需审阅。外部作者链接只检查格式和禁止域名，不验证联网可达性、内容真实性或授权。
@@ -94,11 +94,17 @@ python -c "import mimetypes,runpy; mimetypes.init(); mimetypes.add_type('text/ja
 
 还需验证不存在的深层 URL：Pages 会在原 URL 下展示 `404.html`，相对资源并不一定相对于仓库根目录。404 shell 的资源、导航宜使用 `/kks-kb/` 前缀；检查器允许这个例外，但本地文件检查只证明 `/404.html` 自身可读，不模拟 Pages 的错误页回退。
 
-线上验收要在获准的 deploy 完成后重复上述页面路径，核对 HTTP 200、CSS/JS/JSON MIME、详情页刷新、实际 258 条数据和移动端操作。记录 commit SHA、Actions run、部署 URL 与验收结果。未运行 Actions/部署/线上访问时只能标为“本地已验证，线上未验证”，不能用合成测试结果代替。
+线上验收要在获准的 deploy 完成后重复上述页面路径，核对 HTTP 200、CSS/JS/JSON MIME、详情页刷新、实际 374 条数据和移动端操作。记录 commit SHA、Actions run、部署 URL 与验收结果。未运行 Actions/部署/线上访问时只能标为“本地已验证，线上未验证”，不能用合成测试结果代替。
 
 Source safety 与静态产物检查分别验证源码和页面。当前源码允许清单仅增加明确的 site 目录及三份公开 JSON；秘密扫描检查发布 HEAD 的完整祖先，避免不相关远程分支混入。Pages 工作流在检查静态产物后才上传部署；PR 的 Verify、Browser 与 Source safety 也须分别查看实际结果。
 
 2026-12-01 最终发布以 `91a70ab5c10b1eeb77a6609a4189362c5b1658b8` 完成（Pages run `46641527755`）。最终产物为274文件、264 HTML页面、258条目录、约2.74 MiB，公开检查0违规。目录保留175项具体步骤，83项仅有用途/来源参考并明确说明步骤缺口；20项尚无可核公开来源。已有本地33项反例检查和3项生成器测试。正式网站首页、目录、详情页、进度页、CSS/JS/JSON均返回正确状态与MIME；真实Chrome CDP完成搜索、筛选后退、主题持久化、移动导航及深链接刷新。深层不存在URL返回自定义404且资源走项目根路径。Verify、Browser、Source safety、Pages build与deploy全部成功。详见 [发布验收记录](public-site-acceptance.json)。
+
+## 2026-12-06 目录增量
+
+当前目录为374项，保留旧258项ID与slug。使用 `scripts/export_public_catalog.py --refresh --records <明确指定的本地记录> --editorial site/data/editorial.json --baseline <原公开目录副本> --output site/data` 校验后生成公开数据；`--check`只核验。输入来源是显式文件，新增说明独立审阅，不复制本地路径、原包、私有回执或素材。原41项验收统计保持历史日期，不写入访客收藏。
+
+收藏沿用原浏览器存储key，导入/导出为 `kks-public-selection/v1` 的选择清单，仅供讨论安装与验证。个人文件和选择不随部署共享。新增的updated/tags支持更新筛选与版本检索。
 
 ## 回滚
 

@@ -35,7 +35,7 @@ jobs:
       - name: Build public site
         run: python scripts/build_public_site.py --output _site
       - name: Check publication artifact
-        run: python scripts/check_public_site.py --site _site --expected-count 258
+        run: python scripts/check_public_site.py --site _site --expected-count 374
       - name: Configure existing Pages site
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         with:
