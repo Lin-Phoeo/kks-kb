@@ -17,7 +17,7 @@ py scripts/add_public_round.py --round <local-round.json> --announcement <local-
 # 通过审阅后写回；备份目录必须在公开仓库之外。
 py scripts/add_public_round.py --round <local-round.json> --announcement <local-notice.json> --write --backup-dir <local-backups>
 py scripts/build_public_site.py --output _site
-py scripts/check_public_site.py --site _site --expected-count 258
+py scripts/check_public_site.py --site _site --expected-count 374
 ```
 
 同一轮次 ID 和相同内容重复运行不会制造第二条记录；同 ID 内容冲突会拒绝覆盖。新公告必须使用新 ID，并指向本次新增轮次。需要纠正旧记录时应明确编辑原轮次、说明更正原因并走审阅，不通过添加重复条目掩盖旧错误。

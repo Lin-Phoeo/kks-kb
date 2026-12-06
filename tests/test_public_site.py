@@ -1,5 +1,6 @@
 """The static publisher must preserve navigation and escape untrusted catalogue text."""
 import importlib.util
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import subprocess
@@ -58,6 +59,44 @@ class PublicGuideTests(unittest.TestCase):
             catalog=(out/'catalog/index.html').read_text('utf-8')
             self.assertIn('../plugins/synthetic-tool/',catalog)
             self.assertIn('id="catalog-data"',catalog)
+            class CatalogParser(HTMLParser):
+                def __init__(self):
+                    super().__init__(); self.forms=0; self.imports=[]; self.in_data=False; self.payload=''
+                def handle_starttag(self,tag,attrs):
+                    attrs=dict(attrs)
+                    if tag=='form': self.forms+=1
+                    if tag=='input' and attrs.get('type')=='file': self.imports.append((attrs,self.forms))
+                    if tag=='script' and attrs.get('id')=='catalog-data': self.in_data=True
+                def handle_endtag(self,tag):
+                    if tag=='form': self.forms-=1
+                    if tag=='script': self.in_data=False
+                def handle_data(self,text):
+                    if self.in_data: self.payload+=text
+            parsed=CatalogParser(); parsed.feed(catalog)
+            self.assertEqual(len(parsed.imports),1)
+            field,form_depth=parsed.imports[0]
+            self.assertEqual(field['id'],'selection-import')
+            self.assertEqual(field['accept'],'.json,application/json')
+            self.assertEqual(form_depth,0)
+            self.assertNotIn('name',field)
+            self.assertNotIn('form',field)
+            self.assertEqual(json.loads(parsed.payload)[0]['version'],'1')
+            self.assertIn('id="updated-filter"',catalog)
+            self.assertIn('本轮更新 · 2026-12-06',catalog)
+            for control in ('selection-count','selection-copy','selection-export','selection-message','selection-unmatched'):
+                self.assertIn(f'id="{control}"',catalog)
+
+    def test_compact_metadata_escapes_script_closing_tags(self):
+        record=dict(id='kks-000000000001',slug='fixture',name='合成工具',summary='合成说明',
+                    author='',version='</script><script>bad()</script>',category='界面与效率',
+                    scope='studio',status='unverified',updated='2026-12-06',tags=['检索标签'])
+        page=builder.catalogue([record])
+        payload=page.split('id="catalog-data">',1)[1].split('</script>',1)[0]
+        self.assertNotIn('<script>',payload)
+        item=json.loads(payload)[0]
+        self.assertEqual(item['version'],record['version'])
+        self.assertEqual(item['updated'],'2026-12-06')
+        self.assertEqual(item['tags'],['检索标签'])
 
 
 if __name__=='__main__':unittest.main()

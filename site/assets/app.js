@@ -1,5 +1,62 @@
+// The portable list contains public identities only; imported metadata never replaces the catalogue.
+const publicSelection = (() => {
+  'use strict';
+  const schema = 'kks-public-selection/v1', action = 'review_selection_only';
+  const maxBytes = 1024 * 1024, maxItems = 2000;
+  const origin = 'https://lin-phoeo.github.io/kks-kb/';
+  const statuses = new Set(['verified', 'installed', 'available', 'unverified', 'missing', 'deferred']);
+  const urlFor = slug => `${origin}plugins/${slug}/`;
+  const exactKeys = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k));
+  const text = (value, max, empty = false) => typeof value === 'string' && value.length <= max && (empty || value.trim().length > 0) && !/[\u0000-\u001f\u007f]/.test(value);
+  function validate(payload) {
+    if (!exactKeys(payload, ['schema', 'action', 'items']) || payload.schema !== schema || payload.action !== action) throw new Error('仅支持本网站的 public selection v1 清单，且 action 必须为 review_selection_only。');
+    if (!Array.isArray(payload.items) || payload.items.length > maxItems) throw new Error(`items 必须是数组，最多 ${maxItems} 项。`);
+    const ids = new Map(), slugs = new Map();
+    for (const [index, item] of payload.items.entries()) {
+      if (!exactKeys(item, ['id', 'slug', 'name', 'status', 'version', 'url']) ||
+          typeof item.id !== 'string' || !/^kks-[0-9a-f]{12}$/.test(item.id) ||
+          !text(item.slug, 160) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) ||
+          !text(item.name, 300) || !statuses.has(item.status) || !text(item.version, 200, true) || item.url !== urlFor(item.slug)) {
+        throw new Error(`第 ${index + 1} 项字段或类型不符合公开清单格式（id、slug、name、status、version、url）。`);
+      }
+      if ((ids.has(item.id) && ids.get(item.id) !== item.slug) || (slugs.has(item.slug) && slugs.get(item.slug) !== item.id)) throw new Error(`第 ${index + 1} 项的重复 ID 与 slug 冲突。`);
+      ids.set(item.id, item.slug); slugs.set(item.slug, item.id);
+    }
+  }
+  function checkSize(value) {
+    if (typeof value !== 'string' || new TextEncoder().encode(value).length > maxBytes) throw new Error('清单必须是 UTF-8 JSON 文本，大小不超过 1 MiB。');
+  }
+  function selectedItems(records, saved) {
+    return records.filter(r => saved.has(r.slug)).sort((a, b) => a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)
+      .map(r => ({id:r.id, slug:r.slug, name:r.name, status:r.status, version:r.version || '', url:urlFor(r.slug)}));
+  }
+  function encode(records, saved) {
+    const payload = {schema, action, items:selectedItems(records, saved)};
+    validate(payload);
+    const result = JSON.stringify(payload, null, 2) + '\n'; checkSize(result); return result;
+  }
+  function decode(value, records) {
+    checkSize(value);
+    let payload;
+    try { payload = JSON.parse(value.replace(/^\uFEFF/, '')); } catch { throw new Error('文件不是有效的 JSON；原有选择未改变。'); }
+    validate(payload);
+    const byId = new Map(records.map(r => [r.id, r])), bySlug = new Map(records.map(r => [r.slug, r]));
+    const seen = new Set(), slugs = [], unmatched = []; let duplicates = 0;
+    for (const item of payload.items) {
+      if (seen.has(item.id)) { duplicates++; continue; } seen.add(item.id);
+      const record = byId.get(item.id);
+      if (record && record.slug === item.slug) slugs.push(record.slug);
+      else unmatched.push({id:item.id, slug:item.slug, reason:record || bySlug.has(item.slug) ? 'ID 与 slug 未同时匹配' : '当前目录未收录'});
+    }
+    return {slugs, unmatched, duplicates};
+  }
+  return Object.freeze({schema, action, maxBytes, maxItems, selectedItems, encode, decode});
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = publicSelection;
+
 (() => {
   'use strict';
+  if (typeof document === 'undefined') return;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const savedKey = 'kks-public-guide:saved:v1';
@@ -14,6 +71,7 @@
     const id = b.dataset.save; if (saved.has(id)) saved.delete(id); else saved.add(id);
     try { localStorage.setItem(savedKey, JSON.stringify([...saved])); notify(saved.has(id) ? '已收藏，可在目录中查看' : '已取消收藏'); } catch { notify('本次已更新收藏；浏览器未允许保存到下次访问'); }
     syncSaved();
+    syncSelection();
     if (catalogue && state.saved) {
       apply(false);
       const next = catalogue.children[Math.min(Math.max(rowIndex, 0), catalogue.children.length - 1)];
@@ -37,12 +95,59 @@
   filterToggle?.addEventListener('click', () => { const on = filterToggle.getAttribute('aria-expanded') !== 'true'; filterToggle.setAttribute('aria-expanded', String(on)); filterPanel.classList.toggle('open', on); });
   let data = [], view = [], limit = 40;
   const norm = s => String(s || '').normalize('NFKC').toLocaleLowerCase().replace(/[\s_\-/]+/g, ' ').trim();
-  const state = { q: '', category: '', scope: '', status: '', saved: false, sort: 'recommended' };
+  const updateDate = '2026-12-06';
+  const state = { q: '', category: '', scope: '', status: '', saved: false, updated: false, sort: 'recommended' };
   const statusNames = { verified: '指定操作已实测', installed: '已有安装记录', available: '有公开来源', unverified: '待核实', missing: '待取得目标版本', deferred: '暂缓使用' };
   const scopeNames = { studio: 'Studio', maker: 'Maker', game: '主游戏', tool: '外部工具', reference: '参考资料' };
-  function fromURL() { const p = new URLSearchParams(location.search); state.q = p.get('q') || ''; state.category = p.get('category') || ''; state.scope = p.get('scope') || ''; state.status = p.get('status') || ''; state.saved = p.get('saved') === '1'; state.sort = p.get('sort') || 'recommended'; }
-  function syncControls() { $('#catalog-search').value = state.q; $('#scope-filter').value = state.scope; $('#status-filter').value = state.status; $('#saved-filter').checked = state.saved; $('#sort').value = state.sort; $$('[data-category]').forEach(a => { const on = a.dataset.category === state.category; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); $('#clear-search').hidden = !state.q; }
-  function updateURL(mode) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.category) p.set('category', state.category); if (state.scope) p.set('scope', state.scope); if (state.status) p.set('status', state.status); if (state.saved) p.set('saved', '1'); if (state.sort !== 'recommended') p.set('sort', state.sort); const url = location.pathname + (p.size ? '?' + p.toString() : ''); if (url !== location.pathname + location.search) history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', url); }
+  function fromURL() { const p = new URLSearchParams(location.search); state.q = p.get('q') || ''; state.category = p.get('category') || ''; state.scope = p.get('scope') || ''; state.status = p.get('status') || ''; state.saved = p.get('saved') === '1'; state.updated = p.get('recent') === '1' || p.get('updated') === updateDate; state.sort = p.get('sort') || 'recommended'; }
+  function syncControls() { $('#catalog-search').value = state.q; $('#scope-filter').value = state.scope; $('#status-filter').value = state.status; $('#saved-filter').checked = state.saved; $('#updated-filter').checked = state.updated; $('#sort').value = state.sort; $$('[data-category]').forEach(a => { const on = a.dataset.category === state.category; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); $('#clear-search').hidden = !state.q; }
+  function updateURL(mode) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.category) p.set('category', state.category); if (state.scope) p.set('scope', state.scope); if (state.status) p.set('status', state.status); if (state.saved) p.set('saved', '1'); if (state.updated) p.set('recent', '1'); if (state.sort !== 'recommended') p.set('sort', state.sort); const url = location.pathname + (p.size ? '?' + p.toString() : ''); if (url !== location.pathname + location.search) history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', url); }
+  function syncSelection() {
+    const counter = $('#selection-count'); if (!counter) return;
+    const count = data.filter(r => saved.has(r.slug)).length;
+    counter.textContent = `已选 ${count} 项`;
+    $('#selection-copy').disabled = count === 0; $('#selection-export').disabled = count === 0;
+    const missing = saved.size - count, note = $('#selection-missing');
+    note.hidden = !missing;
+    note.textContent = missing ? `另有 ${missing} 项旧收藏不在当前目录，仍保留在本浏览器，本次不导出。` : '';
+    $('#selection-copy-text').hidden = true;
+  }
+  function selectionMessage(message) { $('#selection-message').textContent = message; }
+  function setupSelection() {
+    syncSelection();
+    $('#selection-copy').addEventListener('click', async () => {
+      const items = publicSelection.selectedItems(data, saved);
+      const text = [`KKS 资料已选清单 · ${items.length} 项`, '仅供安装 / 处理前核对，不执行安装。', ...items.map((r, i) => `${i + 1}. ${r.name} · ${r.version || '版本待核实'} · ${statusNames[r.status]}\n${r.url}`)].join('\n\n');
+      try { await navigator.clipboard.writeText(text); selectionMessage(`已复制全部 ${items.length} 项已选清单。`); }
+      catch { const fallback = $('#selection-copy-text'); fallback.textContent = text; fallback.hidden = false; fallback.focus(); selectionMessage('浏览器未允许写入剪贴板，可选中下方清单复制，或使用“导出 JSON”。'); }
+    });
+    $('#selection-export').addEventListener('click', () => {
+      try {
+        const text = publicSelection.encode(data, saved), url = URL.createObjectURL(new Blob([text], {type:'application/json;charset=utf-8'}));
+        const a = document.createElement('a'); a.href = url; a.download = 'kks-public-selection.json'; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        selectionMessage('已生成全部已选项的 JSON 下载；仅供核对，不执行安装。');
+      } catch (error) { selectionMessage(`未能导出：${error.message}`); }
+    });
+    const input = $('#selection-import'), button = $('#selection-import-button');
+    button.addEventListener('click', () => input.click());
+    input.addEventListener('change', async () => {
+      const file = input.files[0]; if (!file) return;
+      button.disabled = true; input.disabled = true;
+      const details = $('#selection-unmatched'), list = $('#selection-unmatched-list'); details.hidden = true; list.replaceChildren();
+      try {
+        if (!/\.json$/i.test(file.name) || file.size > publicSelection.maxBytes) throw new Error('请选择不超过 1 MiB 的 .json 清单（最多 2000 项）。');
+        const result = publicSelection.decode(await file.text(), data);
+        let added = 0; for (const slug of result.slugs) if (!saved.has(slug)) { saved.add(slug); added++; }
+        let persisted = true; try { localStorage.setItem(savedKey, JSON.stringify([...saved])); } catch { persisted = false; }
+        syncSaved(); syncSelection(); if (state.saved) apply(false);
+        selectionMessage(`导入完成：新增 ${added} 项，原已选 ${result.slugs.length - added} 项，文件内重复 ${result.duplicates} 项；未导入 ${result.unmatched.length} 项。${persisted ? '原有选择已保留。' : '原有选择已保留，但浏览器未允许保存到下次访问。'}`);
+        for (const item of result.unmatched) { const li = document.createElement('li'); li.textContent = `${item.slug}（${item.id}）：${item.reason}`; list.append(li); }
+        details.hidden = !result.unmatched.length; details.open = result.unmatched.length > 0;
+      } catch (error) { selectionMessage(`导入失败，原有选择未改变：${error.message}`); }
+      finally { input.value = ''; input.disabled = false; button.disabled = false; }
+    });
+  }
   function iconBookmark() { const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true'); const path = document.createElementNS(svg.namespaceURI, 'path'); path.setAttribute('d', 'M6 3h12v18l-6-4-6 4z'); svg.append(path); return svg; }
   function row(r) {
     const li = document.createElement('li'); li.className = 'tool-row'; const main = document.createElement('div'); const h = document.createElement('h3'); const a = document.createElement('a'); a.href = `../plugins/${r.slug}/`; a.textContent = r.name; h.append(a); const p = document.createElement('p'); p.textContent = r.summary; const meta = document.createElement('div'); meta.className = 'tool-meta';
@@ -53,7 +158,7 @@
   function apply(url = true) {
     if (!catalogue || !data.length) return;
     const terms = norm(state.q).split(' ').filter(Boolean); const compact = norm(state.q).replace(/ /g, '');
-    view = data.filter(r => (!state.category || r.category === state.category) && (!state.scope || r.scope === state.scope) && (!state.status || r.status === state.status) && (!state.saved || saved.has(r.slug)) && (!terms.length || terms.every(t => r.search.includes(t)) || r.search.replace(/ /g, '').includes(compact)));
+    view = data.filter(r => (!state.category || r.category === state.category) && (!state.scope || r.scope === state.scope) && (!state.status || r.status === state.status) && (!state.saved || saved.has(r.slug)) && (!state.updated || r.updated === updateDate) && (!terms.length || terms.every(t => r.search.includes(t)) || r.search.replace(/ /g, '').includes(compact)));
     if (state.sort === 'name') view.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN', { numeric: true, sensitivity: 'base' }));
     else if (state.sort === 'updated') view.sort((a, b) => (b.updated || '').localeCompare(a.updated || '') || a.rank - b.rank);
     else view.sort((a, b) => a.rank - b.rank);
@@ -61,22 +166,24 @@
     $('#result-count').textContent = `${view.length} 项${state.q ? ` · “${state.q}”` : ''}`;
     $('#empty-state').hidden = view.length !== 0; $('#load-more').hidden = view.length <= limit;
     $('#result-end').hidden = view.length === 0 || view.length > limit; $('#result-end').textContent = `已显示全部 ${view.length} 项`;
-    const labels = [state.category, scopeNames[state.scope], statusNames[state.status], state.saved ? '仅收藏' : ''].filter(Boolean); $('#filter-summary').textContent = labels.length ? labels.join(' / ') : '全部分类与适用范围';
+    const labels = [state.category, scopeNames[state.scope], statusNames[state.status], state.saved ? '仅已选（收藏）' : '', state.updated ? `本轮更新 ${updateDate}` : ''].filter(Boolean); $('#filter-summary').textContent = labels.length ? labels.join(' / ') : '全部分类与适用范围';
     if (url) updateURL(url);
   }
   if (catalogue) {
-    try { data = JSON.parse($('#catalog-data').textContent).map((r, i) => ({ ...r, search: norm([r.name, r.summary, r.author, r.category, ...(r.tags || [])].join(' ')), rank: (r.status === 'verified' ? 0 : 1000) + (r.scope === 'studio' ? 0 : 300) + i })); } catch { $('#result-count').textContent = '搜索暂不可用，下方条目仍可直接阅读'; }
+    try { data = JSON.parse($('#catalog-data').textContent).map((r, i) => ({ ...r, search: norm([r.name, r.summary, r.author, r.category, r.version, ...(r.tags || [])].join(' ')), rank: (r.status === 'verified' ? 0 : 1000) + (r.scope === 'studio' ? 0 : 300) + i })); } catch { $('#result-count').textContent = '搜索暂不可用，下方条目仍可直接阅读'; }
     fromURL(); apply(false);
+    setupSelection();
     let pending;
     $('#catalog-search').addEventListener('input', e => { clearTimeout(pending); pending = setTimeout(() => { state.q = e.target.value; limit = 40; apply(); }, 100); });
-    $('#catalog-form').addEventListener('submit', e => { e.preventDefault(); state.q = $('#catalog-search').value; limit = 40; apply(); });
-    $('#clear-search').addEventListener('click', () => { state.q = ''; limit = 40; apply(); $('#catalog-search').focus(); });
+    $('#catalog-form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(pending); state.q = $('#catalog-search').value; limit = 40; apply(); });
+    $('#clear-search').addEventListener('click', () => { clearTimeout(pending); state.q = ''; limit = 40; apply(); $('#catalog-search').focus(); });
     $$('[data-category]').forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); state.category = a.dataset.category; limit = 40; apply('push'); }));
     for (const [id, key] of [['scope-filter', 'scope'], ['status-filter', 'status'], ['sort', 'sort']]) $( '#' + id).addEventListener('change', e => { state[key] = e.target.value; limit = 40; apply('push'); });
     $('#saved-filter').addEventListener('change', e => { state.saved = e.target.checked; limit = 40; apply('push'); });
-    $$('[data-reset]').forEach(b => b.addEventListener('click', () => { Object.assign(state, {q:'',category:'',scope:'',status:'',saved:false,sort:'recommended'}); limit = 40; apply('push'); }));
+    $('#updated-filter').addEventListener('change', e => { state.updated = e.target.checked; limit = 40; apply('push'); });
+    $$('[data-reset]').forEach(b => b.addEventListener('click', () => { clearTimeout(pending); Object.assign(state, {q:'',category:'',scope:'',status:'',saved:false,updated:false,sort:'recommended'}); limit = 40; apply('push'); }));
     $('#load-more').addEventListener('click', () => { const old = limit; limit += 40; apply(false); const link = catalogue.children[old]?.querySelector('a'); link?.focus(); });
-    window.addEventListener('popstate', () => { fromURL(); limit = 40; apply(false); });
+    window.addEventListener('popstate', () => { clearTimeout(pending); fromURL(); limit = 40; apply(false); });
   }
   if ($('.reading-toc') && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting) { $$('.reading-toc a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)); } }, {rootMargin:'-90px 0px -65% 0px'});

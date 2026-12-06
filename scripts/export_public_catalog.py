@@ -29,7 +29,7 @@ FIELDS = {
     "id", "slug", "name", "author", "version", "summary", "category", "scope",
     "status", "verification", "dependencies", "cautions", "sections", "sources",
 }
-OPTIONAL_FIELDS = {"selected_index"}
+OPTIONAL_FIELDS = {"selected_index", "updated", "tags"}
 OFFICIAL_SITES = {
     "cetol.me", "assetripper.com", "sklx.club", "peraperavrc.github.io",
     "yuppiyuppiko.crd.co", "actiondawg.itch.io",
@@ -169,6 +169,13 @@ def validate_public(catalog):
         if "selected_index" in r:
             require(type(r["selected_index"]) is int and 1 <= r["selected_index"] <= 41,
                     "Invalid selection index")
+        if "updated" in r:
+            require(isinstance(r["updated"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["updated"]),
+                    "Invalid record update date")
+        if "tags" in r:
+            require(isinstance(r["tags"], list) and len(r["tags"]) <= 24 and
+                    all(isinstance(tag, str) and 0 < len(tag) <= 100 for tag in r["tags"]),
+                    "Invalid public search tags")
         require(re.fullmatch(r"kks-[0-9a-f]{12}", r["id"]), "Invalid public identity")
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", r["slug"]), "Invalid slug")
         require(r["id"] not in ids and r["slug"] not in slugs, "Duplicate identity or slug")
@@ -325,16 +332,83 @@ def export(args):
     return audit
 
 
+def refresh(args):
+    """Publish a complete reviewed revision while preserving old links and history."""
+    raw = read_json(args.records)
+    editorial = read_json(args.editorial)
+    baseline = read_json(args.baseline)
+    validate_public(baseline)
+    require(isinstance(raw, list) and raw, "Expected nonempty explicit input")
+    by_id = {public_id(r["id"]): r for r in raw}
+    require(len(by_id) == len(raw), "Duplicate input identities")
+    profiles = editorial["records"]
+    require(isinstance(profiles, list) and len(profiles) == len(raw), "Editorial count differs from input")
+    require({r["id"] for r in profiles} == set(by_id), "Editorial identities differ from input")
+    prior = {r["id"]: r for r in baseline["records"]}
+    require(set(prior) <= set(by_id), "Previously published identities cannot disappear")
+    records = []
+    for profile in profiles:
+        identity = profile["id"]
+        record = {k: deepcopy(v) for k, v in profile.items() if k in FIELDS | OPTIONAL_FIELDS}
+        if identity in prior:
+            require(record["slug"] == prior[identity]["slug"], "Published detail links must remain stable")
+        eligible = {url for source in by_id[identity].get("sources", []) if isinstance(source, dict)
+                    if (url := official_url(source.get("url")))}
+        eligible.update(s["url"] for s in prior.get(identity, {}).get("sources", []))
+        require(all(s["url"] in eligible for s in record["sources"]), "New source requires explicit input provenance")
+        records.append(record)
+    records.sort(key=lambda r: r["slug"])
+    catalog = {"schema": SCHEMA, "updated": editorial["updated"], "records": records,
+               "selected": deepcopy(baseline["selected"])}
+    validate_public(catalog)
+    require(catalog["updated"] >= baseline["updated"], "Publication date cannot move backwards")
+    without_steps = [r["slug"] for r in records if any(NO_STEPS in json.dumps(s["body"], ensure_ascii=False) for s in r["sections"])]
+    audit = {
+        "input_records": len(raw), "exported_records": len(records), "updated": catalog["updated"],
+        "previous_records": len(prior), "new_records": len(records) - len(prior),
+        "previous_links_preserved": True,
+        "selected_records": baseline["selected"]["total"],
+        "selection_evidence_date": baseline["updated"],
+        "selection_evidence_scope": "保留原41项的历史验收摘要；不是本轮安装清单，也不自动写入读者收藏。",
+        "categories": dict(sorted(Counter(r["category"] for r in records).items())),
+        "scopes": dict(sorted(Counter(r["scope"] for r in records).items())),
+        "statuses": dict(sorted(Counter(r["status"] for r in records).items())),
+        "public_sources": sum(len(r["sources"]) for r in records),
+        "records_without_public_source": sum(not r["sources"] for r in records),
+        "tutorial_sections": sum(len(r["sections"]) for r in records),
+        "records_with_documented_steps": len(records) - len(without_steps),
+        "records_without_documented_steps": len(without_steps), "missing_steps_slugs": without_steps,
+        "private_content_findings": 0, "duplicate_ids": 0, "duplicate_slugs": 0,
+        "empty_sections": 0, "unknown_categories": 0,
+    }
+    if not args.check:
+        output = args.output.resolve()
+        inputs = {p.resolve() for p in [args.records, args.editorial, args.baseline]}
+        require(all(output / name not in inputs for name in ["catalog.json", "audit.json"]), "Output must not overwrite input")
+        output.mkdir(parents=True, exist_ok=True)
+        for name, value in [("catalog.json", catalog), ("audit.json", audit)]:
+            (output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return audit
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("records", "selected", "acceptance", "editorial", "usage", "output"):
+    for option in ("records", "editorial", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
+    for option in ("selected", "acceptance", "usage", "baseline"):
+        parser.add_argument("--" + option, type=Path)
+    parser.add_argument("--refresh", action="store_true", help="Use a complete reviewed revision and preserve the explicit public baseline")
     parser.add_argument("--guide", action="append", nargs=2, default=[], metavar=("NAME", "PATH"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     args.guide = [(key, Path(path)) for key, path in args.guide]
     try:
-        audit = export(args)
+        if args.refresh:
+            require(args.baseline is not None, "Refresh requires an explicit baseline")
+            audit = refresh(args)
+        else:
+            require(all([args.selected, args.acceptance, args.usage]), "Historical export requires its original evidence inputs")
+            audit = export(args)
     except (ExportError, OSError, ValueError, KeyError, TypeError):
         # Input parser failures may contain private values or paths: do not echo them.
         print("Export rejected: input schema, reviewed evidence or public-content checks failed.", file=sys.stderr)

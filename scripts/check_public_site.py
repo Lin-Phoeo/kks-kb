@@ -93,6 +93,7 @@ class Page(HTMLParser):
         self.script_text = []
         self.svg_depth = 0
         self.has_html = False
+        self.form_depth = 0
 
     def fail(self, message):
         self.site.fail(self.name, message)
@@ -151,8 +152,14 @@ class Page(HTMLParser):
         if tag == "link" and "import" in (values.get("rel") or "").lower().split():
             self.fail("HTML imports are not allowed")
         if tag == "input" and (values.get("type") or "").lower() in {"image", "file"}:
-            self.fail("upload/image inputs are outside the static site contract")
+            selection_import = (self.name == "catalog/index.html" and values.get("type") == "file"
+                                and values.get("id") == "selection-import"
+                                and values.get("accept") == ".json,application/json"
+                                and not self.form_depth and not values.get("form") and not values.get("name"))
+            if not selection_import:
+                self.fail("only the local catalog selection JSON picker is allowed")
         if tag == "form":
+            self.form_depth += 1
             if (values.get("method") or "get").lower() != "get":
                 self.fail("only GET search forms are allowed")
             target = self.site.add_url(self.name, values.get("action") or "", root_site=True)
@@ -180,6 +187,8 @@ class Page(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
+        if tag == "form":
+            self.form_depth = max(0, self.form_depth - 1)
         if tag == "script":
             content = "".join(self.script_text).strip()
             if self.script_kind == "theme" and content != THEME_SCRIPT:
@@ -202,7 +211,7 @@ class Page(HTMLParser):
 
 
 class SiteCheck:
-    def __init__(self, root, expected_count=258, max_site_mib=25, max_file_mib=5,
+    def __init__(self, root, expected_count=374, max_site_mib=25, max_file_mib=5,
                  max_page_kib=512):
         self.root = Path(root)
         self.expected_count = expected_count
@@ -455,7 +464,7 @@ class SiteCheck:
             projection = self.inline_catalogs[0]
             if len(projection) != self.catalog_count:
                 self.fail("catalog/index.html", "catalog-data count differs from the full catalog")
-            fields = ("id", "slug", "name", "author", "summary", "category", "scope", "status", "updated", "tags")
+            fields = ("id", "slug", "name", "author", "version", "summary", "category", "scope", "status", "updated", "tags")
             expected_rows = [{key: r.get(key, "") for key in fields} for r in self.catalog if isinstance(r, dict)]
             actual_rows = [{key: r.get(key, "") for key in fields} for r in projection if isinstance(r, dict)]
             if actual_rows != expected_rows or len(actual_rows) != len(projection):
@@ -546,7 +555,7 @@ def positive_int(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", "--output", type=Path, default=Path("_site"))
-    parser.add_argument("--expected-count", type=positive_int, default=258)
+    parser.add_argument("--expected-count", type=positive_int, default=374)
     parser.add_argument("--max-site-mib", type=positive_int, default=25)
     parser.add_argument("--max-file-mib", type=positive_int, default=5)
     parser.add_argument("--max-page-kib", type=positive_int, default=512)
