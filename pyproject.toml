@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-native-reader = ["mammoth==1.13.0"]
+native-reader = ["mammoth==1.13.1"]
 test = [
   "python-docx>=1.2",
   "Pillow>=12",
