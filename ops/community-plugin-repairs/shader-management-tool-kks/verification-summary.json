@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "scope": "explicitly armed Studio session; temporary default character; scene/card not saved; preset restored",
+  "sceneOrCardSaved": false,
+  "startedUtc": "2026-12-12T12:23:01.2490290Z",
+  "status": "pass",
+  "candidateSha256": "AAD9F6EC7C9C6897A30F02B5217432B6C1E16C9E0690BCC2D2DB665E08EE5242",
+  "pluginVersion": "2.2.0.0",
+  "pluginLoadedType": "ShaderManagementToolKKS.ShaderManagementTool",
+  "selectPartsJit": "pass",
+  "jitMethods": [
+    "batchs",
+    "itembatch",
+    "loadw",
+    "delw",
+    "deletePreset",
+    "setProperty",
+    "readfile",
+    "itemshaderchange",
+    "selectParts",
+    "HasPreset",
+    "HasPresetIndex",
+    "RestorePresetData"
+  ],
+  "baselinePresetCount": 0,
+  "presetIndexBounds": {
+    "validLastIndex": true,
+    "pastEnd": false,
+    "negative": false
+  },
+  "serializedPreset": {
+    "count": 1,
+    "present": true,
+    "properties": {
+      "color": 1,
+      "float": 1,
+      "shader": 1,
+      "texture": 1
+    }
+  },
+  "colorShaderSelection": {
+    "color": 1,
+    "float": 0,
+    "shader": 1,
+    "texture": 0
+  },
+  "floatTextureSelection": {
+    "color": 0,
+    "float": 1,
+    "shader": 0,
+    "texture": 1
+  },
+  "emptySelection": {
+    "color": 0,
+    "float": 0,
+    "shader": 0,
+    "texture": 0
+  },
+  "allPropertySelections": [
+    {
+      "mask": 0,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 0,
+        "shader": 0,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 1,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 0,
+        "shader": 0,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 2,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 0,
+        "shader": 1,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 3,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 0,
+        "shader": 1,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 4,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 1,
+        "shader": 0,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 5,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 1,
+        "shader": 0,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 6,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 1,
+        "shader": 1,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 7,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 1,
+        "shader": 1,
+        "texture": 0
+      }
+    },
+    {
+      "mask": 8,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 0,
+        "shader": 0,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 9,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 0,
+        "shader": 0,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 10,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 0,
+        "shader": 1,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 11,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 0,
+        "shader": 1,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 12,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 1,
+        "shader": 0,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 13,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 1,
+        "shader": 0,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 14,
+      "passed": true,
+      "actual": {
+        "color": 0,
+        "float": 1,
+        "shader": 1,
+        "texture": 1
+      }
+    },
+    {
+      "mask": 15,
+      "passed": true,
+      "actual": {
+        "color": 1,
+        "float": 1,
+        "shader": 1,
+        "texture": 1
+      }
+    }
+  ],
+  "missingPresetCleared": true,
+  "materialApplied": {
+    "colorMatched": true,
+    "floatMatched": true,
+    "shaderUnchanged": true,
+    "actualFloat": 0.6375,
+    "expectedFloat": 0.6375
+  },
+  "itemBatchFlow": {
+    "passed": true,
+    "selectedTypes": [
+      "item",
+      "folder",
+      "character"
+    ],
+    "materials": [
+      {
+        "slot": 0,
+        "passed": true,
+        "shader": "Koikano/main_clothes_item",
+        "colorMatched": true,
+        "renderQueue": 2451,
+        "texturePixelsMatched": true,
+        "materialEditorShaderRecord": "Koikano/main_clothes_item",
+        "materialEditorQueueRecord": 2451,
+        "textureSize": [
+          2,
+          2
+        ],
+        "textureSample": [
+          0.03137255,
+          0.3176471,
+          0.6039216,
+          1
+        ],
+        "textureType": "UnityEngine.RenderTexture",
+        "mainTexPropertyPresent": true
+      },
+      {
+        "slot": 1,
+        "passed": true,
+        "shader": "Koikano/main_clothes_item",
+        "colorMatched": true,
+        "renderQueue": 2452,
+        "texturePixelsMatched": true,
+        "materialEditorShaderRecord": "Koikano/main_clothes_item",
+        "materialEditorQueueRecord": 2452,
+        "textureSize": [
+          2,
+          2
+        ],
+        "textureSample": [
+          0.03137255,
+          0.3176471,
+          0.6039216,
+          1
+        ],
+        "textureType": "UnityEngine.RenderTexture",
+        "mainTexPropertyPresent": true
+      },
+      {
+        "slot": 2,
+        "passed": true,
+        "shader": "Koikano/main_clothes_item",
+        "colorMatched": true,
+        "renderQueue": 2453,
+        "texturePixelsMatched": true,
+        "materialEditorShaderRecord": "Koikano/main_clothes_item",
+        "materialEditorQueueRecord": 2453,
+        "textureSize": [
+          2,
+          2
+        ],
+        "textureSample": [
+          0.03137255,
+          0.3176471,
+          0.6039216,
+          1
+        ],
+        "textureType": "UnityEngine.RenderTexture",
+        "mainTexPropertyPresent": true
+      }
+    ],
+    "nullInputSlotDidNotThrow": true,
+    "nullSlotRemainsEmpty": false,
+    "defaultShaderRestore": true
+  },
+  "corruptPresetRecovery": {
+    "sentinelPreserved": true,
+    "saveDataReferenceRestored": true,
+    "dictionaryReferenceRestored": true,
+    "presetCountRestored": true
+  },
+  "emptyItemSelection": {
+    "status": "pass",
+    "selectedObjects": 0,
+    "noException": true
+  },
+  "selectionRestored": true,
+  "temporaryMaterialRestored": true,
+  "materialClipboardCleared": true,
+  "presetRestored": true,
+  "presetRestoredSha256": "5B72D621A71A64E1DCEFF7F8383A4940D7153999634FBF6D15C4C60B70879DF2",
+  "baselineReloaded": true,
+  "finishedUtc": "2026-12-12T12:23:06.2246363Z",
+  "environment": {
+    "unity": "KKS CharaStudio",
+    "materialEditorVersion": "5.0",
+    "sourceSha256": "31AF0E869FB96A0F00A686C910B3E34E31D28BD8E6B1B2D7ECBBE56286141529"
+  },
+  "limits": [
+    "Business methods invoked on the Unity main thread; not all physical UI clicks.",
+    "ME saved-property records read back; no full scene save/load cycle.",
+    "Game material combinations beyond those listed not claimed.",
+    "Null input slot tolerated, but Unity instantiated a fallback material.",
+    "Process exit requested; after 8 seconds the owned process was terminated."
+  ],
+  "shutdown": {
+    "forcedExit": true,
+    "exitCode": 15,
+    "presetUnchanged": true
+  }
+}
