@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>KKS.SMT.PresetStudio</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(MSBuildProgramFiles32)/Reference Assemblies/Microsoft/Framework/.NETFramework/v4.7.2</FrameworkPathOverride>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Reference Include="BepInEx" HintPath="$(GameRoot)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameRoot)/CharaStudio_Data/Managed/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameRoot)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="KKSAPI" HintPath="$(GameRoot)/BepInEx/plugins/KKSAPI.dll" Private="false" />
+    <Reference Include="KKS_MaterialEditor" HintPath="$(GameRoot)/BepInEx/plugins/KKS_Plugins/KKS_MaterialEditor.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(GameRoot)/BepInEx/plugins/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="KKS_ExtensibleSaveFormat" HintPath="$(GameRoot)/BepInEx/plugins/KKS_BepisPlugins/KKS_ExtensibleSaveFormat.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HintPath="$(GameRoot)/CharaStudio_Data/Managed/UnityEngine.AssetBundleModule.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="NoGameCopies" AfterTargets="ResolveReferences">
+    <ItemGroup><ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" /></ItemGroup>
+  </Target>
+</Project>
