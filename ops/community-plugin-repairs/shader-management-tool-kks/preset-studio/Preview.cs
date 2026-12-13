@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using MaterialEditorAPI;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -14,7 +15,7 @@ namespace Smt.Presets
     {
         readonly string directory;
         readonly Dictionary<Material, Material> copies = new Dictionary<Material, Material>();
-        readonly Dictionary<string, Texture2D> maps = new Dictionary<string, Texture2D>();
+        readonly Dictionary<string, Texture> maps = new Dictionary<string, Texture>();
         readonly List<Surface> bound = new List<Surface>();
         public bool Active => bound.Count > 0;
         public Preview(string directory) { this.directory = directory; }
@@ -42,7 +43,7 @@ namespace Smt.Presets
         {
             Detach();
             foreach (var copy in copies.Values) if (copy) Object.Destroy(copy);
-            foreach (var map in maps.Values) if (map) Object.Destroy(map);
+            foreach (var map in maps.Values.Distinct()) if (map) Object.Destroy(map);
             copies.Clear();
             maps.Clear();
         }
@@ -83,14 +84,20 @@ namespace Smt.Presets
             }
         }
 
-        Texture2D ReadTexture(string name)
+        Texture ReadTexture(Edit edit)
         {
-            if (maps.TryGetValue(name, out var map)) return map;
-            var bytes = TxValidation.ReadImage(directory, name);
-            map = new Texture2D(2, 2, TextureFormat.RGBA32, true) { hideFlags = HideFlags.HideAndDontSave };
-            maps.Add(name, map);
-            if (!map.LoadImage(bytes, true)) throw new InvalidDataException("贴图无法解码。 "+name);
-            return map;
+            var bytes = TxValidation.TextureData(edit, directory);
+            string key;
+            using (var sha = SHA256.Create())
+                key = edit.File + ":" + Convert.ToBase64String(sha.ComputeHash(bytes)) + ":" + edit.Name;
+            if (maps.TryGetValue(key, out var map)) return map;
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, true) { hideFlags = HideFlags.HideAndDontSave };
+            if (!source.LoadImage(bytes, true)) { Object.Destroy(source); throw new InvalidDataException("贴图无法解码。 " + edit.File); }
+            Texture converted = source;
+            if (ME.Instance != null) ME.Instance.ConvertNormalMap(ref converted, edit.Name);
+            maps.Add(key, converted);
+            if (converted != source) Object.Destroy(source);
+            return converted;
         }
 
         public void Show(List<Change> changes)
@@ -120,7 +127,7 @@ namespace Smt.Presets
                         Switch(copy, change.NewShader, change.KeepQueue);
                         foreach (var edit in change.Edits)
                         {
-                            var value = edit.Kind == ValueKind.Texture ? ReadTexture(edit.File) : TxValues.Evaluate(edit, TxValues.Read(copy, edit));
+                            var value = edit.Kind == ValueKind.Texture ? ReadTexture(edit) : TxValues.Evaluate(edit, TxValues.Read(copy, edit));
                             TxValues.Restore(copy, edit, value);
                         }
                     }

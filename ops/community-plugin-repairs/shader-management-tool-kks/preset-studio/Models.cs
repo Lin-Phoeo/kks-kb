@@ -39,7 +39,10 @@ namespace Smt.Presets
         public Mode Op;
         public float[] Values;
         public string File;
-        public Edit Copy() => new Edit { Name = Name, Kind = Kind, Op = Op, File = File, Values = Values?.ToArray() };
+        internal byte[] TextureData;
+        internal string TextureDataFile;
+        public Edit Copy() => new Edit { Name = Name, Kind = Kind, Op = Op, File = File, Values = Values?.ToArray(),
+            TextureData = TextureData?.ToArray(), TextureDataFile = TextureDataFile };
         public float Evaluate(float value) => Op == Mode.Add ? value + Values[0] : Op == Mode.Multiply ? value * Values[0] : Values[0];
     }
 

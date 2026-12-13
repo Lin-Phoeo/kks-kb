@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
@@ -110,6 +111,14 @@ namespace Smt.Presets
             if (!ValidText(Text(doc, "Name")) || !(doc["Rules"] is JArray entries) || entries.Count == 0 ||
                 !(doc["Textures"] is JObject savedTextures))
                 throw new InvalidDataException("缺少搭配名称、规则或贴图清单。");
+            if (savedTextures.Properties().Any(property => property.Value.Type != JTokenType.String))
+                throw new InvalidDataException("贴图清单中的 SHA-256 字段无效。");
+            foreach (var file in savedTextures.Properties())
+            {
+                string value = (string)file.Value;
+                if (!Regex.IsMatch(value, "\\A[A-Za-z0-9+/]{43}\\x3d\\z", RegexOptions.CultureInvariant))
+                    throw new InvalidDataException($"贴图「{file.Name}」的 SHA-256 字段无效。");
+            }
 
             var rules = new List<Rule>();
             var parts = new HashSet<(ObjectType, int, string)>();
@@ -119,6 +128,8 @@ namespace Smt.Presets
                 if (!(token is JObject row) || row.Count != 7 || row["Slot"]?.Type != JTokenType.Integer ||
                     row["KeepQueue"]?.Type != JTokenType.Boolean)
                     throw new InvalidDataException($"第 {rules.Count + 1} 条规则字段不完整或类型错误。");
+                if (row.Properties().Any(property => !new[] { "Kind", "Slot", "Name", "Shader", "NewShader", "KeepQueue", "Recipe" }.Contains(property.Name)))
+                    throw new InvalidDataException($"第 {rules.Count + 1} 条规则包含无法识别的字段。");
                 string type = Text(row, "Kind");
                 if (!Enum.IsDefined(typeof(ObjectType), type)) throw new InvalidDataException("搭配规则的目标类型无效。");
                 var kind = (ObjectType)Enum.Parse(typeof(ObjectType), type);
@@ -150,6 +161,15 @@ namespace Smt.Presets
                 if (!JToken.DeepEquals(savedTextures[file.Name], file.Value))
                     throw new InvalidDataException($"贴图「{file.Name}」已变化或缺少校验信息，请核对后重新保存。");
             if (textures.Count != savedTextures.Count) throw new InvalidDataException("贴图清单与搭配规则不一致。");
+            foreach (var rule in rules)
+                foreach (var edit in rule.Edits.Where(edit => edit.Kind == ValueKind.Texture))
+                {
+                    edit.TextureData = TxValidation.ReadImage(root, edit.File);
+                    edit.TextureDataFile = edit.File;
+                    string actual = TextureHash(edit.TextureData);
+                    if (!string.Equals((string)savedTextures[edit.File], actual, StringComparison.Ordinal))
+                        throw new InvalidDataException($"贴图「{edit.File}」已变化或缺失，请核对后重新保存搭配。");
+                }
             return rules;
         }
 
@@ -255,11 +275,29 @@ namespace Smt.Presets
             // 调用前 LibraryJson 已验证同目录文件名、扩展名、文件存在且不是链接。
             foreach (var edit in edits.Where(e => e.Kind == ValueKind.Texture))
             {
-                if (hashes[edit.File] != null) continue;
-                using (var stream = File.OpenRead(Path.Combine(root, edit.File)))
-                using (var sha = SHA256.Create())
-                    hashes[edit.File] = Convert.ToBase64String(sha.ComputeHash(stream));
+                var diskData = TxValidation.ReadImage(root, edit.File);
+                if (edit.TextureData != null && edit.TextureDataFile == edit.File &&
+                    !string.Equals(TextureHash(edit.TextureData), TextureHash(diskData), StringComparison.Ordinal))
+                    throw new InvalidDataException($"贴图「{edit.File}」已在搭配加载后发生变化，请恢复原文件或重新载入后保存。");
+                if (edit.TextureData == null || edit.TextureDataFile != edit.File)
+                {
+                    edit.TextureData = diskData;
+                    edit.TextureDataFile = edit.File;
+                }
+                string hash = TextureHash(edit.TextureData);
+                if (hashes[edit.File] != null)
+                {
+                    if (!string.Equals((string)hashes[edit.File], hash, StringComparison.Ordinal))
+                        throw new InvalidDataException($"贴图「{edit.File}」在搭配规则中内容不一致。");
+                    continue;
+                }
+                hashes[edit.File] = hash;
             }
+        }
+
+        private static string TextureHash(byte[] bytes)
+        {
+            using (var sha = SHA256.Create()) return Convert.ToBase64String(sha.ComputeHash(bytes));
         }
 
         private static string Digest(JObject doc)

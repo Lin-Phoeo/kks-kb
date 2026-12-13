@@ -163,5 +163,15 @@ namespace Smt.Presets
             }
             finally { UnityEngine.Object.Destroy(probe); }
         }
+
+        internal static byte[] TextureData(Edit edit, string directory)
+        {
+            if (edit.TextureData == null || !string.Equals(edit.TextureDataFile, edit.File, StringComparison.Ordinal))
+            {
+                edit.TextureData = ReadImage(directory, edit.File);
+                edit.TextureDataFile = edit.File;
+            }
+            return edit.TextureData;
+        }
     }
 }

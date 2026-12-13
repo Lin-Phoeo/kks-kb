@@ -43,14 +43,14 @@ namespace Smt.Presets
             }
         }
 
-        internal void Apply(Dictionary<string, byte[]> files)
+        internal void Apply(Dictionary<Edit, byte[]> files)
         {
             int queue = Target.First.renderQueue;
             if (Swap) editor.ChangeShader(Plan.NewShader);
             foreach (var edit in Plan.Edits)
             {
                 var current = TxValidation.Uniform(Target, edit);
-                object value = edit.Kind == ValueKind.Texture ? files[edit.File] : TxValues.Evaluate(edit, current);
+                object value = edit.Kind == ValueKind.Texture ? files[edit] : TxValues.Evaluate(edit, current);
                 Write(edit, current, value);
             }
             if (Swap && Plan.Edits.All(e => e.Kind != ValueKind.Queue))
