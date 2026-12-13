@@ -38,7 +38,7 @@ namespace Smt.Presets
                 if (changes == null || changes.Count == 0) throw new InvalidOperationException("请选择材质和修改项。");
                 var current = TxValidation.Current();
                 var groups = new HashSet<string>();
-                var files = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+                var files = new Dictionary<Edit, byte[]>();
                 var plans = new List<Change>();
                 foreach (var change in changes)
                 {
@@ -51,7 +51,7 @@ namespace Smt.Presets
                         Edits = change.Edits.Select(edit => edit.Copy()).ToList()
                     };
                     foreach (var edit in plan.Edits.Where(e => e.Kind == ValueKind.Texture))
-                        if (!files.ContainsKey(edit.File)) files.Add(edit.File, TxValidation.ReadImage(directory, edit.File));
+                        files.Add(edit, TxValidation.TextureData(edit, directory));
                     if (!string.IsNullOrEmpty(plan.NewShader) || plan.Edits.Count != 0) plans.Add(plan);
                 }
                 if (plans.Count == 0) return "着色器相同，无需修改。";
