@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "scope": "PresetStudio extension only; SMT r34 evidence is retained separately.",
+  "extension_sha256": "38f006ddbc89e3a22c93a2f51460f3f91ac0bc8be540c66edd70478a149f5660",
+  "smt_sha256": "aad9f6ec7c9c6897a30f02b5217432b6c1e16c9e0690bcc2d2db665e08ee5242",
+  "build": {
+    "configuration": "Release/net472",
+    "warnings": 0,
+    "errors": 0,
+    "dependencies_added": false
+  },
+  "runtime": {
+    "save": {
+      "status": "pass",
+      "check_records": 81,
+      "harness_errors": 0,
+      "relevant_runtime_error": false,
+      "native_exit_confirmed": true,
+      "forced_exit": false
+    },
+    "reload": {
+      "status": "pass",
+      "check_records": 5,
+      "harness_errors": 0,
+      "relevant_runtime_error": false,
+      "native_exit_confirmed": true,
+      "forced_exit": false
+    },
+    "separate_processes": true,
+    "scene_serialization": "Studio preprocessing and native scene serializer; independent native LoadScene.",
+    "roundtrip_values": [
+      {
+        "kind": "Accessory",
+        "shader": "xukmi/MainItemPlus",
+        "property": "Cutoff",
+        "value": 0.653,
+        "me_value": 0.653,
+        "render_queue": 2350,
+        "color": [
+          1.0,
+          0.6500001,
+          0.890000165,
+          1.0
+        ],
+        "me_color": null
+      },
+      {
+        "kind": "Unknown",
+        "shader": "Az/StandardItemCutout",
+        "property": "Glossiness",
+        "value": 0.732,
+        "me_value": 0.732,
+        "render_queue": 4907,
+        "color": [
+          0.172999948,
+          0.396999985,
+          0.683,
+          1.0
+        ],
+        "me_color": [
+          0.173,
+          0.397,
+          0.683,
+          1.0
+        ]
+      }
+    ],
+    "color_group_regression": {
+      "tolerance": "RGBA finite components: abs(a-b) <= 1e-6 * max(1,abs(a),abs(b)); all other types use Equals.",
+      "within_tolerance": "Distinct per-slot colors displayed as one value; application, ME record and per-slot undo passed.",
+      "beyond_tolerance": "Displayed as multiple values; application rejected with no material or ME write."
+    },
+    "restoration": {
+      "configuration_files": 299,
+      "configuration_hashes_restored": true,
+      "smt_preset_unchanged": true,
+      "temporary_harness_removed": true,
+      "test_processes_remaining": 0
+    },
+    "ui": "Panel screenshot visually checked; RGBA inputs and controls visible.",
+    "other_plugin_messages": "During scene save, LightSettings.OnSceneSave recorded ArgumentNullException for an empty collection; the dedicated scene was still written and cold-loaded. Exit logs also include BlendShapeEditor NullReferenceException and duplicate AssetBundle messages from other mods. The harness had zero PresetStudio/ME relevant errors; no global error-free claim is made, and these unrelated plugin callbacks are not repaired here."
+  },
+  "covered": [
+    "Selected character and native item scanned separately",
+    "Float preview/cancel and relative add/multiply",
+    "Apply/undo preserving existing ME overrides",
+    "Built-in metal glossy recipe apply/undo",
+    "Personal single-recipe save/load",
+    "Item shader replacement with queue preservation",
+    "Same-name mixed-shader and distinct-value rejection",
+    "Same-name color precision regression",
+    "Dedicated scene save and independent cold reload"
+  ],
+  "not_verified": [
+    "Every physical mouse/keyboard interaction",
+    "Every property type end to end, including texture/vector/UV/keyword",
+    "Complete .look outfit roundtrip and associated texture tampering",
+    "Shader replacement followed by Undo",
+    "Separate character-card and coordinate saving",
+    "Built-in cloth, hair, pantyhose and AZ shadow recipes",
+    "All shader, character, clothing and lighting combinations",
+    "Full rollback after injected mid-transaction failure",
+    "Large-scene performance benchmarks"
+  ],
+  "publication": "Source and this redacted summary only. Game binaries, original material assets, runtime harness records, scenes and local evidence maps are excluded."
+}
