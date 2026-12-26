@@ -22,6 +22,11 @@ python -m uvicorn app:app --app-dir app --host 127.0.0.1 --port 8000
 
 导入自己的资料前，阅读 [数据与配置](docs/data-and-config.md)。Word 原生转换工具的可选依赖在 `requirements.native-reader.lock` 中。
 
+## Studio 兼容修订
+
+- [FYUV 半透明贴图与 EXR](ops/studio-plugins/fyuv-compat/README.md) 提供源码、构建脚本、像素复测和回退步骤。
+- [Skybox 2 旧场景迁移](ops/tools/skybox2-compat/README.md) 说明如何预览命中的旧物件、写出场景副本并在 Studio 中复核。
+
 ## 用 GitHub 配合 AI 开发
 
 ```text
