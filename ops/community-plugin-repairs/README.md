@@ -32,3 +32,15 @@
 DragDoll、Vanity Studio、Touch Camera 等候选按其实际KKS资产、依赖和默认行为分别审查，不把KK同名版本或发行包版本与内部插件版本混为一谈。作者免费提供下载也不自动授权本仓库重新分发其二进制。
 
 只保存能公开的来源链接和结论；私有来源正文、个人安装清单和回执由使用者自行保管。任何功能的合成测试、静态API核对与真实Unity运行各有范围，文档保留未验证项。
+
+[VNGE 45.2 迁移记录](vnge-452-migration/README.md)说明如何在更新脚本时保留中文、图标和配置，记录十一文件升级、114项宿主检查与38项原生Python合成检查，并保留完整退出日志未及时归档的证据限制。该入口只有脱敏维护说明，不附第三方脚本或安装包。
+
+[附件逻辑 0.1.3 升级记录](anal-013-upgrade/README.md)说明为何只升级作者主 DLL、保留 ANBL 共用的公开化逻辑库，并记录精确配置注释迁移、旧版饰品判断对照和验收夹具的参数顺序错误。原包与本机配置仍由使用者分别保管。
+
+[Pose Browser 备份失败保护](posebrowser-backup-guard/README.md)阻止备份失败后继续删除或改写姿势文件。只修改准确 KKS 2.6.2 原件的一处异常处理，提供九方法实际 CIL 对照、临时文件验证和精确输入/输出拒绝保护；不附原插件或用户姿势。
+
+[Kokyu Studio 数值读回](kokyu-studio-readback/README.md)仅修正 Speed、Magnitude 两个读取委托，保留 Rotation、全部写入和效果算法。[MMDD 零时间步保护](mmdd-zero-delta-frame-rate/README.md)在 scaled delta 非正时将帧率记零，保留暂停等待语义并让后续监听器继续。两项都有准确输入门、原件失败与候选通过的对照，以及独立的实际引擎验证范围。
+
+[Orientation 反证记录](kokyu-studio-readback/ORIENTATION-NOTE.md)说明为什么没有安装初始化补丁：原件在真实 Studio 已完整挂接并通过自有文件夹操作检查，托管调用图未显示 Unity 的旧 Main 消息入口。
+
+[Performancer失效root保护](performancer-root-lifecycle/README.md)在保留有效骨骼优化的前提下，恢复失效root时的原生保护；含真实CIL红绿回归、准确输入与元数据审计，以及[真实帧耗时/CPU对照与兼容边界](performancer-root-lifecycle/RUNTIME.zh-CN.md)。
