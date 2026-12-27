@@ -30,8 +30,12 @@ namespace Codex.StudioCoordinateNative
 
         internal static void RequireIdentity(string pluginId, string actualHash)
         {
-            if (!string.Equals(ExpectedHash(pluginId), actualHash, StringComparison.Ordinal))
-                throw new InvalidOperationException("Coordinate consumer build differs");
+            if (string.Equals(ExpectedHash(pluginId), actualHash, StringComparison.Ordinal)) return;
+            // These builds retain both guarded comparison sites. Rewrite verifies them before patching.
+            if (pluginId == DbdeId && actualHash == "981b4d5137f3884e84fe9490874eebfe4e91671e036237239b9b847c4716bbb2") return;
+            if (pluginId == AssetImportId && actualHash == "b9559d385bc2ff2b535dc328770ff15098f5ff3a47122040143ce59b9a23960a") return;
+            if (pluginId == AssetImportId && actualHash == "dac664ab298cf8ac529ed14642a56d6da0f6bf1b481d1b6deed08da3d587d083") return;
+            throw new InvalidOperationException("Coordinate consumer build differs: " + pluginId);
         }
 
         internal static Func<bool> BindMode(FieldInfo field)

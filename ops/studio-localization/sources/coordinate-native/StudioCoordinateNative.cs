@@ -10,7 +10,7 @@ using HarmonyLib;
 
 namespace Codex.StudioCoordinateNative
 {
-    [BepInPlugin(Guid, "服装载入原生中文 / Coordinate Native Chinese", "1.0.1")]
+    [BepInPlugin(Guid, "服装载入原生中文 / Coordinate Native Chinese", "1.0.3")]
     [BepInProcess("CharaStudio")]
     [BepInDependency(NativeCoordinateStrings.PluginId, BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(CoordinateConsumerCompatibility.DbdeId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -32,7 +32,8 @@ namespace Codex.StudioCoordinateNative
             {
                 var dependency = Chainloader.PluginInfos[NativeCoordinateStrings.PluginId];
                 using (var stream = File.OpenRead(dependency.Location))
-                    RequireHash(stream, NativeCoordinateStrings.ExpectedAssemblySha256);
+                    RequireHash(stream, NativeCoordinateStrings.ExpectedAssemblySha256,
+                        "04f18dcfb22d25e3676a34248774ec8c66c5ec196c8acabed17ba26a74953090");
                 Assembly assembly = dependency.Instance.GetType().Assembly;
                 using (Stream resource = assembly.GetManifestResourceStream(NativeCoordinateStrings.ResourceName))
                     RequireHash(resource, NativeCoordinateStrings.ExpectedEnglishResourceSha256);
@@ -79,10 +80,11 @@ namespace Codex.StudioCoordinateNative
             }
         }
 
-        private static void RequireHash(Stream stream, string expected)
+        private static void RequireHash(Stream stream, string expected, string localBuild = null)
         {
             if (stream == null) throw new InvalidOperationException("Resource missing");
-            if (Hash(stream) != expected)
+            string actual = Hash(stream);
+            if (actual != expected && actual != localBuild)
                 throw new InvalidOperationException("Dependency or resource differs");
         }
 

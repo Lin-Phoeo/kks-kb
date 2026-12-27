@@ -68,7 +68,8 @@
         "BepInEx/plugins/KKS_CoordinateLoadOption.dll"
       ],
       "sha256": [
-        "ea95a650360cd7f54c1905276afc3afa4829e2e4bf01d7ffb0b2900924c42cae"
+        "ea95a650360cd7f54c1905276afc3afa4829e2e4bf01d7ffb0b2900924c42cae",
+        "04f18dcfb22d25e3676a34248774ec8c66c5ec196c8acabed17ba26a74953090"
       ]
     }
   },
@@ -201,13 +202,15 @@
     },
     {
       "artifact": "Codex.StudioCoordinateNative.dll",
-      "sha256": "b86032d0f39ea3db650dd8336d826709d3446c2a0a5e40fb6df83012faed94b5",
+      "sha256": "7f320a83d4a59cbda4ce7a27af4e27e63510763ffa4e5dd2f009deedf45dc471",
       "destination": "BepInEx/plugins/Codex.StudioCoordinateNative.dll",
       "source": "components/Codex.StudioCoordinateNative.dll",
       "kind": "helper",
       "replace_sha256": [
         "760a46a52e527754717ec3efb14734ef74fc9758cd6948d433bdac97b24f39d5",
-        "6d62829da61fe00687ab1399a163754f31e253334705b1ae51632a40c4cf7c7c"
+        "6d62829da61fe00687ab1399a163754f31e253334705b1ae51632a40c4cf7c7c",
+        "b86032d0f39ea3db650dd8336d826709d3446c2a0a5e40fb6df83012faed94b5",
+        "ea212444f3a59637110c871e73079272f7598eda640f8401e2f340971f174021"
       ],
       "requires": [
         "coordinate_load_option"
