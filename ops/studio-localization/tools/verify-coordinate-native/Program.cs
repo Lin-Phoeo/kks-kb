@@ -33,7 +33,9 @@ void Run()
     }
     string Hash(byte[] data) => Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
     string originalHash = Hash(File.ReadAllBytes(installedPlugin));
-    Check("installed plugin identity", originalHash == NativeCoordinateStrings.ExpectedAssemblySha256);
+    const string reviewedCurrentCoordinateBuild = "04f18dcfb22d25e3676a34248774ec8c66c5ec196c8acabed17ba26a74953090";
+    Check("installed plugin identity (base or reviewed 1.4.2 build)",
+        originalHash == NativeCoordinateStrings.ExpectedAssemblySha256 || originalHash == reviewedCurrentCoordinateBuild);
     using var metadata = AssemblyDefinition.ReadAssembly(installedPlugin);
     var manager = metadata.MainModule.GetType(NativeCoordinateStrings.TargetType);
     var method = manager.Methods.Single(item => item.Name == "GetString");
@@ -82,6 +84,27 @@ void Run()
     Assembly adapter = AssemblyLoadContext.Default.LoadFromAssemblyPath(adapterPath);
     Type plugin = adapter.GetType("Codex.StudioCoordinateNative.Plugin", true);
     const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+    MethodInfo requireHash = plugin.GetMethod("RequireHash", flags);
+    bool currentBuildAccepted;
+    using (var stream = File.OpenRead(installedPlugin)) {
+        try {
+            requireHash.Invoke(null, new object[] { stream, NativeCoordinateStrings.ExpectedAssemblySha256, reviewedCurrentCoordinateBuild });
+            currentBuildAccepted = true;
+        }
+        catch (TargetInvocationException) { currentBuildAccepted = false; }
+    }
+    Check("reviewed current Coordinate build accepted by adapter", currentBuildAccepted);
+    bool unreviewedBuildRejected;
+    byte[] altered = File.ReadAllBytes(installedPlugin);
+    altered[altered.Length - 1] ^= 1;
+    using (var stream = new MemoryStream(altered)) {
+        try {
+            requireHash.Invoke(null, new object[] { stream, NativeCoordinateStrings.ExpectedAssemblySha256, reviewedCurrentCoordinateBuild });
+            unreviewedBuildRejected = false;
+        }
+        catch (TargetInvocationException error) when (error.InnerException is InvalidOperationException) { unreviewedBuildRejected = true; }
+    }
+    Check("unreviewed Coordinate build remains refused", unreviewedBuildRejected);
     MethodInfo prefix = plugin.GetMethod("LookupPrefix", flags);
     object[] disabled = { "replaceMode", "", "untouched" };
     Check("not-ready adapter preserves semantic source", (bool)prefix.Invoke(null, disabled) && (string)disabled[2] == "untouched");
@@ -96,6 +119,13 @@ void Run()
     foreach (string directory in dependencies) resolver.AddSearchDirectory(directory);
     using var adapterMetadata = AssemblyDefinition.ReadAssembly(adapterPath, new ReaderParameters { AssemblyResolver = resolver });
     var pluginMetadata = adapterMetadata.MainModule.GetType("Codex.StudioCoordinateNative.Plugin");
+    string pluginVersion = pluginMetadata.CustomAttributes.Single(attribute =>
+        attribute.AttributeType.FullName == "BepInEx.BepInPlugin").ConstructorArguments[2].Value as string;
+    Check("adapter declares version 1.0.3", pluginVersion == "1.0.3");
+    var acceptedInputs = pluginMetadata.Methods.Single(item => item.Name == "Awake").Body.Instructions
+        .Where(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldstr).Select(i => (string)i.Operand).ToHashSet();
+    Check("startup supplies both reviewed Coordinate identities", acceptedInputs.Contains(reviewedCurrentCoordinateBuild)
+        && acceptedInputs.Contains(NativeCoordinateStrings.ExpectedAssemblySha256));
     var filters = pluginMetadata.CustomAttributes.Where(attribute => attribute.AttributeType.FullName == "BepInEx.BepInProcess")
         .Select(attribute => (string)attribute.ConstructorArguments[0].Value).ToArray();
     Check("Studio only process filter", filters.SequenceEqual(new[] { "CharaStudio" }));

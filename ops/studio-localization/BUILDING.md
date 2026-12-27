@@ -10,7 +10,7 @@ dotnet build sources/native-text/StudioNativePluginText.csproj -c Release -p:Gam
 dotnet build sources/sidebar/StudioPanelTypography.csproj -c Release -p:GameRoot="E:/Games/Koikatsu Sunshine" -o "E:/StudioZhBuild/sidebar"
 dotnet build sources/font-controller/StudioFontController.csproj -c Release -p:GameRoot="E:/Games/Koikatsu Sunshine" -o "E:/StudioZhBuild/font-controller"
 dotnet build sources/animorph-layout/AniMorphLayoutCompat.csproj -c Release -p:GameRoot="E:/Games/Koikatsu Sunshine" -o "E:/StudioZhBuild/animorph-layout"
-dotnet build sources/coordinate-native/StudioCoordinateNative.csproj -c Release -p:GameRoot="E:/Games/Koikatsu Sunshine" -o "E:/StudioZhBuild/coordinate-native"
+dotnet build sources/coordinate-native/StudioCoordinateNative.csproj -c Release -p:GameRoot="E:/Games/Koikatsu Sunshine" -p:DebugType=None -p:DebugSymbols=false -p:IncludeSourceRevisionInInformationalVersion=false -o "E:/StudioZhBuild/coordinate-native"
 ~~~
 
 将审核过的输出 DLL 放到一个游戏目录外的 artifacts 目录。release-components.json 记录预期哈希，重新编译后必须先验收并更新该清单。
