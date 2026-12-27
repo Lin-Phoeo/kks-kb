@@ -1,0 +1,49 @@
+#set exe CharaStudio
+#enable fallback
+// KKS Shader Management Tool: plugin-scoped fixed interface text only.
+// Shader identifiers, preset names, editable input and config keys remain unchanged.
+Select Face=选择面部着色器
+Select Body=选择身体着色器
+Select Clothes=选择不透明服装着色器
+Select ClothesAlpha=选择透明服装着色器
+Select Hair=选择头发着色器
+Select Eye=选择眼瞳着色器
+Select Eyew=选择眼白、眼线及眉毛着色器
+Select Preset=选择预设
+No Data to Load!=没有可加载的数据！
+Enter Preset Name=输入预设名称
+An error occured=发生错误
+Select Source Shader=选择来源着色器
+Processed=处理完成
+Select Shader to Replace=选择要被替换的着色器
+Select Property to Copy=选择要复制的属性
+Select Source Material=选择来源材质
+Shader Management Tool=着色器管理工具
+Use Shader Default =使用着色器默认值
+Keep Color Property =保留颜色属性
+Keep Float Property =保留数值属性
+Keep Texture Property =保留贴图属性
+Skip=跳过此部位
+Set=应用
+Use Preset =使用预设
+Replace  Whole Chara Shader=整角色替换着色器（按部位）
+Replace Chara Shader=角色替换着色器（按着色器筛选）
+Replace Item Shader=替换物件着色器
+Save Preset=保存预设
+Load Preset=加载预设
+Delete Preset=删除预设
+Please Copy Edit on Material Editor first.=请先在材质编辑器中执行“复制编辑”（Copy Edit）。
+Shader name to Replace=要被替换的着色器名称
+More=更多
+Exclude Option=排除选项
+Material or Shader name keywords to exclude=要排除的材质或着色器名称关键词
+Keep RenderQueue=保留渲染队列
+Excute=执行
+OK=确定
+Exit=关闭
+with Shader=包含着色器
+with Color Property =包含颜色属性
+with Float Property =包含数值属性
+with Texture Property =包含贴图属性
+Load=加载
+Delete=删除

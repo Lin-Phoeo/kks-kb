@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "PresetStudio extension only; SMT r34 evidence is retained separately.",
+  "extension_sha256": "a5bef9c5782070e5b635c38ff38d64c51a1bd7ee6ef113aab501c62fe4372098",
+  "runtime_round": "r16",
+  "smt_sha256": "aad9f6ec7c9c6897a30f02b5217432b6c1e16c9e0690bcc2d2db665e08ee5242",
+  "build": {
+    "configuration": "Release/net472",
+    "warnings": 0,
+    "errors": 0,
+    "dependencies_added": false
+  },
+  "runtime": {
+    "save": {
+      "status": "pass",
+      "check_records": 150,
+      "harness_errors": 0,
+      "relevant_runtime_error": false,
+      "native_exit_confirmed": true,
+      "forced_exit": false
+    },
+    "reload": {
+      "status": "pass",
+      "check_records": 5,
+      "harness_errors": 0,
+      "relevant_runtime_error": false,
+      "native_exit_confirmed": true,
+      "forced_exit": false
+    },
+    "separate_processes": true,
+    "scene_serialization": "Studio preprocessing and native scene serializer; independent native LoadScene.",
+    "roundtrip_values": [
+      {
+        "kind": "Accessory",
+        "shader": "xukmi/MainItemPlus",
+        "property": "Cutoff",
+        "value": 0.653,
+        "me_value": 0.653,
+        "render_queue": 2350,
+        "color": [
+          1.0,
+          0.6500001,
+          0.890000165,
+          1.0
+        ],
+        "me_color": null
+      },
+      {
+        "kind": "Unknown",
+        "shader": "Az/StandardItemCutout",
+        "property": "Glossiness",
+        "value": 0.732,
+        "me_value": 0.732,
+        "render_queue": 4907,
+        "color": [
+          0.172999948,
+          0.396999985,
+          0.683,
+          1.0
+        ],
+        "me_color": [
+          0.173,
+          0.397,
+          0.683,
+          1.0
+        ]
+      }
+    ],
+    "color_group_regression": {
+      "tolerance": "RGBA finite components: abs(a-b) <= 1e-6 * max(1,abs(a),abs(b)); all other types use Equals.",
+      "within_tolerance": "Distinct per-slot colors displayed as one value; application, ME record and per-slot undo passed.",
+      "beyond_tolerance": "Displayed as multiple values; application rejected with no material or ME write."
+    },
+    "restoration": {
+      "configuration_files": 299,
+      "configuration_hashes_restored": true,
+      "smt_preset_unchanged": true,
+      "temporary_harness_removed": true,
+      "test_processes_remaining": 0
+    },
+    "ui": "Panel screenshot visually checked; RGBA inputs and controls visible.",
+    "other_plugin_messages": "During scene save, LightSettings.OnSceneSave recorded ArgumentNullException for an empty collection; duplicate AssetBundle messages were also recorded. The dedicated scene was written and cold-loaded with zero PresetStudio/ME relevant errors; no global error-free claim is made, and unrelated plugin callbacks are not repaired here.",
+    "scene_bytes": 297103,
+    "builtins": [
+      "cloth: daily/matte/soft/high-gloss",
+      "hair: natural/soft-matte/low-gloss/glossy",
+      "QY hosiery: white/neutral-black",
+      "AZ shadow controls: four values set to 1 and undone"
+    ],
+    "shader_undo": "Clothing and native-item shader replacements restored the original live material properties, textures, keywords, render queue and complete ME record rows. Built-in hair recipes also undid their outer shader conversion.",
+    "look_texture": "A single-item .look save/load retained hash-validated MainTex and NormalMap bytes after the same-named source file was replaced. Preview/apply normal conversion matched Material Editor; undo restored original texture bytes and ME records; stale snapshot save was rejected.",
+    "az_shadow_scope": "The tested target was a temporary bundled character clothing slot converted from xukmi/MainOpaquePlusTess to Az/StandardClothCutout. This verifies the four preset writes and undo, not an already-AZ outfit or visual shadow quality."
+  },
+  "covered": [
+    "Selected character and native item scanned separately",
+    "Float preview/cancel and relative add/multiply",
+    "Apply/undo preserving existing ME overrides",
+    "Built-in metal glossy recipe apply/undo",
+    "Personal single-recipe save/load",
+    "Item shader replacement with queue preservation",
+    "Same-name mixed-shader and distinct-value rejection",
+    "Same-name color precision regression",
+    "Dedicated scene save and independent cold reload",
+    "Clothing and native-item shader swap followed by full material/ME-record Undo",
+    "Four cloth, four hair and two QY hosiery presets: preview/apply/undo on scoped real bundled-character material targets",
+    "AZ four shadow controls from values below one to one, followed by Undo on a converted clothing target",
+    "Single-item .look MainTex/NormalMap snapshot save/load, stale save rejection, preview/apply ME-normal parity and Undo"
+  ],
+  "not_verified": [
+    "Every physical mouse/keyboard interaction",
+    "Every property type end to end, especially vector/UV/keyword and broad texture combinations",
+    "User-made cross-body multi-target .look collections and all associated texture combinations",
+    "Cold reload of each built-in recipe/property, separate character-card and coordinate persistence",
+    "All shader, character, clothing and lighting combinations",
+    "Full rollback after injected mid-transaction failure",
+    "Large-scene performance benchmarks"
+  ],
+  "publication": "Source and this redacted summary only. Game binaries, original material assets, runtime harness records, scenes and local evidence maps are excluded."
+}
