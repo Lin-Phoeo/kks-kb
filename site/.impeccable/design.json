@@ -1,0 +1,9 @@
+{
+  "mode": "read",
+  "direction": "illustrated-reference-handbook",
+  "tokens": {
+    "colors": {"canvas":"#f6f5f0","surface":"#ffffff","ink":"#1a2f43","muted":"#526274","line":"#d4dbe1","masthead":"#173047","accent":"#294fa3"},
+    "type": {"body":"16px","reading":"17px","lineHeight":1.85},
+    "layout": {"maxWidth":"1180px","readingWidth":"740px","sidebar":"232px"}
+  }
+}

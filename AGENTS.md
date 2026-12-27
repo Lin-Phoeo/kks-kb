@@ -16,3 +16,5 @@ Read `README.md` and `CONTRIBUTING.md`. Use `docs/architecture.md` for module ow
 ## Completion
 
 Use the documented verification command, update the relevant docs, and open a PR explaining the concrete change and its tests. Keep a user-readable task record in the Issue/PR. A GitHub push or merge is not a deployment; production and game changes require their own scope and validation.
+
+For each completed public-guide work round, follow `docs/progress-publishing.md`: retain original evidence locally, add a reviewed summary to `site/data/updates.json`, and publish a new announcement ID only for a new meaningful round. Keep partial results and unresolved limits explicit. Never copy the local evidence map, credentials, original files or community attachments into public data. Verify the deployed round and notice behavior before calling it published.

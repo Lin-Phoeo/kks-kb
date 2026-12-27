@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-01",
+  "site": "https://lin-phoeo.github.io/kks-kb/",
+  "branch": "pages",
+  "published_commit": "91a70ab5c10b1eeb77a6609a4189362c5b1658b8",
+  "pages_run": 46641527755,
+  "pull_request": "https://github.com/Lin-Phoeo/kks-kb/pull/30",
+  "records": 258,
+  "html_pages": 264,
+  "records_with_steps": 175,
+  "source_only_records": 83,
+  "records_without_public_source": 20,
+  "checks": {
+    "Browser": "SUCCESS",
+    "build": "SUCCESS",
+    "Verify": "SUCCESS",
+    "Source safety": "SUCCESS",
+    "deploy": "SUCCESS"
+  },
+  "browser": [
+    "search",
+    "bookmark persistence",
+    "pagination",
+    "empty state reset",
+    "filter history",
+    "dark theme persistence",
+    "mobile navigation",
+    "deep link refresh",
+    "custom 404"
+  ],
+  "private_content": "Community chat, member information, attachments, local machine paths, raw logs and third-party binaries excluded",
+  "scope": "Public catalogue and stated procedures. Directory inclusion is not complete runtime verification."
+}

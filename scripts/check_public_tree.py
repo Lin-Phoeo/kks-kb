@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_DIRS = {'.github', 'app', 'docs', 'examples', 'eval', 'ops', 'pipeline', 'scripts', 'tests'}
+ALLOWED_DIRS = {'.github', 'app', 'docs', 'examples', 'eval', 'ops', 'pipeline', 'scripts', 'tests', 'site'}
 ALLOWED_ROOT = {'.gitignore', '.gitattributes', '.gitleaks.toml', 'README.md', 'AGENTS.md',
                 'CONTRIBUTING.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md', 'LICENSE',
                 'pyproject.toml', 'config.example.json'}
@@ -25,7 +25,8 @@ def check():
         if (path.parts[0] not in ALLOWED_DIRS and name not in ALLOWED_ROOT
                 and not re.fullmatch(r'requirements(?:[.-][a-zA-Z0-9_-]+)*\.(?:lock|in|txt)', name)):
             problems.append((name, 'not in public source allowlist'))
-        if any(p in FORBIDDEN_PARTS or p.startswith('.venv') for p in path.parts):
+        reviewed_public_catalog = path.as_posix() in {'site/data/catalog.json', 'site/data/audit.json', 'site/data/editorial.json', 'site/data/updates.json'}
+        if any((p in FORBIDDEN_PARTS and not (p == 'data' and reviewed_public_catalog)) or p.startswith('.venv') for p in path.parts):
             problems.append((name, 'private or generated directory'))
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS or path.name in {'config.json', '.env'}:
             problems.append((name, 'private or runtime artifact'))
